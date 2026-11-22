@@ -22,22 +22,56 @@ Ein _Content Delivery Network (CDN)_ für Webseiten. Anstatt einen Server direkt
 
 === Aufsetzung und Konfiguration des Reverse-Proxys
 
-=== Entwicklung der Phishing-Landing-Page
-
 === Einrichtung des GoPhish-Servers
 
 
+=== Entwicklung der Phishing-Landing-Page
 
-== Beispiel
+Beim Starten einer Phishing-Simulation in `GoPhish` ist es wichtig, dass ein HTML-Dateien unter _Landing Pages_ abgespeichert wird, damit diese unter _Campaigns_ ausgewählt werden kann. Es gibt verschiedene Arten wie eine Phishing-Landing-Page entwickelt werden kann. Oft schreiben Pentester eine Landing-Page in einem einzigen File, welchen den Code für die Struktur der Webseite (HTML), den Design-Code (CSS) sowie den Logik-Code (JavaScript) enthält. Dieser Lösungsansatz ist simpel und funktioniert einwandsfrei; jedoch kommt er mit dem Nachteil, dass ein Security-Analyst oder ein Sicherheitsscanner ohne grossen Aufwand herausfinden kann, mit was für eine Webseite sie zu tun haben.
 
+Um das Leben von Security-Analysten und Scannern zu erschweren, wurde in dieser Arbeit die Landing-Page in mehreren kleineren Files aufgeteilt, wie das in @aufbau-phishing-landing-page ersichtlich ist.
 
 #figure(
-  ```python
-  def greet(name: str) -> str:
-      return f"Hello, {name}!"
+  image("/assets/landing-page-calls.png"),
+  caption: [
+    Aufbau der Phishing-Landing-Page.
+  ],
+) <aufbau-phishing-landing-page>
 
+Beim Aufruf der Phishing-Landing-Page wird dem _Client_ das `login.html`-File geliefert. Die Landing-Page dieser Arbeit ist so designt worden, dass der Phishing-Code möglichst versteckt wird, sodass die Analyseerschwerungsmassnahmen nicht sofort erkennbar sind. Im `<head>`-Teil des HTML-Codes werden zuerst die zwei CSS-Files `styles.css` und `output.css` geladen. Diese Files sind für das Design verantwortlich und enthalten Tailwind.css Code. 
 
-  print(greet("World"))
+`lodash.min.js` und `dayjs.min.js` sind ausschliesslich als Decoy importiert worden und deren Code wird nicht verwendet. `jquery.slim.min.js` ist auch eine Decoy-Bibliothek, enthält jedoch obfuszierten und massgeschneiderten Code, welcher den _Client_ auf die echte Microsoft-Webseite weiterleitet, falls: *1)* der Client Incognito-Modus im Webbrowser verwendet oder *2)* der _Client_ mit einem Headless-Browser die Landing-Page aufruft.   
+
+Nach dem alles in `<head>` geladen wurde, wird der `<body>`-Tag gerendert. Der `<body>` enthält eine Decoy-Login-Webseite, welcher in @aufbau-phishing-landing-page weggelassen wurde; dieser Code wird aber nur ausgeführt, aber dem _Client_ ist es unsichtbar. Die tatsächliche Phishing-Landing-Page wird in `login.js` dynamisch aufgebaut. `login.js` ist obfusziert und ladet zusätzlich `font.woff`, was auf dem ersten Blick wie eine ganz normale Web-Schriftarten-Dateiformat aussieht. Nach ein wenig mehr Recherche fällt jedoch auf, dass das File am Ende nach einem Pipe ("|") base64-Code enthält. Dieser Code wird von `login.js` dynamisch geladen, dekodiert und ausgeführt. Inhaltlich 
+
+#figure(
+  ```html
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <link rel="icon"
+          href="data:image/png;base64,iVBORw0KGgoAAAANSU......">
+      <link rel="stylesheet" href="static/styles.css">
+      <link rel="stylesheet" href="static/output.css">
+      <title>Sign in or register an account</title>
+      <script src="static/lodash.min.js"></script>
+      <script src="static/jquery.slim.min.js"></script>
+      <script src="static/dayjs.min.js"></script>
+  </head>
+
+  <body class="login-font">
+      <!--......... <DECOY LOGIN-CODE> ..................-->                     
+      <script src="static/login.js" data-recipient-email="<EMAIL-DER-ZIELPERSON>"></script>
+      <!--......... <DECOY LOGIN-CODE> ..................--> 
+  </body>
+
+</html>
   ```,
-  caption: [Example code.],
+  caption: [Gekürzter Code von `login.html`.],
 )
+
+
+
