@@ -1,3 +1,5 @@
+#import "@preview/ost-ifs-thesis:1.0.0": styled-table
+
 = Implementation <implementation>
 
 == Technologien
@@ -18,16 +20,21 @@ Ein Open-Source-Tool für IT-Automatisierung. Dieses Tool wird mit dem Ziel eing
 
 Ein _Content Delivery Network (CDN)_ für Webseiten. Anstatt einen Server direkt ins Internet zu stellen, kann Cloudflares weltweites Netzwerk vor einer Webseite dazwischen geschaltet werden. Für diese Arbeit werden zwei Cloudflare-Technologien verwendet: Workers und Tunneling. Cloudflare Workers agieren als der Eintrittspunkt ins Cloudflare-Netzwerk und können kleine Programme ausführen, um den Internet-Verkehr zu analysieren, und den Verkehr weiterzuleiten. Der Cloudflare-Tunnel ist für die Verbindung zwischen dem Worker und dem GoPhish-Server verantwortlich.
 
-== Überblick des Projekts
+== Überblick
 
 === Aufsetzung und Konfiguration des Reverse-Proxys
 
 === Einrichtung des GoPhish-Servers
 
 
-=== Entwicklung der Phishing-Landing-Page
 
-Beim Starten einer Phishing-Simulation in `GoPhish` ist es wichtig, dass ein HTML-Dateien unter _Landing Pages_ abgespeichert wird, damit diese unter _Campaigns_ ausgewählt werden kann. Es gibt verschiedene Arten wie eine Phishing-Landing-Page entwickelt werden kann. Oft schreiben Pentester eine Landing-Page in einem einzigen File, welchen den Code für die Struktur der Webseite (HTML), den Design-Code (CSS) sowie den Logik-Code (JavaScript) enthält. Dieser Lösungsansatz ist simpel und funktioniert einwandsfrei; jedoch kommt er mit dem Nachteil, dass ein Security-Analyst oder ein Sicherheitsscanner ohne grossen Aufwand herausfinden kann, mit was für eine Webseite sie zu tun haben.
+#pagebreak()
+
+=== Phishing-Landing-Page
+
+==== Entwicklung
+
+Beim Starten einer Phishing-Simulation in GoPhish ist es wichtig, dass eine HTML-Dateie unter _Landing Pages_ abgespeichert wird, damit diese unter _Campaigns_ ausgewählt werden kann. Es gibt verschiedene Arten und Weisen, wie eine Phishing-Landing-Page entwickelt werden kann. Oft schreiben Pentester eine Landing-Page in einem einzigen File, welches den Code für die Struktur der Webseite (HTML), den Design-Code (CSS) sowie den Logik-Code (JavaScript) enthält. Dieser Lösungsansatz ist simpel und funktioniert einwandfrei; jedoch kommt er mit dem Nachteil, dass ein Security-Analyst oder ein Sicherheitsscanner ohne grossen Aufwand herausfinden kann, mit was für einer Webseite sie zu tun hat.
 
 Um das Leben von Security-Analysten und Scannern zu erschweren, wurde in dieser Arbeit die Landing-Page in mehreren kleineren Files aufgeteilt, wie das in @aufbau-phishing-landing-page ersichtlich ist.
 
@@ -38,11 +45,28 @@ Um das Leben von Security-Analysten und Scannern zu erschweren, wurde in dieser 
   ],
 ) <aufbau-phishing-landing-page>
 
+#figure(
+  caption: [Kurze Beschreibung der Verantwortungsbereiche von Landing-Page-Dateien.],
+  styled-table(
+    columns: (4.3cm, 1fr),
+    header: ("Filename", "Beschreibung"),
+
+    [`styles.css`], [Verantwortlich für das massgeschneiderte Design.],
+    [`output.css`], [Von Tailwind CSS generiertes File.],
+    [`days.min.js`], [Decoy-File, dessen Inhalt nicht verwendet wird. Es ist eine beliebte JavaScript-Bibliothek, die für das Manipulieren, Vergleichen und Formatieren von Daten verwendet wird.],
+    [`lodash.min.js`], [Decoy-File und eine beliebte minifizierte Version der JavaScript-Bibliothek Lodash, die eine grosse Sammlung von Hilfsfunktionen bereitstellt.],
+    [`jquery.slim.min.js`], [Eine beliebte JavaScript-Bibliothek, jedoch mit verstecktem, massgeschneidertem und obfusziertem JavaScript-Code, der überprüft, ob der Client den Webserver im Incognito-Modus oder mit einem Headless-Browser aufruft.],
+    [`login.js`], [Das Herzstück der Landing-Page, JavaScript-Code, der die Microsoft-Phishing-Landing-Page dynamisch von Grund auf aufbaut.],
+    [`font.woff`], [Ist ein online heruntergeladenes Font-File, welches am Ende obfuszierten und base64-enkodierten JavaScript-Code beinhaltet, der von `login.js` geladen wird.],
+    [`login.html`], [Das HTML-File, welches dem Client geliefert wird und alle zuvor genannten Files zusammenbündelt. Im Körper des Files steht übrigens Decoy-Login-Code.],
+  ),
+)
+
 Beim Aufruf der Phishing-Landing-Page wird dem _Client_ das `login.html`-File geliefert. Die Landing-Page dieser Arbeit ist so designt worden, dass der Phishing-Code möglichst versteckt wird, sodass die Analyseerschwerungsmassnahmen nicht sofort erkennbar sind. Im `<head>`-Teil des HTML-Codes werden zuerst die zwei CSS-Files `styles.css` und `output.css` geladen. Diese Files sind für das Design verantwortlich und enthalten Tailwind.css Code. 
 
 `lodash.min.js` und `dayjs.min.js` sind ausschliesslich als Decoy importiert worden und deren Code wird nicht verwendet. `jquery.slim.min.js` ist auch eine Decoy-Bibliothek, enthält jedoch obfuszierten und massgeschneiderten Code, welcher den _Client_ auf die echte Microsoft-Webseite weiterleitet, falls: *1)* der Client Incognito-Modus im Webbrowser verwendet oder *2)* der _Client_ mit einem Headless-Browser die Landing-Page aufruft.   
 
-Nach dem alles in `<head>` geladen wurde, wird der `<body>`-Tag gerendert. Der `<body>` enthält eine Decoy-Login-Webseite, welcher in @aufbau-phishing-landing-page weggelassen wurde; dieser Code wird aber nur ausgeführt, aber dem _Client_ ist es unsichtbar. Die tatsächliche Phishing-Landing-Page wird in `login.js` dynamisch aufgebaut. `login.js` ist obfusziert und ladet zusätzlich `font.woff`, was auf dem ersten Blick wie eine ganz normale Web-Schriftarten-Dateiformat aussieht. Nach ein wenig mehr Recherche fällt jedoch auf, dass das File am Ende nach einem Pipe ("|") base64-Code enthält. Dieser Code wird von `login.js` dynamisch geladen, dekodiert und ausgeführt. Inhaltlich 
+Nach dem alles in `<head>` geladen wurde, wird der `<body>`-Tag gerendert. Der `<body>` enthält eine Decoy-Login-Webseite, welcher in @aufbau-phishing-landing-page weggelassen wurde; dieser Code wird aber nur ausgeführt, aber dem _Client_ ist es unsichtbar. Die tatsächliche Phishing-Landing-Page wird in `login.js` dynamisch aufgebaut. `login.js` ist obfusziert und ladet zusätzlich `font.woff`, was auf dem ersten Blick wie eine ganz normale Web-Schriftarten-Dateiformat aussieht. Nach ein wenig mehr Recherche fällt jedoch auf, dass das File am Ende nach einem Pipe ("|") base64-Code enthält. Dieser Code wird von `login.js` dynamisch geladen, dekodiert und ausgeführt. 
 
 #figure(
   ```html
@@ -73,5 +97,29 @@ Nach dem alles in `<head>` geladen wurde, wird der `<body>`-Tag gerendert. Der `
   caption: [Gekürzter Code von `login.html`.],
 )
 
+#pagebreak()
 
+==== Design
+
+Wie im letzten Kapitel erwähnt, war das Entwicklungs-Motto der Phishing-Landing-Page *"Ähnlich, jedoch nicht identisch."* Deswegen kann ein perfekter Klon der Phishing-Landing-Page nicht einfach so verwendet werden. Falls ein Phishing-Klon der Microsoft-Login-Webseite mit der `SingleFile`-Extension in einem Browser heruntergeladen und in VirusTotals Sandbox-Analyse unterzogen wird, erkennt VirusTotal sofort, dass es sich um ein Phishing-File handelt. Klone sind also leider ausser Frage.
+
+Beim Design der Phishing-Landing-Page wurde das typische Microsoft-Hintergrundbild mit den geometrischen Figuren durch neuen Formationen ersetzt (Siehe @schritt-1-phishing-page). Die bekannten vier Farben des Microsoft-Logos wurden leicht verändert, damit die RGB-Hexadezimalwerte nicht mit den Originalwerten übereinstimmen. Die typischen Microsoft-Login-Texte wurden leicht umgeschrieben, damit Sicherheitsscanner die Landing-Page nicht  anhand von Text-Signaturen erkennen können. Alle anderen Links im ersten Schritt, wie zum Beispiel #text(fill: blue)[Create one!] oder #text(fill: blue)[Can't access your accound?], leiten den Benutzer nicht auf andere Seiten weiter.
+
+#figure(
+  image("/assets/schritt-1-phishing-page.png", width: 100%),
+  caption: [
+    Phishing-Login-Seite (1/2), Zoom: 250%.
+  ],
+) <schritt-1-phishing-page>
+
+#pagebreak()
+
+Bei der Passworteingabe hat der Benutzer die Möglichkeit, entweder mit dem Pfeil in der linken oberen Ecke zu Schritt eins zurückzuspringen oder mit dem `Next`-Knopf das Passwort zusammen mit der zuvor eingegebenen E-Mail-Adresse an den Phishing-Server abzusenden. #text(fill: blue)[Send a code to test.user\@ost.ch] ist funktionsunfähig.
+
+#figure(
+  image("/assets/schritt-2-phishing-page.png", width: 100%),
+  caption: [
+    Phishing-Login-Seite (2/2), Zoom: 250%.
+  ],
+) <schritt-2-phishing-page>
 
