@@ -40,7 +40,7 @@ Diese Methode unterteilt die Anforderungen in die folgenden Kategorien:
     [Anforderung], [Es müssen 10 unterschiedliche Microsoft-Login-Webseiten unterschiedlicher Aufbau und OPSEC-Techniken erstellt und bei VirusTotal eingereicht werden, um eine Baseline für das Erkennungsverhalten der verschiedenen Scan-Engines zu ermitteln.],
     [Geltungsbereich], [Phishing-Landing-Page],
     [Massnahmen], [Erstellung von 10 strukturell unterschiedlichen Testseiten; Einreichung über VirusTotal-API oder Web-UI; Dokumentation der Scan-Ergebnisse pro Engine.],
-    [Priorität], [Must Have],
+    [Priorität], [Could Have],
     [Verifikation], [Auswertung der VirusTotal-Scan-Reports und Vergleich der Erkennungsraten zwischen den 10 Seiten.],
   ),
 )

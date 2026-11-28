@@ -22,9 +22,13 @@ Ein _Content Delivery Network (CDN)_ für Webseiten. Anstatt einen Server direkt
 
 == Überblick
 
+=== Projekte Filestruktur
+
 === Aufsetzung und Konfiguration des Reverse-Proxys
 
 === Einrichtung des GoPhish-Servers
+
+Damit die einmalige Konfiguration des GoPhish-Servers auch für diese Arbeit transparent bleibt, wurde grössteils Ansible verwendet. Damit kann sichergestellt werden, dass bei einem zweiten Setup die Konfiguration identisch bleibt.
 
 
 

@@ -155,15 +155,24 @@ In @verteidigung-in-der-tiefe ist das Leben einer HTTPS-Anfrage ersichtlich. Zue
 
 Mit dieser Strategie wird eine möglichst hohe OPSEC für die Phishing-Simulationen sichergestellt. In  @implementation werden die Details der konkreten Umsetzung behandelt. 
 
-=== hello
+#pagebreak()
+
+=== Zugriffspfade
+
+==== Zugriffspfad einer Zielperson
+
+In @zugriffspfade-grafik ist ein Diagramm zu sehen, welches den beabsichtigten Zugriffspfad einer Zielperson grün markiert zeigt. Falls eine Zielperson auf den Phishing-Link klickt, wird sie zu Layer 1 des Reverse-Proxy weitergeleitet, der eingebaute Bot-Abwehr-Mechanismen beinhaltet. Da die Zielperson weder ein Bot noch ein Sicherheitsscanner ist, gelangt sie zu Layer 2, wo massgeschneiderte Bot-Abwehr-Mechanismen eingebaut sind. Da die Zielperson diese Checks auch besteht, wird sie zum GoPhish-Server weitergeleitet, wo anschliessend die entsprechende Phishing-Landing-Page angezeigt wird.
+
+==== Zugriffspfad eines unerwünschten Besuchers
+
+Sei es ein _Security Researcher_, ein Bot, ein Scanner oder eine Sandbox-Umgebung, die eine Anfrage an den GoPhish-Server erstellt, das Ziel der verschiedenen Layer ist es, die Anfragen zu erkennen und den Anfragesteller davon abzuhalten, die echte Phishing-Landing-Page zu Gesicht zu bekommen.
 
 #set align(center);
-
 
 #figure(
 diagram(
   node-stroke: 1pt,
-  spacing: (4em, 3em),
+  spacing: (2em, 3em),
 
   // Ebene 0: die vier Anfragequellen
   node((0,0), [Zielperson], corner-radius: 5pt, fill: rgb("#c0e3cf")),
@@ -210,7 +219,7 @@ diagram(
 caption: [
     Zugriffspfad einer legitimen Zielperson.
   ],
-)
+) <zugriffspfade-grafik>
 
 #set align(left)
 
