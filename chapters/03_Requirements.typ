@@ -97,6 +97,77 @@ Diese Methode unterteilt die Anforderungen in die folgenden Kategorien:
   ),
 )
 
+#figure(
+  caption: [Reverse-Proxy vor dem GoPhish-Server.],
+  table(
+    columns: (auto, 1fr),
+    align: (center + horizon, center + horizon),
+    stroke: 0.5pt + black,
+
+    [ID], [FR-5],
+    [Thema], [Reverse-Proxy vor dem GoPhish-Server],
+    [Anforderung], [Vor dem GoPhish-Server muss ein Reverse-Proxy betrieben werden, der eingehende HTTPS-Anfragen entgegennimmt, filtert und an den GoPhish-Server weiterleitet.],
+    [Geltungsbereich], [Phishing-Infrastruktur],
+    [Massnahmen], [Einrichtung eines Reverse-Proxys auf Cloudflare; Header-Weiterleitung und Zugriffsregeln; Absicherung des GoPhish-Servers gegen direkten Zugriff.],
+    [Priorität], [Should Have],
+    [Verifikation], [Direkter Zugriff auf den GoPhish-Port ist von aussen nicht möglich; Zugriffe erfolgen ausschliesslich über den Reverse-Proxy; Funktionstest der Weiterleitung.],
+  ),
+)
+
+#figure(
+  caption: [Kombination von OPSEC-Techniken bei der Phishing-Landing-Page.],
+  table(
+    columns: (auto, 1fr),
+    align: (center + horizon, center + horizon),
+    stroke: 0.5pt + black,
+
+    [ID], [FR-6],
+    [Thema], [Kombination von OPSEC-Techniken bei der Phishing-Landing-Page],
+    [Anforderung], [Die Phishing-Landing-Page muss mehrere der dokumentierten OPSEC-Techniken kombiniert einsetzen, um die Erkennung durch automatisierte Scanner und Sicherheitslösungen zu erschweren.],
+    [Geltungsbereich], [Phishing-Landing-Page],
+    [Massnahmen], [Auswahl geeigneter Techniken aus der OPSEC-Übersicht (FR-4); kombinierte Implementierung in der Landing-Page],
+    [Priorität], [Must Have],
+    [Verifikation], [Nachweis der implementierten Techniken im Quellcode bzw. in der Konfiguration.],
+  ),
+)
+
+#pagebreak()
+
+#figure(
+  caption: [_Decoy_-Webseiten für Bots und Sicherheitsscanner.],
+  table(
+    columns: (auto, 1fr),
+    align: (center + horizon, center + horizon),
+    stroke: 0.5pt + black,
+
+    [ID], [FR-7],
+    [Thema], [_Decoy_-Webseiten für Bots und Sicherheitsscanner],
+    [Anforderung], [Für automatisierte Bots und Sicherheitsscanner müssen _Decoy_-Webseiten bereitgestellt werden, die harmlose Inhalte ausliefern, während echte Zielpersonen auf die eigentliche Phishing-Landing-Page weitergeleitet werden.],
+    [Geltungsbereich], [Phishing-Landing-Page],
+    [Massnahmen], [Implementierung einer Bot-/Scanner-Erkennung (z. B. User-Agent-, IP- oder Verhaltensanalyse); Bereitstellung einer unauffälligen Decoy-Seite; serverseitige Protokollierung der Zuordnung.],
+    [Priorität], [Should Have],
+    [Verifikation], [Automatisierte Scanner erhalten ausschliesslich die Decoy-Seite; menschliche Testzugriffe werden auf die Landing-Page weitergeleitet; Logs belegen die Unterscheidung.],
+  ),
+)
+
+#figure(
+  caption: [Tiefenverteidigung.],
+  table(
+    columns: (auto, 1fr),
+    align: (center + horizon, center + horizon),
+    stroke: 0.5pt + black,
+
+    [ID], [FR-8],
+    [Thema], [Tiefenverteidigung],
+    [Anforderung], [Die Phishing-Infrastruktur muss mehrere voneinander unabhängige Schutz- bzw. Täuschungsschichten kombinieren, sodass der Ausfall oder die Enttarnung einer einzelnen Schicht nicht zur vollständigen Erkennung der Kampagne führt.],
+    [Geltungsbereich], [Gesamte Phishing-Infrastruktur],
+    [Massnahmen], [Kombination aus Reverse-Proxy (FR-5), OPSEC-Techniken (FR-6) und Decoy-Webseiten (FR-7); Dokumentation der Schichten und ihrer Wechselwirkungen.],
+    [Priorität], [Should Have],
+    [Verifikation], [Nachweis mindestens zweier unabhängiger Schichten; Test, dass die Deaktivierung einer Schicht die übrigen nicht unwirksam macht.],
+  ),
+)
+
+
 #pagebreak()
 
 == Nichtfunktionale Anforderungen
@@ -165,3 +236,4 @@ Diese Methode unterteilt die Anforderungen in die folgenden Kategorien:
     [Verifikation], [Server- und Uptime-Logs belegen durchgehende Erreichbarkeit über 7 Tage und die Webseite wird nicht als Phishing eingestuft.],
   ),
 )
+
