@@ -147,3 +147,36 @@ coffsec-enterprise-email-security-gophish:
   url:
     value: "https://coffsec.medium.com/how-enterprise-email-security-gateways-detect-gophish-campaigns-b30d2f56022d"
 
+cialdini-influence:
+  type: book
+  title: "Influence, New and Expanded: The Psychology of Persuasion"
+  author: "Cialdini, Robert B."
+  date: 2021
+  publisher:
+    name: "Harper Business"
+    location: "New York"
+
+baumeister-leary-belong:
+  type: article
+  title: "The Need to Belong: Desire for Interpersonal Attachments as a Fundamental Human Motivation"
+  author:
+    - "Baumeister, Roy F."
+    - "Leary, Mark R."
+  date: 1995
+  page-range: 497-529
+  parent:
+    type: periodical
+    title: "Psychological Bulletin"
+    volume: 117
+    issue: 3
+
+hadnagy-social-engineering:
+  type: book
+  title: "Social Engineering: The Science of Human Hacking"
+  author: "Hadnagy, Christopher"
+  date: 2018
+  edition: 2
+  publisher:
+    name: "Wiley"
+    location: "Indianapolis"
+

@@ -8,15 +8,6 @@
 
 == Experimente
 
-#lorem(35)
-
-== Testing
-
-#lorem(40)
-
-
-== Experimente
-
 
 === Statistische und dynamische Analyse
 
@@ -31,7 +22,7 @@
 
 In diesem Experiment wird die Täuschungsfähigkeit der Phishing-Landing-Page an 10 verschiedenen Personen geprüft. Falls die Testperson überzeugt werden kann, ihre E-Mail-Adresse sowie ihr Passwort auf der Phishing-Landing-Page einzugeben, gilt der Testversuch als Erfolg. Falls die Testperson aufgrund des Designs misstrauisch wird und ihre Zugangsdaten nicht eingeben möchte, hat sie den Test bestanden; der Testversuch gilt jedoch als Misserfolg.
 
-Da die Entwicklung einer überzeugenden Phishing-E-Mail nicht Teil dieser Arbeit ist, werden die Testpersonen mit einer anderen Art von _Social Engineering_ dazu aufgefordert, den Phishing-Link zu öffnen und ihre Zugangsdaten einzugeben.
+Da die Entwicklung einer überzeugenden Phishing-E-Mail nicht Teil dieser Arbeit ist, werden die Testpersonen mit einer anderen Art von _Social-Engineering_ dazu aufgefordert, den Phishing-Link zu öffnen und ihre Zugangsdaten einzugeben.
 
 Ziel ist es, die Zielperson davon zu überzeugen, dass sie an der Entwicklung einer Schulmanagement-Webseite mitwirken kann und dass sie die Aufgabe hat, Feedback bezüglich der Webseite zu geben. Die Schulmanagement-Webseite existiert nicht; sie ist im Wesentlichen eine gute Deckgeschichte, um das Microsoft-Login zu rechtfertigen. Hierbei wird beobachtet, wie die Testperson auf die Phishing-Landing-Page reagiert, auch im Hinblick auf die Deckgeschichte.
 
@@ -114,7 +105,7 @@ Die Erkenntnisse der Testpersonen werden während der Durchführung dokumentiert
 
 ==== Skript
 
-Genau wie die Autoren einer Phishing-E-Mail muss auch hier die Zielperson davon überzeugt werden, ihre Zugangsdaten auf der Phishing-Landing-Page einzugeben. Um die Glaubwürdigkeit der Schulmanagement-Webseite zu erhöhen, wurde allen Testpersonen eine grobe Version dieses Skripts präsentiert:
+Genau wie die Verfasser einer Phishing-E-Mail muss auch hier die Zielperson davon überzeugt werden, ihre Zugangsdaten auf der Phishing-Landing-Page einzugeben. Um die Glaubwürdigkeit der Schulmanagement-Webseite zu erhöhen, wurde allen Testpersonen eine grobe Version dieses Skripts präsentiert:
 
 `Dieses Semester arbeite ich an einer Webseite im Rahmen eines Moduls an der Ostschweizer Fachhochschule. Damit die Qualität der Webseite sichergestellt wird, führe ich Tests durch und hole Feedback von Personen ein, damit das Endprodukt für die Endnutzer den grössten Mehrwert bringt. Die Webseite ist eine Plattform, die es Schulen ermöglicht, ihr Lager, ihre Hardware und diverse Ausrüstungen zu tracken und neue Ausrüstung zu kaufen, damit sie die Übersicht behalten und ihr Budget optimieren können.
 
@@ -124,14 +115,15 @@ Die Webseite ist noch nicht fertig und im Wesentlichen eine Testversion. Damit i
 
 ==== Psychologie der Testmethodik
 
-Vertrauen ist ein zentrales Element jeglicher Art von _Social Engineering_-Versuchen. Die überzeugendsten Versuche sind immer jene, die Vertrauen zur Zielperson aufbauen, um sie zu einer Handlung zu bewegen.
+Vertrauen ist ein zentrales Element jedes _Social-Engineering_-Versuchs. Besonders überzeugend sind Angriffe, die Vertrauen zur Zielperson aufbauen, um sie zu einer Handlung zu bewegen @hadnagy-social-engineering.
 
-Alle Zielpersonen werden anhand des Skripts dazu aufgefordert, Feedback zu geben. Das zeigt eine gewisse Bereitschaft seitens des Entwicklers, Feedback und Kritik von der Testperson anzunehmen. Diese Tatsache vermittelt der Zielperson eine Art Machtgefühl gegenüber dem Entwickler und versetzt sie in einen Gemütszustand, in dem sie nicht mehr so aufmerksam nach Gefahren Ausschau hält.
+Alle Testpersonen werden gemäss Skript dazu aufgefordert, Feedback zu geben. Das signalisiert eine Bereitschaft seitens des Testleiters, Feedback und Kritik anzunehmen. Dies kann der Zielperson ein Gefühl vermitteln, Einfluss auf den Testleiter zu haben. Es ist daher denkbar, dass sie weniger aufmerksam auf Gefahren achtet. In diesem Test wird dies als Annahme behandelt und nicht gesondert überprüft.
 
-Der Umstand, dass die Webseite exklusiv für die Zielperson freigeschaltet wird, vermittelt eine Art Sonderbehandlung. Da Menschen gerne speziell behandelt werden und Exklusivität schätzen, fühlen sie sich dadurch gesehen und akzeptiert.
+Die exklusive Freischaltung der Webseite für die Zielperson wirkt wie Sonderbehandlung. Nach dem Knappheitsprinzip von Cialdini @cialdini-influence[Kap. 7] wirkt Exklusivität attraktiv. Als psychologischer Hintergrund gilt das grundlegende Bedürfnis des Menschen nach Zugehörigkeit Baumeister et al. @baumeister-leary-belong. Übertragen auf diesen Test ist denkbar, dass sich die Zielperson durch die Sonderbehandlung gesehen und wertgeschätzt fühlt.
 
-Selbstverständlich kommt auch der Faktor hinzu, dass die Testpersonen Bereitschaft zeigen, bei der Entwicklung der Schulmanagement-Webseite mitzuhelfen. Genau solche "guten" Menschen werden bei Phishing-Versuchen gezielt ins Visier genommen, da sie aufgrund ihres Charakters mit höchster Wahrscheinlichkeit kooperieren.
+Hinzu kommt, dass die Testpersonen bereit sind, beim Testen der Schulmanagement-Webseite mitzuhelfen. Alle Testpersonen haben bereits eine persönliche Beziehung mit dem Testleiter, was die Vertrautheit und Sympathie erhöht und damit auch die Bereitschaft, ihm zu folgen @cialdini-influence[Kap. 5].
 
+Zugegebenermassen bildet dieser Test die Reaktionen des Empfängers einer echten Phishing-E-Mail nicht vollständig realitätsgetreu ab. Aus rechtlichen und ethischen Gründen wäre das Verschicken von Phishing-E-Mails an mehrere Testpersonen, ohne dass sie zuvor informiert worden wären, problematisch. Trotzdem beinhaltet die Testmethodik viele Elemente der _Social-Engineering_-Techniken, die Betrüger beim Verschicken von Phishing-E-Mails verwenden. Insgesamt werden bei dieser Testmethodik ähnliche _Social-Engineering_-Techniken von versierten Verfassern eingesetzt, nämlich das Ausnutzen einer vertrauten Beziehung, das Gefühl der Sonderbehandlung und die Ausnutzung der Hilfsbereitschaft und des Vertrauens einer kooperativen Zielperson.
 #pagebreak()
 
 ==== Durchführung
@@ -145,13 +137,15 @@ Kelen
     stroke: 0.5pt + black,
 
     [Testperson-Nummer], [1],
-    [In der Ausbildung], [Betriebsökonomie Bachelor],
+    [In Ausbildung], [Business and Administration (Bachelor)],
     [Berufstätigkeit], [Student],
     [Geschlecht], [Mann],
-    [Alter], [23],
-    [Browser], [],
-    [Reaktion], [],
-    [Kommentar], [],
+    [Alter], [22],
+    [Browser], [Firefox],
+    [Gerät], [Smartphone],
+    [Ergebnis], [Die Testperson erhält den Link und klickt darauf.],
+    [Bemerkungen], [Die Buttons funktionierten nicht. E-Mail-Adresse und Passwort wurden eingegeben. Die Domain login.secureintact.ch kam ihm komisch vor, ansonsten fiel ihm nichts auf. Das Hintergrundbild wirkte etwas seltsam, aber nicht auffällig genug, um Verdacht zu schöpfen. Es ist ihm nicht in den Sinn gekommen, dass es sich nicht um die echte Microsoft-Login-Webseite handelt. In Firefox und Edge wurde die Person nicht weitergeleitet. Visuell sieht die Seite dem Original sehr ähnlich.],
+    [\# Erkannte Unterschiede], [1]
   ),
 )
 
@@ -221,25 +215,6 @@ Bianka
     stroke: 0.5pt + black,
 
     [Testperson-Nummer], [5],
-    [Höchster Bildungsgrad], [Internationale Wirtschaft Master],
-    [Berufstätigkeit], [Internal-Auditor bei einer Bank],
-    [Geschlecht], [Mann],
-    [Alter], [24],
-    [Browser], [],
-    [Reaktion], [],
-    [Kommentar], [],
-  ),
-)
-
-Anna
-#figure(
-  caption: [Resultat des vierten Testversuchs.],
-  table(
-    columns: (auto, 1fr),
-    align: (center + horizon, center + horizon),
-    stroke: 0.5pt + black,
-
-    [Testperson-Nummer], [6],
     [Höchster Bildungsgrad], [Internationale Wirtschaft Master],
     [Berufstätigkeit], [Internal-Auditor bei einer Bank],
     [Geschlecht], [Mann],
@@ -328,25 +303,26 @@ Szabi
   ),
 )
 
-
-Szabi
+Kevin
 #figure(
-  caption: [Resultat des vierten Testversuchs.],
+  caption: [Resultat des zehnten Testversuchs.],
   table(
     columns: (auto, 1fr),
     align: (center + horizon, center + horizon),
     stroke: 0.5pt + black,
 
     [Testperson-Nummer], [10],
-    [Höchster Bildungsgrad], [Internationale Wirtschaft Master],
-    [Berufstätigkeit], [Internal-Auditor bei einer Bank],
+    [Höchster Bildungsgrad], [Informatik (Bachelor)],
+    [Berufstätigkeit], [Student],
     [Geschlecht], [Mann],
-    [Alter], [24],
-    [Browser], [],
-    [Reaktion], [],
-    [Kommentar], [],
+    [Alter], [23],
+    [Browser], [Zen],
+    [Reaktion], [Zugangsdaten nicht eingegeben.],
+    [Bemerkungen], [Die Testperson hat die Webseite zuerst vorsichtig im Inkognito-Modus geöffnet und wurde dabei zum echten Microsoft-Login weitergeleitet. Als sie skeptisch wurde, probierte sie die verschiedenen Buttons auf der Webseite aus -- es passierte aber nichts. Der Hintergrund sieht professionell aus. Die Umrahmung des E-Mail-Felds ist zu klein. Sie findet, dass der Next-Button bei Schritt 2 zu gross sei (obwohl das bei Microsoft gleich ist). Idee: Bei den Buttons auf eine 404-Seite weiterleiten. Eventuell sollte das Passwort schon während der Eingabe zusammen mit der E-Mail-Adresse übermittelt werden.],
+    [\# Erkannte Unterschiede], [2],
   ),
 )
 
-=== Auswertung
+
+==== Auswertung
 
