@@ -29,7 +29,7 @@ Ziel ist es, die Zielperson davon zu überzeugen, dass sie an der Entwicklung ei
 Bei den Testversuchen wird eine spezielle Version der Phishing-Landing-Page verwendet, die eingegebene Passwörter nicht an den GoPhish-Server schickt, sondern nur lokal ein Pop-Up anzeigt -- das heisst, die Zugangsdaten der Testpersonen gelangen in keiner Art und Weise auf den GoPhish-Server.
 
 #figure(
-  image("/assets/pop-up-alert.png", width: 70%),
+  image("/assets/pop-up-alert.png", width: 65%),
   caption: [Pop-Up bei einem Anmeldeversuch.]
 )
 
@@ -128,7 +128,6 @@ Zugegebenermassen bildet dieser Test die Reaktionen des Empfängers einer echten
 
 ==== Durchführung
 
-Kelen
 #figure(
   caption: [Resultat des ersten Testversuchs.],
   table(
@@ -136,20 +135,18 @@ Kelen
     align: (center + horizon, center + horizon),
     stroke: 0.5pt + black,
 
-    [Testperson-Nummer], [1],
+    [Testperson-Nr.], [1],
     [In Ausbildung], [Business and Administration (Bachelor)],
     [Berufstätigkeit], [Student],
     [Geschlecht], [Mann],
     [Alter], [22],
     [Browser], [Firefox],
-    [Gerät], [Smartphone],
-    [Ergebnis], [Die Testperson erhält den Link und klickt darauf.],
+    [Ergebnis], [Die Testperson gibt ihre Zugangsdaten ohne weitere Fragen ein.],
     [Bemerkungen], [Die Buttons funktionierten nicht. E-Mail-Adresse und Passwort wurden eingegeben. Die Domain login.secureintact.ch kam ihm komisch vor, ansonsten fiel ihm nichts auf. Das Hintergrundbild wirkte etwas seltsam, aber nicht auffällig genug, um Verdacht zu schöpfen. Es ist ihm nicht in den Sinn gekommen, dass es sich nicht um die echte Microsoft-Login-Webseite handelt. In Firefox und Edge wurde die Person nicht weitergeleitet. Visuell sieht die Seite dem Original sehr ähnlich.],
     [\# Erkannte Unterschiede], [1]
   ),
 )
 
-Nerojan
 #figure(
   caption: [Resultat des zweiten Testversuchs.],
   table(
@@ -157,18 +154,20 @@ Nerojan
     align: (center + horizon, center + horizon),
     stroke: 0.5pt + black,
 
-    [Testperson-Nummer], [2],
+    [Testperson-Nr.], [2],
     [In der Ausbildung], [Wirtschaftsinformatik Bachelor],
     [Berufstätigkeit], [Student],
     [Geschlecht], [Mann],
-    [Alter], [25],
-    [Browser], [],
-    [Reaktion], [],
-    [Kommentar], [],
+    [Alter], [23],
+    [Browser], [Chrome],
+    [Reaktion], [Die Testperson gibt ihre Zugangsdaten ohne weitere Fragen ein.],
+    [Kommentar], [Der Link `Send code to authenticate` funktioniert nicht. Die Verbindung sieht sicher aus; Microsoft ist richtig geschrieben; die Webseite sieht realistisch aus; die URL sieht nicht verdächtig aus.],
+    [\# Erkannte Unterschiede], [1]
   ),
 )
 
-Marci
+#pagebreak()
+
 #figure(
   caption: [Resultat des dritten Testversuchs.],
   table(
@@ -176,143 +175,48 @@ Marci
     align: (center + horizon, center + horizon),
     stroke: 0.5pt + black,
 
-    [Testperson-Nummer], [3],
-    [In der Ausbildung], [Maschinenbau Bachelor],
+    [Testperson-Nr.], [3],
+    [Höchster Bildungsgrad], [Internationaler Wirtschaft Master],
+    [Berufstätigkeit], [Internal-Auditor bei einer Bank],
+    [Geschlecht], [Mann],
+    [Alter], [24],
+    [Browser], [Safari],
+    [Reaktion], [Die Testperson ist anfangs skeptisch, gibt jedoch trotzdem ihre Zugangsdaten ein.],
+    [Kommentar], [Andere Links funktionieren nicht; er persönlich testet potentielle Phishing-Webseiten mit einem falschen Passwort, um zu schauen, wie die Webseite reagiert; anhand der Domain kann er nicht sagen, ob das einfach eine legitime Webseite ist, die Microsoft verwendet.],
+    [\# Erkannte Unterschiede], [1]
+  ),
+)
+
+#figure(
+  caption: [Resultat des vierten Testversuchs.],
+  table(
+    columns: (auto, 1fr),
+    align: (center + horizon, center + horizon),
+    stroke: 0.5pt + black,
+
+    [Testperson-Nr.], [4],
+    [Höchster Bildungsgrad], [Informatik Bachelor],
     [Berufstätigkeit], [Student],
-    [Geschlecht], [Mann],
-    [Alter], [19],
-    [Browser], [],
-    [Reaktion], [],
-    [Kommentar], [],
+    [Geschlecht], [Frau],
+    [Alter], [23],
+    [Browser], [Firefox],
+    [Reaktion], [Die Testperson ist anfangs skeptisch, gibt jedoch trotzdem ihre Zugangsdaten ein.],
+    [Bemerkung], [Hintergrundbild ist nicht das gleiche; Sprache sollte Deutsch sein; Knöpfe und der Schlüssel sehen verdächtig aus; "Sign in or register" ist anders (halluziniert).],
+    [\# Erkannte Unterschiede], [4],
   ),
 )
 
-Bazsi
+#pagebreak()
+
 #figure(
-  caption: [Resultat des vierten Testversuchs.],
+  caption: [Resultat des fünten Testversuchs.],
   table(
     columns: (auto, 1fr),
     align: (center + horizon, center + horizon),
     stroke: 0.5pt + black,
 
-    [Testperson-Nummer], [4],
-    [Höchster Bildungsgrad], [Internationale Wirtschaft Master],
-    [Berufstätigkeit], [Internal-Auditor bei einer Bank],
-    [Geschlecht], [Mann],
-    [Alter], [24],
-    [Browser], [],
-    [Reaktion], [],
-    [Kommentar], [],
-  ),
-)
-
-Bianka
-#figure(
-  caption: [Resultat des vierten Testversuchs.],
-  table(
-    columns: (auto, 1fr),
-    align: (center + horizon, center + horizon),
-    stroke: 0.5pt + black,
-
-    [Testperson-Nummer], [5],
-    [Höchster Bildungsgrad], [Internationale Wirtschaft Master],
-    [Berufstätigkeit], [Internal-Auditor bei einer Bank],
-    [Geschlecht], [Mann],
-    [Alter], [24],
-    [Browser], [],
-    [Reaktion], [],
-    [Kommentar], [],
-  ),
-)
-
-Silas
-#figure(
-  caption: [Resultat des vierten Testversuchs.],
-  table(
-    columns: (auto, 1fr),
-    align: (center + horizon, center + horizon),
-    stroke: 0.5pt + black,
-
-    [Testperson-Nummer], [7],
-    [Höchster Bildungsgrad], [Internationale Wirtschaft Master],
-    [Berufstätigkeit], [Internal-Auditor bei einer Bank],
-    [Geschlecht], [Mann],
-    [Alter], [24],
-    [Browser], [],
-    [Reaktion], [],
-    [Kommentar], [],
-  ),
-)
-
-Lorris
-#figure(
-  caption: [Resultat des vierten Testversuchs.],
-  table(
-    columns: (auto, 1fr),
-    align: (center + horizon, center + horizon),
-    stroke: 0.5pt + black,
-
-    [Testperson-Nummer], [8],
-    [Höchster Bildungsgrad], [Internationale Wirtschaft Master],
-    [Berufstätigkeit], [Internal-Auditor bei einer Bank],
-    [Geschlecht], [Mann],
-    [Alter], [24],
-    [Browser], [],
-    [Reaktion], [],
-    [Kommentar], [],
-  ),
-)
-
-
-Jasmin
-#figure(
-  caption: [Resultat des vierten Testversuchs.],
-  table(
-    columns: (auto, 1fr),
-    align: (center + horizon, center + horizon),
-    stroke: 0.5pt + black,
-
-    [Testperson-Nummer], [9],
-    [Höchster Bildungsgrad], [Internationale Wirtschaft Master],
-    [Berufstätigkeit], [Internal-Auditor bei einer Bank],
-    [Geschlecht], [Mann],
-    [Alter], [24],
-    [Browser], [],
-    [Reaktion], [],
-    [Kommentar], [],
-  ),
-)
-
-
-Szabi
-#figure(
-  caption: [Resultat des vierten Testversuchs.],
-  table(
-    columns: (auto, 1fr),
-    align: (center + horizon, center + horizon),
-    stroke: 0.5pt + black,
-
-    [Testperson-Nummer], [10],
-    [Höchster Bildungsgrad], [Internationale Wirtschaft Master],
-    [Berufstätigkeit], [Internal-Auditor bei einer Bank],
-    [Geschlecht], [Mann],
-    [Alter], [24],
-    [Browser], [],
-    [Reaktion], [],
-    [Kommentar], [],
-  ),
-)
-
-Kevin
-#figure(
-  caption: [Resultat des zehnten Testversuchs.],
-  table(
-    columns: (auto, 1fr),
-    align: (center + horizon, center + horizon),
-    stroke: 0.5pt + black,
-
-    [Testperson-Nummer], [10],
-    [Höchster Bildungsgrad], [Informatik (Bachelor)],
+    [Testperson-Nr.], [5],
+    [Höchster Bildungsgrad], [Informatik Bachelor],
     [Berufstätigkeit], [Student],
     [Geschlecht], [Mann],
     [Alter], [23],
@@ -323,6 +227,54 @@ Kevin
   ),
 )
 
+#pagebreak()
 
 ==== Auswertung
 
+Im Bewusstsein, dass die Stichprobe der Testpersonen klein ist, müssen die Resultate vorsichtig interpretiert werden und erlauben keine weitreichenden Schlussfolgerungen. Trotzdem ist es aufschlussreich, die generelle Tendenz der Resultate auszuwerten, um die gewonnenen Erkenntnisse in zukünftigen Phishing-Simulationen nutzen zu können.
+
+Im ersten Teil des Experiments liessen sich vier von den fünf Testpersonen durch die _Social-Engineering_-Technik täuschen und versuchten, ihr Passwort auf der Phishing-Landing-Page einzugeben. Einige taten das trotz eigener Skepsis, obwohl sie die Möglichkeit gehabt hätten, den Login zu verweigern. Weshalb dies geschah, bleibt vorerst offen. Es liegt jedoch die Vermutung nahe, dass diese Testpersonen lieber eine unangenehme Konfrontation vermeiden wollten, da sie, falls sie sich für eine Konfrontation entschieden hätten, auch begründen müssten, aus welchem Grund sie sich nicht einloggen wollen. 
+
+Bemerkenswert ist, dass genau zwei der fünf Personen -- die Skeptiker -- eher bereit waren, ihr privates Passwort auf einer verdächtigen Webseite einzugeben, als das vorübergehend unangenehme Gefühl einer zwischenmenschlichen Konfrontation in Kauf zu nehmen. Diese menschliche Tendenz kann gezielt im _Social Engineering_ ausgenutzt werden, um Personen zu einer ungewollten Handlung zu bewegen, oder sogar beim Verkauf eines Produkts, um Kunden trotz innerer Vorbehalte zu einem Kauf zu überreden.
+
+#import "@preview/cetz:0.5.2"
+#import "@preview/cetz-plot:0.1.4": *
+#figure(
+  cetz.canvas({
+    chart.piechart(
+      ((1, "Zugangsdaten nicht eingegeben."), (2, "Skeptisch Zugangsdaten eingegeben."), (2, "Zugangsdaten eingegeben.")),
+      value-key: 0,
+      label-key: 1,
+      slice-style: (rgb("#ff2828"), rgb("#00ff51"), rgb("#7edc2c")),
+      radius: 2.5,
+      outer-label: (
+        content: (value, label) => [#value],
+        radius: 130%,
+      )
+    )
+  }),
+  caption: [Übersicht der Reaktionen von den Testpersonen.]
+)
+
+#pagebreak()
+
+Im zweiten Teil des Experiments, nachdem die Testpersonen über die Natur des Tests aufgeklärt worden waren, wurden sie gefragt, ob sie Unterschiede zwischen der Phishing-Landing-Page und der legitimen Microsoft-Login-Webseite erkennen -- ohne dabei die echte Webseite zu öffnen. Da die Phishing-Landing-Page nicht identisch nachgebaut wurde, weist sie insgesamt zehn Abweichungen auf. Überraschenderweise konnten die fünf Testpersonen durchschnittlich nur `1.8` der `10` Unterschiede erkennen; damit blieben im Schnitt `8.2` unentdeckt.
+
+Häufig nahmen die Testpersonen bestimmte Eigenschaften der Phishing-Landing-Page fälschlicherweise als Unterschied wahr, obwohl diese identisch mit der legitimen Microsoft-Login-Seite waren. Basierend auf der Auswertung der Resultate lässt sich vorsichtig folgende Aussage treffen: Solange eine Phishing-Landing-Page der legitimen Seite ausreichend ähnlich aussieht, bemerken Zielpersonen die Abweichungen nicht. Dies ist eine relevante Erkenntnis, da kleinere Anpassungen die Erkennungsrate visueller Phishing-Signaturen gezielt senken können.
+
+#figure(
+  cetz.canvas({
+    chart.piechart(
+      ((8.2, "Unentdeckte Unterschiede."), (1.8, "Entdeckte Unterschiede.")),
+      value-key: 0,
+      label-key: 1,
+      slice-style: (rgb("#ff2828"), rgb("#00ff51"), rgb("#7edc2c")),
+      radius: 2.5,
+      outer-label: (
+        content: (value, label) => [#value],
+        radius: 130%,
+      )
+    )
+  }),
+  caption: [Durchschnittliche Entdeckung der zehn Unterschiede auf der Phishing-Landing-Page.]
+)
