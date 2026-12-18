@@ -206,9 +206,9 @@ diagram(
 
   node((2.6,1.3), [Einfache Bots/Scanner], stroke: none, fill: none),
   node((0.3,2.8), [Legitime Zielperson], stroke: none, fill: none),
-  node((0.9,3.2), [Security-Analyst], stroke: none, fill: none),
-  node((2.1,3.3), [Bots/Scanner], stroke: none, fill: none),
-  node((2.6,3), [Falsches Land], stroke: none, fill: none),
+  node((0.9,3.2), [], stroke: none, fill: none),
+  node((2.1,3.3), [], stroke: none, fill: none),
+  node((2.6,3), [], stroke: none, fill: none),
 
   // Ebene 4: 
   node((0,5), [Landing-Page], corner-radius: 5pt, fill: rgb("#c0e3cf")),

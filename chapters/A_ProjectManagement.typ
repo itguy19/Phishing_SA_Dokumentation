@@ -88,11 +88,12 @@ Für die Studienarbeit gilt die *\~240 Stunden* Arbeitszeit einzuplanen.
   [Nr.], [Datum], [Zeit], [Name], [Teilnehmende],
 
   [1.], [29.09.2026], [11:00-11:30], [Kick-off Meeting], [Dr. Arno Wagner, András Tarlós],
-  [2.], [29.09.2026], [18:00-19:00], [Requirements-Eng.], [Sandro Ackerman, András Tarlós],
-  [3.], [], [], [], [],
+  [2.], [29.09.2026], [18:00-19:00], [Requirements-Eng.], [Sandro Ackermann, András Tarlós],
+  [3.], [26.10.2026], [15:10-15:30], [Statusmeeting 1], [Dr. Arno Wagner, András Tarlós],
+  [4.], [02.11.2026], [19:30-20:30], [Statusmeeting 2], [Sandro Ackermann, András Tarlós],
+  [5.], [18.12.2026], [13:00-15:00], [Abschlusspräsentation], [Dr. Arno Wagner, Sandro Ackermann, András Tarlós],
 )
 
-#pagebreak()
 === Protokoll
 
 ==== Kick-off Meeting
@@ -157,7 +158,6 @@ Für die Studienarbeit gilt die *\~240 Stunden* Arbeitszeit einzuplanen.
   )
 ]
 
-#pagebreak()
 ==== Requirements-Engineering
 
 #let protocol-field(label, content) = {
@@ -179,7 +179,7 @@ Für die Studienarbeit gilt die *\~240 Stunden* Arbeitszeit einzuplanen.
 )[
   #protocol-field(
     "Teilnehmende",
-    [Sandro Ackerman, András Tarlós],
+    [Sandro Ackermann, András Tarlós],
   )
 
   #protocol-field(
@@ -220,3 +220,162 @@ Für die Studienarbeit gilt die *\~240 Stunden* Arbeitszeit einzuplanen.
 ]
 
 
+=== Statusmeeting 1
+
+#let protocol-field(label, content) = {
+  grid(
+    columns: (2.8cm, 1fr),
+    column-gutter: 1em,
+    inset: (top: 0.30em, bottom: 0.30em),
+    align: (left, left),
+    [#text(weight: "bold")[#label]],
+    [#content],
+  )
+}
+
+#block(
+  width: 100%,
+  stroke: 0.7pt + luma(180),
+  radius: 4pt,
+  inset: 0.8em,
+)[
+  #protocol-field(
+    "Teilnehmende",
+    [Dr. Arno Wagner, András Tarlós],
+  )
+
+  #protocol-field(
+    "Datum",
+    [26.10.2026],
+  )
+
+  #protocol-field(
+    "Uhrzeit",
+    [15:10-15:30],
+  )
+
+  #protocol-field(
+    "Ablauf",
+    [
+      1. Tarlós stellt die verschiedenen Layer der Verteidigung in der Tiefe vor.
+      2. Tarlós versucht, den aktuellen Stand der Phishing-Landing-Page zu zeigen, wegen eines Logik-Fehlers ist das aber nicht möglich.
+      3. Dr. Wagner gibt Feedback.
+    ],
+  )
+
+  #protocol-field(
+    "Erkenntnisse",
+    [
+- Reverse-DNS-Queries sind zu langsam in diesem Kontext. => Lieber diese Technik nicht verwenden.
+    ],
+  )
+]
+
+
+=== Statusmeeting 2
+
+
+#let protocol-field(label, content) = {
+  grid(
+    columns: (2.8cm, 1fr),
+    column-gutter: 1em,
+    inset: (top: 0.30em, bottom: 0.30em),
+    align: (left, left),
+    [#text(weight: "bold")[#label]],
+    [#content],
+  )
+}
+
+#block(
+  width: 100%,
+  stroke: 0.7pt + luma(180),
+  radius: 4pt,
+  inset: 0.8em,
+)[
+  #protocol-field(
+    "Teilnehmende",
+    [Sandro Ackermann, András Tarlós],
+  )
+
+  #protocol-field(
+    "Datum",
+    [02.11.2026],
+  )
+
+  #protocol-field(
+    "Uhrzeit",
+    [19:30-20:30],
+  )
+
+  #protocol-field(
+    "Ablauf",
+    [
+      1. Die Idee des Cloudflare Workers wird präsentiert.
+      2. Die aktuelle Phishing-Landing-Page-Version wird demonstriert.
+      3. Ackermann gibt Feedback.
+    ],
+  )
+
+  #protocol-field(
+    "Erkenntnisse",
+    [
+- Es ist wichtig, dass die E-Mail-Adresse beim Öffnen der Phishing-Landing-Page schon vorgefüllt ist.
+    ],
+  )
+]
+
+=== Abschlusspräsentation
+
+#let protocol-field(label, content) = {
+  grid(
+    columns: (2.8cm, 1fr),
+    column-gutter: 1em,
+    inset: (top: 0.30em, bottom: 0.30em),
+    align: (left, left),
+    [#text(weight: "bold")[#label]],
+    [#content],
+  )
+}
+
+#block(
+  width: 100%,
+  stroke: 0.7pt + luma(180),
+  radius: 4pt,
+  inset: 0.8em,
+)[
+  #protocol-field(
+    "Teilnehmende",
+    [Dr. Arno Wagner, Sandro Ackermann, András Tarlós],
+  )
+
+  #protocol-field(
+    "Datum",
+    [18.12.2026],
+  )
+
+  #protocol-field(
+    "Uhrzeit",
+    [13:00-15:00]],
+  )
+
+  #protocol-field(
+    "Ablauf",
+    [
+      1. Tarlós präsentiert die Ergebnisse der Studienarbeit.
+        - Überblick über das Projekt zeigen.
+        - GoPhish-Demonstration.
+        - Phishing-Landing-Page-Variationen zeigen.
+        - Ansible-Playbook des GoPhish-Servers zeigen.
+        - Cloudflare Worker inklusive Cloudflare Dashboard zeigen. 
+      2. Dr. Wagner und Ackermann stellen Fragen während der Präsentation.
+      3. Abschluss.
+    ],
+  )
+
+  #protocol-field(
+    "Erkenntnisse",
+    [
+- Dr. Arno Wagner und Sandro Ackermann sind über den Endzustand der Studienarbeit zumindest oberflächlich informiert.
+    ],
+  )
+]

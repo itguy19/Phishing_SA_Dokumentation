@@ -22,9 +22,13 @@ Ein _Content Delivery Network (CDN)_ für Webseiten. Anstatt einen Server direkt
 
 == Überblick
 
+=== Der Flow einer Anfrage durch die Phishing-Infrastruktur
+
 === Projekte Filestruktur
 
 === Aufsetzung und Konfiguration des Reverse-Proxys
+
+
 
 === Einrichtung des GoPhish-Servers
 
