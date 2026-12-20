@@ -58,5 +58,8 @@
 = Literaturverzeichnis
 #bibliography("refs.yaml", title: none, style: "ieee")
 
+= Hilfsmittelverzeichnis
+#include "chapters/F_Helps.typ"
+
 = Maldev Academy
 #include "chapters/G_MaldevAcademy.typ"

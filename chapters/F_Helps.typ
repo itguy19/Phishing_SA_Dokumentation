@@ -1,0 +1,19 @@
+#import "@preview/ost-ifs-thesis:1.0.0": styled-table
+
+
+#figure(
+  caption: [],
+  styled-table(
+    columns: (4.3cm, 1fr),
+    header: ("Name", "Beschreibung"),
+
+    [Literatur-Recherche], [Perplexity, Deepseek, Claude, Gemini.],
+    [Visualisierung], [Draw.io],
+    [Übersetzung], [DeepL Translate, Claude],
+    [Coding], [Deepseek],
+    [Textoptimierung, Rechtschreibe und Grammatikprüfung], [DeepL Write, Claude],
+    [Projektmanagement], [Outlook, Teams, Clockify],
+    [DevOps], [GitHub, Wrangler],
+  ),
+)
+
