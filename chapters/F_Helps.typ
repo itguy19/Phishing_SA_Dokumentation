@@ -2,7 +2,7 @@
 
 
 #figure(
-  caption: [],
+  caption: ["Hilfsmittelverzeichnis."],
   styled-table(
     columns: (4.3cm, 1fr),
     header: ("Name", "Beschreibung"),

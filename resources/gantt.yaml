@@ -6,20 +6,20 @@ headers:
   - week
 
 start: 2026-09-14
-end: 2026-12-18
+end: 2027-01-09
 
 tasks:
   - name: Studienarbeit
     subtasks:
       - name: Research (60h) 25%
         start: 2026-09-14
-        end: 2026-12-18
+        end: 2026-11-18
       - name: Administratives (12h) 5%
         start: 2026-09-14
-        end: 2026-12-18
+        end: 2027-01-09
       - name: Dokumentation (96h) 40%
         start: 2026-09-14
-        end: 2026-12-18
+        end: 2027-01-09
       - name: Technische-Umsetzung (60h) 25%
         start: 2026-10-05
         end: 2026-12-18
@@ -31,9 +31,6 @@ milestones:
   - name: "Beginn der Arbeit"
     date: 2026-09-14
     show-date: true
-  - name: "Abgabe der Studienarbeit"
-    date: 2026-12-18
-    show-date: true
   - name: "Abgabe des Drafts"
     date: 2026-11-30
     show-date: true
@@ -43,3 +40,7 @@ milestones:
   - name: "Abschluss der Analyse"
     date: 2026-10-05
     show-date: true
+  - name: "Abgabe der Studienarbeit"
+    date: 2027-01-09
+    show-date: true
+
