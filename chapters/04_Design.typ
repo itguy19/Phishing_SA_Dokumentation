@@ -180,7 +180,7 @@ diagram(
   node((2,0), [Bots/Scanner], corner-radius: 5pt, fill: red.lighten(70%)),
   node((3,0), [Sandbox-Umgebung], corner-radius: 5pt, fill: red.lighten(70%)),
 
-  // Ebene 1: Cloudflare Worker
+  // Ebene 1: _Cloudflare Worker_
   node((1.5,1), [L1 (Reverse-Proxy)], corner-radius: 5pt, fill: rgb("#c0e3cf")),
   edge((0,0), (1.5,1), "-|>", stroke: rgb("#207243")),
   edge((1,0), (1.5,1), "-|>", stroke: red),

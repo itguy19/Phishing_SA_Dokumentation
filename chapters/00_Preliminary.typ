@@ -48,5 +48,6 @@ An dieser Stelle möchte ich mich herzlich für die Unterstützung während der 
     [DL], [Deep Learning],
     [CNN], [Convolutional Neural Network],
     [OPSEC], [Operational Security],
+    [VPC], [Virtual Private Cloud],
   ),
 )

@@ -310,7 +310,7 @@ Für die Studienarbeit gilt die *\~240 Stunden* Arbeitszeit einzuplanen.
   #protocol-field(
     "Ablauf",
     [
-      1. Die Idee des Cloudflare Workers wird präsentiert.
+      1. Die Idee des _Cloudflare Workers_ wird präsentiert.
       2. Die aktuelle Phishing-Landing-Page-Version wird demonstriert.
       3. Ackermann gibt Feedback.
     ],
@@ -355,7 +355,7 @@ Für die Studienarbeit gilt die *\~240 Stunden* Arbeitszeit einzuplanen.
 
   #protocol-field(
     "Uhrzeit",
-    [13:00-15:00]],
+    [13:00-15:00],
   )
 
   #protocol-field(
@@ -366,7 +366,7 @@ Für die Studienarbeit gilt die *\~240 Stunden* Arbeitszeit einzuplanen.
         - GoPhish-Demonstration.
         - Phishing-Landing-Page-Variationen zeigen.
         - Ansible-Playbook des GoPhish-Servers zeigen.
-        - Cloudflare Worker inklusive Cloudflare Dashboard zeigen. 
+        - _Cloudflare Worker_ inklusive Cloudflare Dashboard zeigen. 
       2. Dr. Wagner und Ackermann stellen Fragen während der Präsentation.
       3. Abschluss.
     ],

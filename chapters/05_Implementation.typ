@@ -18,19 +18,46 @@ Ein Open-Source-Tool für IT-Automatisierung. Dieses Tool wird mit dem Ziel eing
 
 === Cloudflare
 
-Ein _Content Delivery Network (CDN)_ für Webseiten. Anstatt einen Server direkt ins Internet zu stellen, kann Cloudflares weltweites Netzwerk vor einer Webseite dazwischen geschaltet werden. Für diese Arbeit werden zwei Cloudflare-Technologien verwendet: Workers und Tunneling. Cloudflare Workers agieren als der Eintrittspunkt ins Cloudflare-Netzwerk und können kleine Programme ausführen, um den Internet-Verkehr zu analysieren, und den Verkehr weiterzuleiten. Der Cloudflare-Tunnel ist für die Verbindung zwischen dem Worker und dem GoPhish-Server verantwortlich.
+Ein _Content Delivery Network (CDN)_ für Webseiten. Anstatt einen Server direkt ins Internet zu stellen, kann Cloudflares weltweites Netzwerk vor einer Webseite dazwischen geschaltet werden. Für diese Arbeit werden zwei Cloudflare-Technologien verwendet: Workers und Tunneling. _Cloudflare Workers_ agieren als der Eintrittspunkt ins Cloudflare-Netzwerk und können kleine Programme ausführen, um den Internet-Verkehr zu analysieren, und den Verkehr weiterzuleiten. Der Cloudflare-Tunnel ist für die Verbindung zwischen dem Worker und dem GoPhish-Server verantwortlich.
+
+#pagebreak()
 
 == Überblick
 
-=== Der Flow einer Anfrage durch die Phishing-Infrastruktur
+=== Vom Design zur Implementation
 
-=== Projekte Filestruktur
+=== Komponenten
 
-=== Aufsetzung und Konfiguration des Reverse-Proxys
+#pagebreak()
+
+=== Request-Flow der Phishing-Infrastruktur
+
+Da die Phishing-Infrastruktur aus mehreren Komponenten besteht, die miteinander verbunden sind, ist es durchaus sinnvoll, den Request-Flow einer Zielperson zum Phishing-Server zu beschreiben.
+
+Eine Phishing-Simulation hat begonnen: Die Phishing-E-Mails wurden an den Mitarbeiter einer Grossfirma ausgeschickt. Wie es auf dem unten stehenden Diagramm @request-flow-phishing-infrastruktur zu sehen ist, öffnet die Zielperson den Phishing-Link im E-Mail und wird zur Domain `login.secureintact.ch` weitergeleitet *(1)*. Diese Domain ist auf Cloudflares Domain-Servern eingetragen worden und zeigt auf einen _Cloudflare Worker_ in Cloudflares Netzwerk; somit wird die Anfrage der Zielperson an den diesen weitergeschickt.
+
+Der _Cloudflare Worker_ *(2)* -- dessen Logik im Rahmen der Arbeit entwickelt wurde -- empfängt die Anfrage und verarbeitet sie. Anhand deterministischer Regeln wird die Anfrage analysiert und entschieden, ob sie von einer legitimen Zielperson oder von einm Bot / Scanner jeglicher Art stammt. In diesem Fall stuft der Worker sie als legitim ein und leitet die Anfrage an einen vordefinierten VPC-Service weiter.
+
+Der VPC-Service *(3)* ist eine kleine, triviale, jedoch unerlässliche Komponente der Infrastruktur. Er verbindet den _Cloudflare Worker_ mit dem _Cloudflare Tunnel_.
+
+
+#figure(
+  image("/assets/request-flow-diagram.png"),
+  caption: ["Diagramm über den Request-Flow der Phishing-Infrastruktur."],
+) <request-flow-phishing-infrastruktur>
+
+Die Anfrage geht danach durch den _Cloudflare Tunnel_ *(4)*, welcher post-quantum verschlüsselt eine sichere Verbindung zwischen dem Cloudflare-Netzwerk und dem GoPhish-Server aufbaut. Damit ein solcher Tunnel erstellt werden kann, muss ein Daemon *(5)* auf dem Server gestartet werden; dies stellt sicher, dass die Verbindung ständig am Leben bleibt. 
+
+Somit erreicht die Anfrage den GoPhish-Server, welcher die Phishing-Landing-Page der Phishing-Simulation hostet und sie der Zielperson anzeigt. Auf diese Art und Weise erreicht die Anfrage aus dem Internet, ausgehend von einer Zielperson, den GoPhish-Server hinter dem Cloudflare-Netzwerk.
+
+#pagebreak()
+
+
+=== Reverse-Proxy auf Cloudflare
 
 
 
-=== Einrichtung des GoPhish-Servers
+=== GoPhish-Server auf Azure
 
 Damit die einmalige Konfiguration des GoPhish-Servers auch für diese Arbeit transparent bleibt, wurde grössteils Ansible verwendet. Damit kann sichergestellt werden, dass bei einem zweiten Setup die Konfiguration identisch bleibt.
 
@@ -111,7 +138,7 @@ Nach dem alles in `<head>` geladen wurde, wird der `<body>`-Tag gerendert. Der `
 
 Wie im letzten Kapitel erwähnt, war das Entwicklungs-Motto der Phishing-Landing-Page *"Ähnlich, jedoch nicht identisch."* Deswegen kann ein perfekter Klon der Phishing-Landing-Page nicht einfach so verwendet werden. Falls ein Phishing-Klon der Microsoft-Login-Webseite mit der `SingleFile`-Extension in einem Browser heruntergeladen und in VirusTotals Sandbox-Analyse unterzogen wird, erkennt VirusTotal sofort, dass es sich um ein Phishing-File handelt. Klone sind also leider ausser Frage.
 
-Beim Design der Phishing-Landing-Page wurde das typische Microsoft-Hintergrundbild mit den geometrischen Figuren durch neuen Formationen ersetzt (Siehe @schritt-1-phishing-page). Die bekannten vier Farben des Microsoft-Logos wurden leicht verändert, damit die RGB-Hexadezimalwerte nicht mit den Originalwerten übereinstimmen. Die typischen Microsoft-Login-Texte wurden leicht umgeschrieben, damit Sicherheitsscanner die Landing-Page nicht  anhand von Text-Signaturen erkennen können. Alle anderen Links im ersten Schritt, wie zum Beispiel #text(fill: blue)[Create one!] oder #text(fill: blue)[Can't access your accound?], leiten den Benutzer nicht auf andere Seiten weiter.
+Beim Design der Phishing-Landing-Page wurde das typische Microsoft-Hintergrundbild mit den geometrischen Figuren durch neuen Formationen ersetzt (Siehe @schritt-1-phishing-page). Die bekannten vier Farben des Microsoft-Logos wurden leicht verändert, damit die RGB-Hexadezimalwerte nicht mit den Originalwerten übereinstimmen. Die typischen Microsoft-Login-Texte wurden leicht umgeschrieben, damit Sicherheitsscanner die Landing-Page nicht  anhand von Text-Signaturen erkennen können. Alle anderen Links im ersten Schritt, wie zum Beispiel #text(fill: blue)[Create one!] oder #text(fill: blue)[Can't access your account?], leiten den Benutzer nicht auf andere Seiten weiter.
 
 #figure(
   image("/assets/schritt-1-phishing-page.png", width: 100%),
