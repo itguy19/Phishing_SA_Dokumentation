@@ -7,12 +7,12 @@
     columns: (4.3cm, 1fr),
     header: ("Name", "Beschreibung"),
 
-    [Literatur-Recherche], [Perplexity, Deepseek, Claude, Gemini.],
+    [Literatur-Recherche], [Perplexity, Deepseek, Claude, Gemini],
     [Visualisierung], [Draw.io],
     [Übersetzung], [DeepL Translate, Claude],
     [Coding], [Deepseek],
     [Textoptimierung, Rechtschreibe und Grammatikprüfung], [DeepL Write, Claude],
-    [Projektmanagement], [Outlook, Teams, Clockify],
+    [Projektmanagement], [Outlook, Teams, WhatsApp, Clockify],
     [DevOps], [GitHub, Wrangler],
   ),
 )

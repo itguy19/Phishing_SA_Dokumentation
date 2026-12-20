@@ -50,9 +50,6 @@ Die Anfrage geht danach durch den _Cloudflare Tunnel_ *(4)*, welcher post-quantu
 
 Somit erreicht die Anfrage den GoPhish-Server, welcher die Phishing-Landing-Page der Phishing-Simulation hostet und sie der Zielperson anzeigt. Auf diese Art und Weise erreicht die Anfrage aus dem Internet, ausgehend von einer Zielperson, den GoPhish-Server hinter dem Cloudflare-Netzwerk.
 
-#pagebreak()
-
-
 === Reverse-Proxy auf Cloudflare
 
 
