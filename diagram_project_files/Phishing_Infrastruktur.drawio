@@ -1004,14 +1004,64 @@
         <mxCell id="aaPjrLC-h2G8MpdRnTrW-93" value="" style="shape=curlyBracket;whiteSpace=wrap;html=1;rounded=1;flipH=1;labelPosition=right;verticalLabelPosition=middle;align=left;verticalAlign=middle;size=0.5;rotation=-90;" vertex="1" parent="1">
           <mxGeometry x="420.15" y="4304.07" width="40" height="521.87" as="geometry" />
         </mxCell>
-        <mxCell id="aaPjrLC-h2G8MpdRnTrW-94" value="&lt;span style=&quot;font-size: 18px;&quot;&gt;Server Automation with Ansible&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+        <mxCell id="aaPjrLC-h2G8MpdRnTrW-94" value="&lt;span style=&quot;font-size: 18px;&quot;&gt;GoPhish Server Automation with Ansible&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
           <mxGeometry x="180" y="4600" width="160" height="60" as="geometry" />
         </mxCell>
         <mxCell id="aaPjrLC-h2G8MpdRnTrW-95" value="&lt;span style=&quot;font-size: 18px;&quot;&gt;Phishing Cloudflare Worker Code&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
           <mxGeometry x="352.96" y="4600" width="167.04" height="60" as="geometry" />
         </mxCell>
-        <mxCell id="aaPjrLC-h2G8MpdRnTrW-96" value="&lt;span style=&quot;font-size: 18px;&quot;&gt;Phishing Landing Page Variants&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+        <mxCell id="aaPjrLC-h2G8MpdRnTrW-96" value="&lt;span style=&quot;font-size: 18px;&quot;&gt;Phishing Landing Page Variations&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
           <mxGeometry x="530" y="4600" width="170" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="aaPjrLC-h2G8MpdRnTrW-98" value="" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="1805.25" y="900" width="580" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="aaPjrLC-h2G8MpdRnTrW-99" value="&lt;b&gt;&lt;font face=&quot;Comic Sans MS&quot; style=&quot;font-size: 16px;&quot;&gt;Die drei Verteidigungslinien gegen&amp;nbsp;&lt;/font&gt;&lt;/b&gt;&lt;b style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;&lt;font face=&quot;Comic Sans MS&quot; style=&quot;font-size: 16px;&quot;&gt;die Kompromittierung&amp;nbsp;&lt;/font&gt;&lt;/b&gt;&lt;div&gt;&lt;b style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;&lt;font face=&quot;Comic Sans MS&quot; style=&quot;font-size: 16px;&quot;&gt;der Phishing-Infrastruktur&lt;/font&gt;&lt;/b&gt;&lt;/div&gt;" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontStyle=4" vertex="1" parent="1">
+          <mxGeometry x="1760" y="915.3399999999999" width="671.5" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="aaPjrLC-h2G8MpdRnTrW-100" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="1825.25" y="960" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="aaPjrLC-h2G8MpdRnTrW-101" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="2012.25" y="960" width="163" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="aaPjrLC-h2G8MpdRnTrW-102" value="&lt;br&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="2205.25" y="960" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="aaPjrLC-h2G8MpdRnTrW-103" value="" style="endArrow=classic;html=1;rounded=0;startSize=12;endSize=6;entryX=0.5;entryY=1;entryDx=0;entryDy=0;exitX=0.07;exitY=0.4;exitDx=0;exitDy=0;exitPerimeter=0;" edge="1" parent="1" source="aaPjrLC-h2G8MpdRnTrW-106" target="aaPjrLC-h2G8MpdRnTrW-108">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="1615.25" y="990" as="sourcePoint" />
+            <mxPoint x="1785.25" y="990" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aaPjrLC-h2G8MpdRnTrW-104" value="&lt;font face=&quot;Comic Sans MS&quot;&gt;HTTPS-Anfrage&lt;/font&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="aaPjrLC-h2G8MpdRnTrW-103">
+          <mxGeometry x="-0.0978" y="1" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aaPjrLC-h2G8MpdRnTrW-105" value="" style="endArrow=classic;html=1;rounded=0;startSize=12;endSize=6;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" edge="1" parent="1" source="aaPjrLC-h2G8MpdRnTrW-100" target="aaPjrLC-h2G8MpdRnTrW-101">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="1935.25" y="980" as="sourcePoint" />
+            <mxPoint x="2005.25" y="980" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aaPjrLC-h2G8MpdRnTrW-106" value="&lt;font face=&quot;Comic Sans MS&quot; style=&quot;font-size: 14px;&quot;&gt;Internet&lt;/font&gt;" style="ellipse;shape=cloud;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="2008.75" y="1070" width="170" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="aaPjrLC-h2G8MpdRnTrW-107" value="" style="endArrow=classic;html=1;rounded=0;startSize=12;endSize=6;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" edge="1" parent="1" source="aaPjrLC-h2G8MpdRnTrW-101" target="aaPjrLC-h2G8MpdRnTrW-102">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="2065.25" y="1030" as="sourcePoint" />
+            <mxPoint x="2086.25" y="1030" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aaPjrLC-h2G8MpdRnTrW-108" value="&lt;font face=&quot;Comic Sans MS&quot;&gt;&lt;b&gt;&lt;u&gt;L1: Cloudflare&lt;/u&gt;&lt;/b&gt;&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="1825.25" y="960" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="aaPjrLC-h2G8MpdRnTrW-109" value="&lt;font face=&quot;Comic Sans MS&quot;&gt;&lt;b&gt;&lt;u&gt;L2: Cloudflare Worker&lt;/u&gt;&lt;/b&gt;&lt;br&gt;&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="2015.25" y="960" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="aaPjrLC-h2G8MpdRnTrW-110" value="&lt;font face=&quot;Comic Sans MS&quot;&gt;&lt;b&gt;&lt;u&gt;L3: GoPhish-Server&lt;/u&gt;&lt;/b&gt;&lt;br&gt;&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="2205.25" y="960" width="160" height="60" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

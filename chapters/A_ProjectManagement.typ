@@ -17,13 +17,6 @@ Für die Studienarbeit gilt die *\~240 Stunden* Arbeitszeit einzuplanen.
 #pagebreak()
 #set page(flipped: false)
 
-== Vorgehen im Projekt
-(Prozess, Workflows, Meilensteine)
-
-== Qualitätssicherung
-(Test-Philosophie, Definition of Done, CI/CD-Pipelines, Reviews)
-
-#pagebreak()
 == Risikomanagement
 
 === Pre-Mitigation Risiken

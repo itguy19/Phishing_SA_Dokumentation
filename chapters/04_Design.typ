@@ -47,12 +47,12 @@ Um den Erfolg der Simulation zu gewährleisten und um eine allfällige Detektion
 
 
 #figure(
-  caption: [],
+  caption: [Liste der Härtungsmassnahmen im GoPhish-Code.],
   styled-table(
     columns: (4.3cm, 1fr),
     header: ("Name", "Beschreibung"),
 
-    [RID Länge], [Steht für "Recipient ID". Dieser Wert wird pro Zielperson generiert, damit GoPhish individuell diese tracken kann. Standardmässig ist die Länge dieses Wertes 7 und ist ein alfanumerischer String. Bei dieser Arbeit wird die Länge auf 14 hochgeschraubt.],
+    [RID-Länge], [Steht für "Recipient ID". Dieser Wert wird pro Zielperson generiert, damit GoPhish individuell diese tracken kann. Standardmässig ist die Länge dieses Wertes 7 und ist ein alfanumerischer String. Bei dieser Arbeit wird die Länge auf 14 hochgeschraubt.],
     [Empfänger-Parameter], [Dieser Parameter heisst standardmässig `rid`. Dieser Parameter gehört zu dem Phishing-Link, der an einer Zielperson geschickt wird und sieht folgendermassen aus: `https://x.y/?rid=s81k081`. `rid` ist ein eindeutiges Zeichen für GoPhish und wird wegen dem zu `openaccess` umbenannt.],
     [Kontakt-Header], [Der Kontakt-Header in einem von GoPhish gesendeten E-Mails heisst standardmässig `X-Gophish-Contact`. Dieser Name wird zu `X-Secure-Contact` umbenannt.],
     [Signatur-Header], [Ähnlich wie beim Kontakt-Header wird der Header `X-Signature-Header` auch umbenannt zu `X-Access-Token`],
@@ -71,7 +71,7 @@ Um eine hohe OPSEC zu erreichen, müssen verschiedene Sicherheitsmassnahmen und 
 #figure(
   image("/assets/1-bots-2-analysis.png", width: 59%),
   caption: [
-    Die zwei OPSEC-Kategorien
+    Die zwei OPSEC-Kategorien.
   ],
 )
 

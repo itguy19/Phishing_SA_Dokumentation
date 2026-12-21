@@ -2,7 +2,7 @@
 
 == Learnings
 
-Dank dieser Arbeit durfte ich in die Welt des Phishings eintauchen. Niemals hätte ich erwartet, wie tief dieses Thema ausgearbeitet ist: wie viele Techniken von den Versendern eingesetzt werden, um Sicherheitsmassnahmen zu umgehen, sowie wie zahlreich die Massnahmen und Technologien sind, die zur Erkennung von Phishing-Landing-Pages verwendet werden. 
+Dank dieser Arbeit durfte ich in die Welt des Phishings eintauchen. Niemals hätte ich erwartet, wie tief dieses Thema ausgearbeitet ist: Wie viele Techniken von den Versendern eingesetzt werden, um Sicherheitsmassnahmen zu umgehen, sowie wie zahlreich die Massnahmen und Technologien sind, die zur Erkennung von Phishing-Landing-Pages verwendet werden. 
 
 Die Komplexität der Massnahmen ist beachtlich. Es gibt eine Vielzahl an Techniken, die auch in dieser Arbeit nicht eingesetzt wurden, die aber das Potenzial hätten, die Infrastruktur zu verbessern.
 

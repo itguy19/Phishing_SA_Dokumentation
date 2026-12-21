@@ -2,17 +2,16 @@
 
 = Validierung
 
-== Guidelines
+== Testing des Cloudflare Workers Code
 
-#lorem(35)
+
 
 == Experimente
 
 
-=== Statistische und dynamische Analyse
+=== E-Mails an 10 E-Mail-Adressen
 
-
-=== Live-Analyse
+=== Online Scanner
 
 #pagebreak()
 

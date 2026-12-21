@@ -26,18 +26,31 @@ Ein _Content Delivery Network (CDN)_ für Webseiten. Anstatt einen Server direkt
 
 === Vom Design zur Implementation
 
+Im Kapitel Konzeption unter Design wurde die fortgeschrittene Infrastruktur in @fortgeschrittene-infrastruktur dargestellt. Nun wird in diesem Kapitel die vorherige Abbildung weiter angepasst und ergänzt, damit auch die ausgewählten Technologien zu sehen sind. In @erweiterte-fortgeschrittene-infrastruktur ist diese Erweiterung ersichtlich.
 
+Falls Empfänger `A` oder `B` auf ihren Phishing-Link im erhaltenen E-Mail klicken, werden sie in Cloudflares Netzwerk weitergeleitet, in dem spezialisierte Cloudflare Workers ihre Anfragen verarbeiten. Danach werden die Anfragen an eine Azure VM weitergeschickt, auf der GoPhish installiert ist. Damit werden auch die verwendeten Technologien ersichtlich: Die Reverse-Proxys `R1` und `R2` sind konfigurierte Cloudflare Workers, und `G` ist eine kleine, einfache virtuelle Maschine auf Azure.
 
 #figure(
   image("/assets/fortgeschrittene-infrastruktur-mit-technologien.png"),
-  caption: []
-)
+  caption: [Erweiteres Diagramm mit beschrifteten Technologien.]
+) <erweiterte-fortgeschrittene-infrastruktur>
+
+#pagebreak()
 
 === Komponenten
 
+Da diese Arbeit aus mehreren Komponenten besteht, wurden bei der Implementierung drei verschiedene Verzeichnisse erstellt, in denen die Logik der jeweiligen Komponenten abgespeichert wurde.
+
+Die ganze Arbeit befindet sich in einem einzigen GitHub-Repository. Alle Projekt-Komponenten beinhalten eine `README.md`-Datei und sind sinngemäss auf Englisch dokumentiert worden.
+
+Das erste Verzeichnis beinhaltet ein Ansible-Playbook für das Aufsetzen und die Härtung des GoPhish-Servers. Dies soll die Nachvollziehbarkeit und Transparenz der Konfiguration erhöhen, da sich im Playbook nachlesen und reproduzieren lässt, wie der GoPhish-Server dieser Arbeit konfiguriert wurde.
+
+Das zweite Verzeichnis beinhaltet JavaScript-Code, welcher das Verhalten des Cloudflare Workers definiert, das heisst, wie er Anfragen von Clients verarbeiten soll.
+
+Das letzte Verzeichnis beinhaltet vier Phishing-Landing-Page-Varianten. Hier soll die Entwicklung der Phishing-Landing-Pages nachvollziehbar werden, die anschliessend auf dem GoPhish-Server hochgeladen wurden, damit sie bei Phishing-Simulationen verwendet werden können. Das Verzeichnis beinhaltet einen Klon der echten Microsoft-Login-Webseite; die produktive und obfuszierte Version der Phishing-Landing-Page; eine Debug-Version mit `console.log()`-Aufrufen, damit das Verhalten der Webseite klarer wird; und eine _defanged_ Version der Phishing-Landing-Page, die das Passwort einer Zielperson nicht stehlt, sondern einfach ein GIF anzeigt.
 
 #figure(
-  image("/assets/image.png", width: 80%),
+  image("/assets/github-komponenten-diagramm.png", width: 90%),
   caption: [Komponenten dieser Arbeit auf GitHub.]
 )
 
@@ -97,6 +110,10 @@ sequenceDiagram
 
     Note over W,D: Bei Exception → logError → Decoy('DEFAULT') → ggf. 503
 ")
+
+#image("/assets/image.png")
+
+#image("/assets/image-1.png")
 
 === GoPhish-Server auf Azure
 
@@ -172,6 +189,10 @@ Nach dem alles in `<head>` geladen wurde, wird der `<body>`-Tag gerendert. Der `
   ```,
   caption: [Gekürzter Code von `login.html`.],
 )
+
+==== Anti-Analysis-Massnahmen und Fähigkeiten
+
+
 
 #pagebreak()
 
