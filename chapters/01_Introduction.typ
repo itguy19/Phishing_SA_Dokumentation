@@ -12,7 +12,7 @@ In letzter Zeit erkennen Sicherheitssysteme jedoch die Phishing-Landing-Pages de
 Eine Phishing-Simulation läuft im Allgemeinen wie in @phishing-simulation-ablauf dargestellt ab:
 
 #figure(
-  image("/assets/phishing_simulation.png"),
+  image("/assets/phishing-simulation.png"),
   caption: [
     Ablauf einer Phishing-Simulation
   ],

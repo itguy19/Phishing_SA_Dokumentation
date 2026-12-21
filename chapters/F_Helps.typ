@@ -2,7 +2,7 @@
 
 
 #figure(
-  caption: ["Hilfsmittelverzeichnis."],
+  caption: [Hilfsmittelverzeichnis.],
   styled-table(
     columns: (4.3cm, 1fr),
     header: ("Name", "Beschreibung"),
@@ -12,6 +12,7 @@
     [Übersetzung], [DeepL Translate, Claude],
     [Coding], [Deepseek],
     [Textoptimierung, Rechtschreibe und Grammatikprüfung], [DeepL Write, Claude],
+    [Dokumentation], [Visual Studio Code, Typst],
     [Projektmanagement], [Outlook, Teams, WhatsApp, Clockify],
     [DevOps], [GitHub, Wrangler],
   ),

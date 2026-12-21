@@ -18,7 +18,7 @@ Ein Open-Source-Tool für IT-Automatisierung. Dieses Tool wird mit dem Ziel eing
 
 === Cloudflare
 
-Ein _Content Delivery Network (CDN)_ für Webseiten. Anstatt einen Server direkt ins Internet zu stellen, kann Cloudflares weltweites Netzwerk vor einer Webseite dazwischen geschaltet werden. Für diese Arbeit werden zwei Cloudflare-Technologien verwendet: Workers und Tunneling. _Cloudflare Workers_ agieren als der Eintrittspunkt ins Cloudflare-Netzwerk und können kleine Programme ausführen, um den Internet-Verkehr zu analysieren, und den Verkehr weiterzuleiten. Der Cloudflare-Tunnel ist für die Verbindung zwischen dem Worker und dem GoPhish-Server verantwortlich.
+Ein _Content Delivery Network (CDN)_ für Webseiten. Anstatt einen Server direkt ins Internet zu stellen, kann Cloudflares weltweites Netzwerk vor einer Webseite dazwischen geschaltet werden. Für diese Arbeit werden zwei Cloudflare-Technologien verwendet: Workers und Tunneling. _Cloudflare Workers_ agieren als serverlose Funktionen und als Eintrittspunkte ins Cloudflare-Netzwerk und können kleine Programme ausführen, um den Internet-Verkehr zu analysieren, und den verarbeiteten Verkehr schlussendlich weiterleiten. Der Cloudflare-Tunnel ist für die Verbindung zwischen dem Worker und dem GoPhish-Server verantwortlich.
 
 #pagebreak()
 
@@ -26,7 +26,20 @@ Ein _Content Delivery Network (CDN)_ für Webseiten. Anstatt einen Server direkt
 
 === Vom Design zur Implementation
 
+
+
+#figure(
+  image("/assets/fortgeschrittene-infrastruktur-mit-technologien.png"),
+  caption: []
+)
+
 === Komponenten
+
+
+#figure(
+  image("/assets/image.png", width: 80%),
+  caption: [Komponenten dieser Arbeit auf GitHub.]
+)
 
 #pagebreak()
 
@@ -40,10 +53,9 @@ Der _Cloudflare Worker_ *(2)* -- dessen Logik im Rahmen der Arbeit entwickelt wu
 
 Der VPC-Service *(3)* ist eine kleine, triviale, jedoch unerlässliche Komponente der Infrastruktur. Er verbindet den _Cloudflare Worker_ mit dem _Cloudflare Tunnel_.
 
-
 #figure(
   image("/assets/request-flow-diagram.png"),
-  caption: ["Diagramm über den Request-Flow der Phishing-Infrastruktur."],
+  caption: [Diagramm über den Request-Flow der Phishing-Infrastruktur.],
 ) <request-flow-phishing-infrastruktur>
 
 Die Anfrage geht danach durch den _Cloudflare Tunnel_ *(4)*, welcher post-quantum verschlüsselt eine sichere Verbindung zwischen dem Cloudflare-Netzwerk und dem GoPhish-Server aufbaut. Damit ein solcher Tunnel erstellt werden kann, muss ein Daemon *(5)* auf dem Server gestartet werden; dies stellt sicher, dass die Verbindung ständig am Leben bleibt. 
@@ -52,7 +64,39 @@ Somit erreicht die Anfrage den GoPhish-Server, welcher die Phishing-Landing-Page
 
 === Reverse-Proxy auf Cloudflare
 
+#figure(
+  image("/assets/cloudflare-worker-code-gruppierung.png"),
+  caption: []
+)
+#import "@preview/merman:0.7.0": mermaid
 
+#mermaid("
+sequenceDiagram
+    autonumber
+    participant C as Client
+    participant W as Worker (index.js)
+    participant A as RequestAnalyzer
+    participant R as RiskEvaluationEngine
+    participant D as DecoyContentGenerator
+    participant V as VPC_SERVICE
+
+    C->>W: HTTP Request
+    W->>A: analyze(request)
+    A-->>W: analysis (IP, Geo, Route, Bot, Sandbox…)
+    W->>R: shouldEvade(analysis)
+    R-->>W: {shouldEvade, reason, score}
+
+    alt shouldEvade
+        W->>D: generateBenignContent(reason)
+        D-->>C: Tarn-Response (404/403/503…)
+    else allow
+        W->>V: fetch(127.0.0.1 + path)
+        V-->>W: Backend-Response
+        W-->>C: Response (gehärtete Header)
+    end
+
+    Note over W,D: Bei Exception → logError → Decoy('DEFAULT') → ggf. 503
+")
 
 === GoPhish-Server auf Azure
 
