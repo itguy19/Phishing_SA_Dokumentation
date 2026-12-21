@@ -8,10 +8,74 @@
 
 == Experimente
 
-
 === E-Mails an 10 E-Mail-Adressen
 
+Bei diesem Experiment wird eine neu registrierte Domain verwendet, die im Rahmen einer harmlosen Phishing-Simulation verwendet wird. Ziel ist es herauszufinden, wie der Verkehr sich verändert, nachdem die Phishing-URLs ausgeschickt werden, und ob E-Mail-Provider Bots einsetzen, um die URLs in E-Mails zu scannen. Die Empfänger des URLs werden die Phishing-Landing-Page im Verlauf des Experiments nicht öffnen, damit die Resultate nicht verzerrt werden.
+
+Hier werden die E-Mail-Provider Gmail, Protonmail und Outlook getestet.
+
+Das Experiment dauert fünf Tage, wobei der Verkehr auf Ebene der Domain sowie des Cloudflare Workers überprüft und ausgewertet wird. Befunde werden anschliessend dokumentiert.
+
+login.consortiums.ch
+
 === Online Scanner
+
+Bei diesem Experiment wird eine frische, neu registrierte Domain in der Phishing-URL verwendet und geschaut, was passiert, wenn auf diversen Online-Scannern die vollständige Phishing-URL gescannt wird. Dieses Experiment dauert fünf Tage lang und prüft einerseits die Resistenz der Bot-Abwehr- sowie Anti-Analysis-Massnahmen der Phishing-Infrastruktur, den Verkehr nach den Scans, sowie den Effekt der Scans auf die Phishing-Landing-Page. 
+
+https://login.enterprise4.ch/auth?client_id=fd59912d-2938-4dce-8b4b-2826d14f9941&openaccess=T8plsUUdngvegN
+
+https://tools.malwaretips.com/
+
+https://www.malwarebytes.com/scam-check/link
+
+https://radar.cloudflare.com/scan
+
+https://checkphish.bolster.ai/
+
+https://phishscan.io/
+
+https://www.virustotal.com/gui/home/url
+
+https://geopeeker.com/
+
+https://www.eset.com/us/home/link-checker/
+
+https://urlscan.io/
+
+https://rootscribe.com/tools/url-scanner
+
+https://scanify.to/app#/url
+
+=== Ausserhalb der Schweiz nicht blocken
+
+#image("/assets/image-6.png")
+
+21.12.2026 Anfang
+https://login.secureintact.ch/auth?client_id=fd59912d-2938-4dce-8b4b-2826d14f9941&openaccess=UeiDYpRBZ7qa99
+
+Malwarebytes wird Welcome to Our Website angezeigt: https://www.malwarebytes.com/scam-check/link#/results?url=https%3A%2F%2Flogin.secureintact.ch%2Fauth%3Fclient_id%3Dfd59912d-2938-4dce-8b4b-2826d14f9941%26openaccess%3DUeiDYpRBZ7qa99.
+
+
+
+
+Virustotal zeigt die Phishing-Webseite auf dem Screenshot an, aber keine der Antivirenscanner erkennen die Webseite als Phishing oder malicious.
+
+#image("/assets/image-2.png")
+
+
+A login address that shows only a placeholder page, on a domain about a month old
+The address looks like a sign-in link, but our review found only a generic page saying the business website will be available shortly. No login form, operator name or direct contact email appeared, and the parent domain secureintact.ch is about 1 month old. Antivirus and Safe Browsing checks came back clean, but with no operator identified and nothing independent vouching for the site, the score sits at Moderate Risk.
+
+#image("/assets/image-3.png")
+
+app.checkphish.ai:
+
+#image("/assets/image-4.png")
+
+https://scanify.to/app#/url
+
+https://scan.safetoopen.com/
+#image("/assets/image-5.png")
 
 #pagebreak()
 

@@ -77,6 +77,8 @@ Somit erreicht die Anfrage den GoPhish-Server, welcher die Phishing-Landing-Page
 
 === Reverse-Proxy auf Cloudflare
 
+DNS-Konfiguration, Transfer von Hostpoint. DNS Einträge auf cloudflares ändern.
+
 #figure(
   image("/assets/cloudflare-worker-code-gruppierung.png"),
   caption: []
@@ -110,6 +112,8 @@ sequenceDiagram
 
     Note over W,D: Bei Exception → logError → Decoy('DEFAULT') → ggf. 503
 ")
+
+https://developers.cloudflare.com/dns/zone-setups/full-setup/setup/
 
 #image("/assets/image.png")
 
