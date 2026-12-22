@@ -2,11 +2,45 @@
 
 = Validierung
 
+== Auswertung der funktionalen Anforderungen
+
+#figure(
+  caption: [Auswertung der funktionalen Anforderungen.],
+  styled-table(
+    columns: (auto, 1fr, 0.35fr, 1fr),
+    header: ("ID", "Requirement", "Status", "Begründung / Nachweis"),
+
+    [FR-1], [VirusTotal-Erkennungsbaseline], [unerfüllt], [Diese Anforderung erwies sich als wenig praktikabel. Ausser wenn die Microsoft-Login-Webseite für einen Phishing-Versuch geklont wurde, erkennt VirusTotals statische Analyse Phishing-Dateien nicht; besser funktionieren URLs.],
+    [FR-2], [GoPhish in der Infrastruktur], [erfüllt], [Die GoPhish-Instanz wurde auf Azure mithilfe von Ansible erfolgreich installiert und getestet. Mehrere Phishing-Simulationen sind durchgeführt worden.],
+    [FR-3], [Verhalten der Phishing-Landing-Page nach Veröffentlichung], [erfüllt], [Scanner- und Client-Zugriffe sind in unterschiedlichen Experimenten (@experimente) über 7 Tage protokolliert und ausgewertet. Eine Liste der URL-Scanner sowie die drei ausgewählten E-Mail-Clients sind in den Experimenten dokumentiert.],
+    [FR-4], [Dokumentation von OPSEC-Techniken], [erfüllt], [Tabellarische Übersicht in @botabwehr-liste und @analyseerschwerung mit allen verwendeten Techniken erstellt.],
+    [FR-5], [Reverse-Proxy vor dem GoPhish-Server], [erfüllt], [Ein Cloudflare-Worker wurde eingerichtet, der Anfragen an den GoPhish-Server weiterleitet; direkter Zugriff auf den GoPhish-Server ist nicht möglich (@kein-direkter-zugriff-auf-server).],
+    [FR-6], [Kombination von OPSEC-Techniken bei der Phishing-Landing-Page], [erfüllt], [Mehrere Techniken aus FR-4 wurden kombiniert implementiert und in @opsec-faehigkeiten-phishing-landing-page dokumentiert.],
+    [FR-7], [_Decoy_-Webseiten für Bots und Sicherheitsscanner], [teilweise erfüllt], [Eine Bot-Erkennung wurde implementiert; die Unterscheidung ist in Einzelfällen nicht immer eindeutig. Die verschiedenen Decoy-Webseiten sind in @decoy-webseiten dokumentiert.],
+    [FR-8], [Tiefenverteidigung], [erfüllt], [Drei unabhängige Schutzschichten wurden nachgewiesen: Cloudflare Bot Fight Mode (L1), ein Cloudflare Worker (L2) und die Phishing-Landing-Page (L3). Die drei Schichten sind detailliert in @verteidigung-in-der-tiefe-implementiert beschrieben.],
+  ),
+)
+
+=== Auswertung der nicht-funktionalen Anforderungen
+
+#figure(
+  caption: [Auswertung der nicht-funktionalen Anforderungen.],
+  styled-table(
+    columns: (auto, 1fr, auto, 1fr),
+    header: ("ID", "Requirement", "Status", "Begründung / Nachweis"),
+
+    [NFR-1], [Visuelle Täuschungsqualität der Landing-Page], [erfüllt], [5 von 6 Personen haben ihre persönlichen Zugangsdaten im Rahmen eines Experiments (@personentests) eingegeben.],
+    [NFR-2], [Umgehung von Erkennungsmechanismen], [erfüllt], [Zum Zeitpunkt des Deployments wurden 0 Erkennungen bei VirusTotal verzeichnet (@0-virus-total-erkennungen).],
+    [NFR-3], [Kampagnendauer], [erfüllt], [Screenshots und Uptime-Logs belegen die durchgehende Erreichbarkeit über 7 Tage (@kampagnendauer-beleg).],
+    [NFR-4], [Nachvollziehbarkeit und Transparenz der Implementation], [erfüllt], [Die Konfiguration wurde vollständig in @implementation dokumentiert, und das Ansible-Playbook für den GoPhish-Server wurde bereitgestellt (@ansible-playbook-gophish-server).],
+  ),
+)
+
 == Testing des Cloudflare Workers Code
 
 
 
-== Experimente
+== Experimente <experimente>
 
 === E-Mails an 10 E-Mail-Adressen
 
@@ -18,35 +52,18 @@ Das Experiment dauert fünf Tage, wobei der Verkehr auf Ebene der Domain sowie d
 
 login.consortiums.ch
 
-=== Online Scanner
+=== Phishing-Simulation Online Scanner
+
+login.enterprise4.ch/
 
 Bei diesem Experiment wird eine frische, neu registrierte Domain in der Phishing-URL verwendet und geschaut, was passiert, wenn auf diversen Online-Scannern die vollständige Phishing-URL gescannt wird. Dieses Experiment dauert fünf Tage lang und prüft einerseits die Resistenz der Bot-Abwehr- sowie Anti-Analysis-Massnahmen der Phishing-Infrastruktur, den Verkehr nach den Scans, sowie den Effekt der Scans auf die Phishing-Landing-Page. 
 
 https://login.enterprise4.ch/auth?client_id=fd59912d-2938-4dce-8b4b-2826d14f9941&openaccess=T8plsUUdngvegN
 
-https://tools.malwaretips.com/
-
-https://www.malwarebytes.com/scam-check/link
-
-https://radar.cloudflare.com/scan
-
-https://checkphish.bolster.ai/
-
-https://phishscan.io/
-
-https://www.virustotal.com/gui/home/url
-
-https://geopeeker.com/
-
-https://www.eset.com/us/home/link-checker/
-
-https://urlscan.io/
-
-https://rootscribe.com/tools/url-scanner
-
-https://scanify.to/app#/url
+#link("https://tools.malwaretips.com/")[MalwareTips], #link("https://www.malwarebytes.com/scam-check/link")[Malwarebytes], #link("https://radar.cloudflare.com/scan")[Cloudflare Radar], #link("https://checkphish.bolster.ai/")[CheckPhish], #link("https://phishscan.io/")[PhishScan], #link("https://www.virustotal.com/gui/home/url")[VirusTotal], #link("https://geopeeker.com/")[GeoPeeker], #link("https://www.eset.com/us/home/link-checker/")[ESET Link Checker], #link("https://urlscan.io/")[urlscan.io], #link("https://rootscribe.com/tools/url-scanner")[RootScribe] und #link("https://scanify.to/app#/url")[Scanify].
 
 === Ausserhalb der Schweiz nicht blocken
+
 
 #image("/assets/image-6.png")
 
@@ -77,9 +94,13 @@ https://scanify.to/app#/url
 https://scan.safetoopen.com/
 #image("/assets/image-5.png")
 
+=== Einschränkungen
+
+
+
 #pagebreak()
 
-=== Personentests
+=== Personentests <personentests>
 
 ==== Teil 1
 

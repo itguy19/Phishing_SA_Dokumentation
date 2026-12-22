@@ -35,6 +35,8 @@ Falls Empfänger `A` oder `B` auf ihren Phishing-Link im erhaltenen E-Mail klick
   caption: [Erweiteres Diagramm mit beschrifteten Technologien.]
 ) <erweiterte-fortgeschrittene-infrastruktur>
 
+=== Verteidigung in der Tiefe für die Phishing-Infrastruktur <verteidigung-in-der-tiefe-implementiert>
+
 #pagebreak()
 
 === Komponenten
@@ -76,6 +78,8 @@ Die Anfrage geht danach durch den _Cloudflare Tunnel_ *(4)*, welcher post-quantu
 Somit erreicht die Anfrage den GoPhish-Server, welcher die Phishing-Landing-Page der Phishing-Simulation hostet und sie der Zielperson anzeigt. Auf diese Art und Weise erreicht die Anfrage aus dem Internet, ausgehend von einer Zielperson, den GoPhish-Server hinter dem Cloudflare-Netzwerk.
 
 === Reverse-Proxy auf Cloudflare
+
+==== Decoy-Webseiten <decoy-webseiten>
 
 DNS-Konfiguration, Transfer von Hostpoint. DNS Einträge auf cloudflares ändern.
 
@@ -122,6 +126,8 @@ https://developers.cloudflare.com/dns/zone-setups/full-setup/setup/
 === GoPhish-Server auf Azure
 
 Damit die einmalige Konfiguration des GoPhish-Servers auch für diese Arbeit transparent bleibt, wurde grössteils Ansible verwendet. Damit kann sichergestellt werden, dass bei einem zweiten Setup die Konfiguration identisch bleibt.
+
+==== Ansible-Playbook des GoPhish-Servers <ansible-playbook-gophish-server>
 
 
 
@@ -194,7 +200,7 @@ Nach dem alles in `<head>` geladen wurde, wird der `<body>`-Tag gerendert. Der `
   caption: [Gekürzter Code von `login.html`.],
 )
 
-==== Anti-Analysis-Massnahmen und Fähigkeiten
+==== OPSEC-Techniken und Fähigkeiten der Phishing-Landing-Page <opsec-faehigkeiten-phishing-landing-page>
 
 
 

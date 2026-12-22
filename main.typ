@@ -59,7 +59,10 @@
 #bibliography("refs.yaml", title: none, style: "ieee")
 
 = Hilfsmittelverzeichnis
-#include "chapters/F_Helps.typ"
+#include "chapters/G_Helps.typ"
 
 = Maldev Academy
-#include "chapters/G_MaldevAcademy.typ"
+#include "chapters/I_MaldevAcademy.typ"
+
+= Anhang
+#include "chapters/H_Appendix.typ"

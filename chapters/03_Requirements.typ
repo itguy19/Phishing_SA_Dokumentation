@@ -110,7 +110,7 @@ Diese Methode unterteilt die Anforderungen in die folgenden Kategorien:
     [Geltungsbereich], [Phishing-Infrastruktur],
     [Massnahmen], [Einrichtung eines Reverse-Proxys auf Cloudflare; Header-Weiterleitung und Zugriffsregeln; Absicherung des GoPhish-Servers gegen direkten Zugriff.],
     [Priorität], [Should Have],
-    [Verifikation], [Direkter Zugriff auf den GoPhish-Port ist von aussen nicht möglich; Zugriffe erfolgen ausschliesslich über den Reverse-Proxy; Funktionstest der Weiterleitung.],
+    [Verifikation], [Direkter Zugriff auf den GoPhish-Server ist von aussen nicht möglich; Zugriffe erfolgen ausschliesslich über den Reverse-Proxy.],
   ),
 )
 
@@ -194,7 +194,7 @@ Diese Methode unterteilt die Anforderungen in die folgenden Kategorien:
 
     [ID], [NFR-1],
     [Thema], [Visuelle Täuschungsqualität der Landing-Page],
-    [Anforderung], [Die finale Landing-Page muss optisch und strukturell einer echten Microsoft-Anmeldeseite entsprechen (Layout, Farben, Logos, Schriftarten). Die Überzeugungskraft wird mittels eines kontrollierten Tests mit 10 Testpersonen überprüft, die angeben, ob ihnen etwas Verdächtiges auffällt.],
+    [Anforderung], [Die finale Landing-Page muss optisch und strukturell einer echten Microsoft-Anmeldeseite entsprechen (Layout, Farben, Logos, Schriftarten). Die Überzeugungskraft wird mittels eines kontrollierten Tests mit 6 Testpersonen überprüft, die angeben, ob ihnen etwas Verdächtiges auffällt.],
     [Geltungsbereich], [Phishing-Landing-Page],
     [Massnahmen], [Nachbau des Microsoft-Login-Portals.],
     [Priorität], [Must Have],

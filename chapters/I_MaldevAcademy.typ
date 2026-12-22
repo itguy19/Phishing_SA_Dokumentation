@@ -1,7 +1,7 @@
 #import "@preview/ost-ifs-thesis:1.0.0": styled-table
 
 #figure(
-  caption: [Maldev Academy Modul-Liste],
+  caption: [Maldev Academy Modul-Liste.],
   styled-table(
     columns: (auto, auto),
     header: ("Modul", "Name"),

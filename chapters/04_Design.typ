@@ -85,7 +85,7 @@ Die Listen basieren auf dem Kurs von mr.d0x et al. @maldev-academy-course-2026 u
 
 #pagebreak()
 
-=== Bot-Abwehr Strategien
+=== Bot-Abwehr Strategien <botabwehr-liste>
 
 Komplexität der Implementation: #text(rgb("#0a7900"))[Niedrig], #text(rgb("#d39e00"))[Mittel], #text(red)[Hoch].
 
@@ -113,7 +113,7 @@ Komplexität der Implementation: #text(rgb("#0a7900"))[Niedrig], #text(rgb("#d39
 
 #pagebreak()
 
-=== Strategien der Analyseerschwerung
+=== Strategien der Analyseerschwerung <analyseerschwerung>
 
 #figure(
   caption: [Liste von Analyseerschwerenden Massnahmen.],

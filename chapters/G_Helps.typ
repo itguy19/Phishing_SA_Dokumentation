@@ -14,6 +14,7 @@
     [Textoptimierung, Rechtschreibe und Grammatikprüfung], [DeepL Write, Claude],
     [Dokumentation], [Visual Studio Code, Typst],
     [Projektmanagement], [Outlook, Teams, WhatsApp, Clockify],
+    [Review- und Feedback-Generierung], [Claude, Deepseek],
     [DevOps], [GitHub, Wrangler],
   ),
 )
