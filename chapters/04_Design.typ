@@ -29,7 +29,7 @@ Bei diesem Setup wird pro Kunde ein Reverse-Proxy mit einer Domain und SSL-Zerti
 #figure(
   image("/assets/phishing-infrastruktur-bild.png"),
   caption: [
-    Fortgeschrittene Infrastruktur mit Revere-Proxies.
+    Fortgeschrittene Infrastruktur mit Reverse-Proxies.
   ],
 ) <fortgeschrittene-infrastruktur>
 

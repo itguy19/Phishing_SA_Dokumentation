@@ -191,9 +191,16 @@ microsoft-defender-safe-links:
 
 unisg-kmu-in-zahlen:
   type: misc
-  title: "KMU in Zahlen"
+  title: "Schweizer KMU. Eine Analyse der aktuellsten Zahlen – Ausgabe 2026"
   author:
-    - "KMU-HSG, Universität St. Gallen"
+    - "Fust, Alexander"
+    - "Fueglistaller, Urs"
+    - "Züger, Thomas"
+    - "Brunner, Christoph"
+    - "Graf, Alexander"
+  date: 2026
+  publisher:
+    name: "OBT und KMU-HSG"
   url:
     value: "https://web.archive.org/web/20260429054805/https://kmu.unisg.ch/de/forschung/kmu-in-zahlen/"
     date: "2026-04-29"

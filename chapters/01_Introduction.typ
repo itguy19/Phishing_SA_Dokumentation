@@ -1,3 +1,4 @@
+#import "@preview/ost-ifs-thesis:1.0.0": styled-table
 
 = Einleitung
 
@@ -24,9 +25,22 @@ Ziel dieser Arbeit ist, eine Phishing-Landing-Page für avantguard cyber securit
 
 == Begriffsdefinitionen
 
-Zielperson / Nutzer / Mitarbeiter / Benutzer
-Phishing-Landing-Page / Landing-Page / Phishing-Webseite
-Bots / Scanner / Sicherheitsscanner
+In der Arbeit kommen gewisse Wörter immer wieder vor, deren Bedeutung am Anfang geklärt werden muss. In diesem Kapitel werden mithilfe einer Liste ein gemeinsames Verständnis und ein gemeinsamer Wortschatz etabliert.
+
+#figure(
+  caption: [Liste von Begriffsdefinitionen.],
+  styled-table(
+    columns: (auto, auto),
+    header: ("Wort", "Bedeutung"),
+
+    [Zielperson], [Eine Person, an die im Rahmen einer Phishing-Simulation ein Phishing-E-Mail ausgeschickt wird; das könnte zum Beispiel eine Angestellte eines Unternehmens sein.],
+    [Phishing-Landing-Page], [In dieser Arbeit verwendete Synonyme sind Phishing-Webseite und Landing-Page. Gemeint ist eine täuschend echt aussehende Login-Webseite, die Zielpersonen auffordert, ihre Zugangsdaten einzugeben, um sie zu stehlen.],
+    [Sicherheitsscanner], [Automatisierte Prüf- oder Überwachungssysteme, die versteckte Gefahren, Zutritte oder Schwachstellen erkennen. ],
+    [Crawler], [Automatisierte Computerprogramme, die das Web systematisch über Hyperlinks durchsuchen.],
+    [Scanner], [Eine Software, die Webseiten automatisiert durchsucht.],
+    [Bots], [In dieser Arbeit sind mit Bots die verschiedenen Sicherheitsscanner, Crawler und Scanner gemeint, die das Internet durchforsten.],
+  ),
+)
 
 == Rahmenbedingungen
 

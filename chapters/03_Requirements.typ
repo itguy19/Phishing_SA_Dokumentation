@@ -19,12 +19,12 @@ Diese Methode unterteilt die Anforderungen in die folgenden Kategorien:
 
     [FR-1], [VirusTotal-Erkennungsbaseline], [Must Have],
     [FR-2], [GoPhish in der Infrastruktur], [Must Have],
-    [FR-3], [Verhalten der Phishing-Landing-Page nach Veröffentlichung], [Should],
+    [FR-3], [Verhalten der Phishing-Landing-Page nach Veröffentlichung], [Should Have],
     [FR-4], [Dokumentation von OPSEC-Techniken], [Must Have],
     [FR-5], [Reverse-Proxy vor dem GoPhish-Server], [Should Have],
     [FR-6], [Kombination von OPSEC-Techniken bei der Phishing-Landing-Page], [Must Have],
-    [FR-7], [_Decoy_-Webseiten für Bots und Sicherheitsscanner], [Should],
-    [FR-8], [Tiefenverteidigung], [Should],
+    [FR-7], [_Decoy_-Webseiten für Bots und Sicherheitsscanner], [Should Have],
+    [FR-8], [Tiefenverteidigung], [Should Have],
   ),
 )
 
