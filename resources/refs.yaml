@@ -180,3 +180,33 @@ hadnagy-social-engineering:
     name: "Wiley"
     location: "Indianapolis"
 
+microsoft-defender-safe-links:
+  type: misc
+  title: "About Safe Links in Microsoft Defender for Office 365"
+  author:
+    - "Microsoft"
+  url:
+    value: "https://web.archive.org/web/20261207101208/https://learn.microsoft.com/en-us/defender-office-365/safe-links-about"
+    date: "2026-12-07"
+
+unisg-kmu-in-zahlen:
+  type: misc
+  title: "KMU in Zahlen"
+  author:
+    - "KMU-HSG, Universität St. Gallen"
+  url:
+    value: "https://web.archive.org/web/20260429054805/https://kmu.unisg.ch/de/forschung/kmu-in-zahlen/"
+    date: "2026-04-29"
+
+oest-2020-sunrise:
+  type: article
+  title: "Sunrise"
+  author:
+    - "Oest, Adam"
+  date: 2020
+  parent:
+    type: proceedings
+    title: "29th USENIX Security Symposium"
+  url:
+    value: "https://www.usenix.org/conference/usenixsecurity20/presentation/oest-sunrise"
+

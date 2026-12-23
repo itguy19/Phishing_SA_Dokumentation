@@ -42,18 +42,23 @@
 
 == Experimente <experimente>
 
-=== E-Mails an 10 E-Mail-Adressen
+=== Phishing-Links an 10 E-Mail-Adressen <10-emails-get-phishing-links>
 
-Bei diesem Experiment wird eine neu registrierte Domain verwendet, die im Rahmen einer harmlosen Phishing-Simulation verwendet wird. Ziel ist es herauszufinden, wie der Verkehr sich verändert, nachdem die Phishing-URLs ausgeschickt werden, und ob E-Mail-Provider Bots einsetzen, um die URLs in E-Mails zu scannen. Die Empfänger des URLs werden die Phishing-Landing-Page im Verlauf des Experiments nicht öffnen, damit die Resultate nicht verzerrt werden.
+==== Vorbereitung
 
-Hier werden die E-Mail-Provider Gmail, Protonmail und Outlook getestet.
+Bei diesem Experiment wird eine neu registrierte Domain verwendet, die im Rahmen einer ziellosen Phishing-Simulation verwendet wird. Ziel ist es herauszufinden, wie der Verkehr sich verändert, nachdem die Phishing-URLs ausgeschickt werden, und ob E-Mail-Clients und deren Betreiber im Hintergrund Bots einsetzen, um die URLs in E-Mails zu scannen. Dieses Verhalten ist von mehreren Firmen bereits dokumentiert worden, wie zum Beispiel in der Dokumentation von Microsoft über "Safe Links in Microsoft Defender for Office 365" @microsoft-defender-safe-links Die Empfänger des URLs werden die Phishing-Landing-Page im Verlauf des Experiments nicht öffnen, damit die Resultate nicht verzerrt werden.
 
-Das Experiment dauert fünf Tage, wobei der Verkehr auf Ebene der Domain sowie des Cloudflare Workers überprüft und ausgewertet wird. Befunde werden anschliessend dokumentiert.
+Die getesteten E-Mail-Clients sind Gmail, Protonmail und Outlook. Zusammengezählt wurden zehn E-Mail-Adressen verwendet: drei Outlook-Adressen, eine Protonmail-Adresse und sechs Gmail-Adressen. 
 
-login.consortiums.ch
+Das Experiment dauert fünf Tage und verwendet die neu registrierte Domain `login.consortiums.ch`, wobei der Verkehr auf Ebene der Domain sowie des Cloudflare Workers überprüft und ausgewertet wird. Logs werden auf Cloudflares webbasierte Platform gesammelt.
+
+==== Auswertung
+
+
 
 === Phishing-Simulation Online Scanner
 
+==== Vorbereitung
 login.enterprise4.ch/
 
 Bei diesem Experiment wird eine frische, neu registrierte Domain in der Phishing-URL verwendet und geschaut, was passiert, wenn auf diversen Online-Scannern die vollständige Phishing-URL gescannt wird. Dieses Experiment dauert fünf Tage lang und prüft einerseits die Resistenz der Bot-Abwehr- sowie Anti-Analysis-Massnahmen der Phishing-Infrastruktur, den Verkehr nach den Scans, sowie den Effekt der Scans auf die Phishing-Landing-Page. 
@@ -62,8 +67,12 @@ https://login.enterprise4.ch/auth?client_id=fd59912d-2938-4dce-8b4b-2826d14f9941
 
 #link("https://tools.malwaretips.com/")[MalwareTips], #link("https://www.malwarebytes.com/scam-check/link")[Malwarebytes], #link("https://radar.cloudflare.com/scan")[Cloudflare Radar], #link("https://checkphish.bolster.ai/")[CheckPhish], #link("https://phishscan.io/")[PhishScan], #link("https://www.virustotal.com/gui/home/url")[VirusTotal], #link("https://geopeeker.com/")[GeoPeeker], #link("https://www.eset.com/us/home/link-checker/")[ESET Link Checker], #link("https://urlscan.io/")[urlscan.io], #link("https://rootscribe.com/tools/url-scanner")[RootScribe] und #link("https://scanify.to/app#/url")[Scanify].
 
+==== Auswertung
+
+
 === Ausserhalb der Schweiz nicht blocken
 
+==== Vorbereitung
 
 #image("/assets/image-6.png")
 
@@ -94,9 +103,7 @@ https://scanify.to/app#/url
 https://scan.safetoopen.com/
 #image("/assets/image-5.png")
 
-=== Einschränkungen
-
-
+==== Auswertung
 
 #pagebreak()
 
@@ -187,7 +194,7 @@ Die Erkenntnisse der Testpersonen werden während der Durchführung dokumentiert
 
 #pagebreak()
 
-==== Skript
+==== Vorbereitung: Skript
 
 Genau wie die Verfasser einer Phishing-E-Mail muss auch hier die Zielperson davon überzeugt werden, ihre Zugangsdaten auf der Phishing-Landing-Page einzugeben. Um die Glaubwürdigkeit der Schulmanagement-Webseite zu erhöhen, wurde allen Testpersonen eine grobe Version dieses Skripts präsentiert:
 
@@ -362,3 +369,14 @@ Häufig nahmen die Testpersonen bestimmte Eigenschaften der Phishing-Landing-Pag
   }),
   caption: [Durchschnittliche Entdeckung der zehn Unterschiede auf der Phishing-Landing-Page.]
 )
+
+=== Einschränkungen
+
+Die generelle Einschränkungen dieser Arbeit sind die Grösse der durchgeführten Experimenten und die Länge der Durchführungen.
+
+Beim Experiment in @10-emails-get-phishing-links wurden nur zehn Phishing-Links in E-Mails ausgeschickt, was ein typisches KMU, welches über 1 bis 10 Angestellten verfügt -- ungefähr 99.7% der KMUs in der Schweiz laut Universität St. Gallen @unisg-kmu-in-zahlen --, eine Phishing-Simulation dieser grösse perfekt abdeckt. Die Reaktionen von Bots und Scanner der E-Mail-Clients können somit in dieser Grösse ziemlich nah nachsimuliert werden. Die Einschränkung dieses Experiments ist, dass die E-Mail-Clients anders reagieren könnten, wenn hunderte von den gleichen Phishing-E-Mails in Inboxe von rieseigen internationalen Unternehmen ankommen, anstatt nur zehn bei KMUs. Im Rahmen dieses Experiments wurden nur kleine Phishing-Simulationen getestet.
+
+Die Länge der Beobachtungen in den Experimenten in  ist auf sieben Tagen eingeschränkt worden. Eine Phishing-Simulation dauert meistens viel kürzer als das: Laut Oest @oest-2020-sunrise dauert eine durchschnittliche Phishing-Simulation lediglich 21 Stunden vom Beginn bis zur letzen Zielperson -- viel weniger als sieben Tage. Langfristige Effekte sind in diese Experimenten 
+
+Anzahl Personen in den Experimenten
+

@@ -56,7 +56,7 @@
 #outline(title: none, target: figure.where(kind: raw))
 
 = Literaturverzeichnis
-#bibliography("refs.yaml", title: none, style: "ieee")
+#bibliography("resources/refs.yaml", title: none, style: "ieee")
 
 = Hilfsmittelverzeichnis
 #include "chapters/G_Helps.typ"
