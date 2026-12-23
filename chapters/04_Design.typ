@@ -1,5 +1,5 @@
 #import "@preview/ost-ifs-thesis:1.0.0": styled-table
-#import "@preview/fletcher:0.5.8" as fletcher: diagram, node, edge, shapes.diamond
+#import "@preview/fletcher:0.5.8" as fletcher: diagram, node, edge, shapes
 
 = Design
 
@@ -27,16 +27,117 @@ Für diese Arbeit wird die in @fortgeschrittene-infrastruktur gezeigte Infrastru
 Bei diesem Setup wird pro Kunde ein Reverse-Proxy mit einer Domain und SSL-Zertifikat erstellt, welcher den Verkehr dem GoPhish-Server weiterleitet. Diese Strategie dient dazu, dass die Infrastruktur projektübergreifend kein Single Point of Failure (SPOF) hat, indem kein einzelner Reverse-Proxy den Verkehr von allen Kunden weiterleitet. Falls der Reverse-Proxy `R1` als Phishing-Quelle oder bösartig von Systemen eingestuft wird, wird die Domain und der Reverse-Proxy von Firma `A` verbrannt; die Phishing-Simulation von Firma `B` bleibt jedoch unbeeinträchtigt.
 
 #figure(
-  image("/assets/phishing-infrastruktur-bild.png"),
-  caption: [
-    Fortgeschrittene Infrastruktur mit Reverse-Proxies.
-  ],
-) <fortgeschrittene-infrastruktur>
+    image("/assets/phishing-infrastruktur-bild.png"),
+    caption: [
+      Fortgeschrittene Infrastruktur mit Reverse-Proxies.
+    ],
+  ) <fortgeschrittene-infrastruktur>
 
 
 === Kurzfristige Infrastruktur: Reverse-Proxy
 
+Der Reverse-Proxy ist die zentrale Komponente der Tiefenverteidigung (@verteidigung-in-der-tiefe-kapitel). Er bildet die erste und die zweite Schicht (L1, L2) der Verteidigung. In @gewuenschtes-verhalten-des-reverse-proxies ist das gewünschte bzw. geplante Verhalten des Reverse-Proxys beschrieben.
 
+#let c-cream  = rgb("#F5ECD4")
+#let c-green  = rgb("#dee6d7")
+#let c-rose   = rgb("#E5C8C8")
+#let c-neutral = rgb("#F2F1ED")
+#let c-stroke-warm = rgb("#8F836A")
+#let c-stroke-rose = rgb("#9E8181")
+#let c-stroke-neut = rgb("#8C887F")
+#let c-ink    = rgb("#222222")
+
+#let dec = (
+  shape: shapes.diamond,
+  inset: 4pt,
+  fill: c-cream,
+  stroke: 0.8pt + c-stroke-warm,
+)
+#let decoy = (
+  inset: 6pt,
+  corner-radius: 2pt,
+  fill: c-rose,
+  stroke: 0.8pt + c-stroke-rose,
+)
+#let proxy = (
+  inset: 6pt,
+  corner-radius: 2pt,
+  fill: c-green,
+  stroke: 0.8pt + c-stroke-warm,
+)
+#let grey = (
+  inset: 6pt,
+  corner-radius: 2pt,
+  fill: c-neutral,
+  stroke: 0.8pt + c-stroke-neut,
+)
+
+#let dnode(pos, content) = node(
+  pos,
+  box(width: 3cm, align(center, content)),
+  ..dec,
+)
+
+#set text(size: 8.5pt, lang: "de", fill: c-ink)
+
+#figure(
+  align(center)[
+    #diagram(
+      spacing: (5.0em, 2.4em),
+      edge-stroke: 0.8pt + c-ink,
+
+      node((0, 0), [Anfrage empfangen], ..grey),
+
+      dnode((0, 1.5), [Bot/Scanner\ erkannt?\ (UA, Header,\ Automation)]),
+      node((4.0, 1.5), [Decoy-Webseite\ (Bot-Seite)], ..decoy),
+
+      dnode((0, 4), [Policy-\ Verstoss?\ (IP, Geo,\ ASN, Route)]),
+      node((4.0, 4), [Decoy-Webseite\ (404/403/503)], ..decoy),
+
+      dnode((0, 6.5), [Heuristik-Score\ >= 80?\ (Geo-Risiko,\ Sandbox, Bot)]),
+      node((4.0, 6.5), [Decoy-Webseite\ (je nach Grund)], ..decoy),
+
+      node((0, 9), [Proxy zum\ GoPhish-Server], ..proxy),
+      node((3.0, 9), [Ende], ..grey),
+
+      node((0, 10.5), [Decoy-Webseite\ (Default)], ..decoy),
+      node((3.0, 10.5), [Ende], ..grey),
+
+      node((0, 12), [503 Service\ Unavailable], ..decoy),
+
+      edge((0, 0), (0, 1.5), "->"),
+
+      edge((0, 1.5), (4.0, 1.5), "->", label: [Ja]),
+      edge((0, 1.5), (0, 4), "->", label: [Nein]),
+
+      edge((0, 4), (4.0, 4), "->", label: [Ja]),
+      edge((0, 4), (0, 6.5), "->", label: [Nein]),
+
+      edge((0, 6.5), (4.0, 6.5), "->", label: [Ja]),
+      edge((0, 6.5), (0, 9), "->", label: [Nein]),
+
+      edge((0, 9), (3.0, 9), "->", label: [OK]),
+      edge((0, 9), (0, 10.5), "->", label: [Fehler]),
+
+      edge((0, 10.5), (3.0, 10.5), "->", label: [OK]),
+      edge((0, 10.5), (0, 12), "->", label: [Fehler]),
+    )
+
+    #v(0.8em)
+
+    #align(center)[
+      #grid(
+        columns: (auto, auto, auto, auto),
+        gutter: 8pt,
+        box(fill: c-cream, stroke: 0.8pt + c-stroke-warm, inset: 5pt, radius: 2pt)[Entscheidung],
+        box(fill: c-rose, stroke: 0.8pt + c-stroke-rose, inset: 5pt, radius: 2pt)[Decoy-Webseite],
+        box(fill: c-green, stroke: 0.8pt + c-stroke-warm, inset: 5pt, radius: 2pt)[Proxy],
+        box(fill: c-neutral, stroke: 0.8pt + c-stroke-neut, inset: 5pt, radius: 2pt)[Start/Ende],
+      )
+    ]
+  ],
+  caption: [Flow-Diagramm über das gewünschte Verhalten des Reverse-Proxys.],
+) <gewuenschtes-verhalten-des-reverse-proxies>
 #pagebreak()
 
 === Langfristige Infrastruktur: GoPhish
@@ -140,7 +241,7 @@ Komplexität der Implementation: #text(rgb("#0a7900"))[Niedrig], #text(rgb("#d39
 
 #pagebreak()
 
-== Verteidigung in der Tiefe
+== Verteidigung in der Tiefe <verteidigung-in-der-tiefe-kapitel>
 
 Bei dieser Arbeit liegt der Fokus klar auf der OPSEC einer Phishing-Simulation. Um eine befriedigende Lösung zu finden, wird das Konzept der Verteidigung in der Tiefe -- auf Englisch _Defense in Depth_ -- verwendet. Daher wird jede Anfrage an den GoPhish-Server `G` durch eine zwiebelartige Infrastruktur geprüft, und das wird Schritt für Schritt getan.
 
@@ -172,7 +273,7 @@ Sei es ein _Security Researcher_, ein Bot, ein Scanner oder eine Sandbox-Umgebun
 #figure(
 diagram(
   node-stroke: 1pt,
-  spacing: (2em, 3em),
+  spacing: (2em, 2.5em),
 
   // Ebene 0: die vier Anfragequellen
   node((0,0), [Zielperson], corner-radius: 5pt, fill: rgb("#c0e3cf")),

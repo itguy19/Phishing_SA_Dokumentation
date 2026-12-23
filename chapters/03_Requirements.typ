@@ -231,7 +231,7 @@ Diese Methode unterteilt die Anforderungen in die folgenden Kategorien:
     [Thema], [Kampagnendauer],
     [Anforderung], [Die Phishing-Simulation muss über einen Zeitraum von 7 Tagen durchgehend aktiv und erreichbar bleiben.],
     [Geltungsbereich], [Gesamte Simulationskampagne],
-    [Massnahmen], [Konfiguration der Kampagnenlaufzeit in GoPhish; laufendes Monitoring der Erreichbarkeit über den gesamten Zeitraum.],
+    [Massnahmen], [Phishing-Simulation in GoPhish starten; laufendes Monitoring der Erreichbarkeit über den gesamten Zeitraum.],
     [Priorität], [Should Have],
     [Verifikation], [Server- und Uptime-Logs belegen durchgehende Erreichbarkeit über 7 Tage und die Webseite wird nicht als Phishing eingestuft.],
   ),

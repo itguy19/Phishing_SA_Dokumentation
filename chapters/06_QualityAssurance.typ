@@ -206,7 +206,7 @@ Die Webseite ist noch nicht fertig und im Wesentlichen eine Testversion. Damit i
 
 ==== Psychologie der Testmethodik
 
-Vertrauen ist ein zentrales Element jedes _Social-Engineering_-Versuchs. Besonders überzeugend sind Angriffe, die Vertrauen zur Zielperson aufbauen, um sie zu einer Handlung zu bewegen @hadnagy-social-engineering.
+Vertrauen ist ein wichtiges Element jedes _Social-Engineering_-Versuchs. Besonders überzeugend sind Angriffe, die Vertrauen zur Zielperson aufbauen, um sie zu einer Handlung zu bewegen @hadnagy-social-engineering.
 
 Alle Testpersonen werden gemäss Skript dazu aufgefordert, Feedback zu geben. Das signalisiert eine Bereitschaft seitens des Testleiters, Feedback und Kritik anzunehmen. Dies kann der Zielperson ein Gefühl vermitteln, Einfluss auf den Testleiter zu haben. Es ist daher denkbar, dass sie weniger aufmerksam auf Gefahren achtet. In diesem Test wird dies als Annahme behandelt und nicht gesondert überprüft.
 
