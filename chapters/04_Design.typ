@@ -95,7 +95,7 @@ Komplexität der Implementation: #text(rgb("#0a7900"))[Niedrig], #text(rgb("#d39
     columns: (4.3cm, 1fr),
     header: ("Name", "Beschreibung"),
 
-    [#text(rgb("#0a7900"))[IP-Blocking]], [],
+    [#text(rgb("#0a7900"))[IP-Blocking]], [IP-Adressen von bekannten Bots können zu einer Blackliste hinzugefügt werden.],
     [#text(rgb("#0a7900"))[Geoblocking]], [Basierend auf der IP-Adresse kann der Standort des Clients ermittelt werden. Falls während einer Phishing-Simulation eines Schweizer Unternehmens ein ausländischer Client versucht, die Phishing-Landing-Page zu erreichen, ist dieser zu blockieren; es ist davon auszugehen, dass es sich um einen Bot handelt.],
     [#text(rgb("#0a7900"))[TLD-Wahl]], [Es wird empfohlen, eine weltweit anerkannte TLD wie `.com`, `.org` oder `.net` zu wählen, damit eine Landing-Page nicht ungewollt blockiert wird.],
     [#text(rgb("#0a7900"))[Domain-Wahl]], [Die Firma des Phishing-Simulation-Kunden sollte nicht in der Second-Level-Domain registriert werden. Es wird empfohlen, die Firma in der Subdomain zu verwenden, da viele Drittanbieter die Firma des Kunden in der Subdomain für den Kunden hosten. Beispiel: Der Drittanbieter Safehosting AG hostet für BigMug AG unter der Domain `bigmug.safehosting.com`.],

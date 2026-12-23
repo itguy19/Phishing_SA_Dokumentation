@@ -1,5 +1,7 @@
 #import "@preview/ost-ifs-thesis:1.0.0": styled-table
 
+Am Anfang der Arbeit musste genug Fachwissen gesammelt werden, um eine effektive, scannerresiliente Phishing-Infrastruktur aufzubauen. Um dieses spezialisierte Wissen anzueignen, wurde vom Autor der _Offensive Phishing Operations_-Kurs von Maldev Academy absolviert und Teile davon in die Infrastruktur eingebaut. In @maldev-academy-tabellen-liste sind alle Module des Kurses aufgelistet, und in @maldev-academy-zertifikat ist das Abschlusszertifikat des Kurses zu sehen.
+
 #figure(
   caption: [Maldev Academy Modul-Liste.],
   styled-table(
@@ -117,12 +119,12 @@
     [109], [Phishing Passkeys],
     [110], [ConsentFix Attack],
   ),
-)
+) <maldev-academy-tabellen-liste>
 
 #set page(flipped: true)
 #set align(center)
 
 #figure(
   image("/assets/maldev-academy-certificate.png"),
-  caption: [Abschlusszertifikat Maldev Academy],
-)
+  caption: [Abschlusszertifikat Maldev Academy.],
+) <maldev-academy-zertifikat>

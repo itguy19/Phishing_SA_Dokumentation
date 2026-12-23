@@ -1,6 +1,6 @@
-= Schlussfolgerung & Ausblick
+= Schlussfolgerung
 
-== Learnings
+== Erkenntnisse
 
 Dank dieser Arbeit durfte ich in die Welt des Phishings eintauchen. Niemals hätte ich erwartet, wie tief dieses Thema ausgearbeitet ist: Wie viele Techniken von den Versendern eingesetzt werden, um Sicherheitsmassnahmen zu umgehen, sowie wie zahlreich die Massnahmen und Technologien sind, die zur Erkennung von Phishing-Landing-Pages verwendet werden. 
 
