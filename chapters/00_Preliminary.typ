@@ -34,7 +34,7 @@ An dieser Stelle möchte ich mich herzlich für die Unterstützung während der 
   #text(size: 14pt, smallcaps[Stellungnahme zum Einsatz von Künstlicher Intelligenz])
 ]
 
-Trotz der Erlaubnis des Departements Informatik an der OST, KI-Tools frei zu verwenden, wurde in der gesamten Dokumentation dieser Studienarbeit auf die Verwendung von _Generative AI_ im Kontext der Generierung von Text im Allgemeinen verzichtet. _Generative AI_ wurde ausschliesslich sinnvoll eingesetzt, um Grammatikfehler zu korrigieren, Gegenlesen durchzuführen, Widersprüche als externer Reviewer aufzudecken und den Textfluss zu verbessern.
+Trotz der Erlaubnis des Departements Informatik an der OST, KI-Tools frei zu verwenden, wurde in der gesamten Dokumentation dieser Studienarbeit auf die Verwendung von _Generative AI_ zur Generierung von Text verzichtet. Sämtliche Texte wurden zunächst vollständig selbst verfasst; erst im Anschluss wurde _Generative AI_ ergänzend eingesetzt, um Grammatikfehler zu korrigieren, Gegenlesen durchzuführen, Widersprüche als externer Reviewer aufzudecken und den Textfluss zu verbessern.
 
 Wäre die gesamte Dokumentation von _Generative AI_ generiert worden, würde ich den Leser damit nicht würdigen, da dieser den Text ebenso gut selbst mittels _Generative AI_ bewerten lassen könnte. Zudem hätte eine solche Dokumentation für mich als Verfasser der Arbeit keinen didaktischen bzw. epistemischen Wert, da das Schreiben selbst überflüssig geworden wäre.
 

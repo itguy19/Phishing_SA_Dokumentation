@@ -56,7 +56,7 @@ Das Experiment dauert fünf Tage und verwendet die neu registrierte Domain `logi
 
 
 
-=== Phishing-Simulation Online Scanner
+=== Phishing-Simulation Online Scanner <phishing-experiment-online-scanner>
 
 ==== Vorbereitung
 login.enterprise4.ch/
@@ -370,13 +370,15 @@ Häufig nahmen die Testpersonen bestimmte Eigenschaften der Phishing-Landing-Pag
   caption: [Durchschnittliche Entdeckung der zehn Unterschiede auf der Phishing-Landing-Page.]
 )
 
+#pagebreak()
+
 === Einschränkungen
 
-Die generelle Einschränkungen dieser Arbeit sind die Grösse der durchgeführten Experimenten und die Länge der Durchführungen.
+Die generellen Einschränkungen dieser Arbeit sind die Grösse der durchgeführten Experimente und die Länge der Durchführungen.
 
-Beim Experiment in @10-emails-get-phishing-links wurden nur zehn Phishing-Links in E-Mails ausgeschickt, was ein typisches KMU, welches über 1 bis 10 Angestellten verfügt -- ungefähr 99.7% der KMUs in der Schweiz laut Universität St. Gallen @unisg-kmu-in-zahlen --, eine Phishing-Simulation dieser grösse perfekt abdeckt. Die Reaktionen von Bots und Scanner der E-Mail-Clients können somit in dieser Grösse ziemlich nah nachsimuliert werden. Die Einschränkung dieses Experiments ist, dass die E-Mail-Clients anders reagieren könnten, wenn hunderte von den gleichen Phishing-E-Mails in Inboxe von rieseigen internationalen Unternehmen ankommen, anstatt nur zehn bei KMUs. Im Rahmen dieses Experiments wurden nur kleine Phishing-Simulationen getestet.
+Beim Experiment in @10-emails-get-phishing-links wurden nur zehn Phishing-Links in E-Mails ausgeschickt, was für ein typisches KMU, welches über 1 bis 10 Angestellte verfügt -- ungefähr 99.7% der KMUs in der Schweiz laut Universität St. Gallen @unisg-kmu-in-zahlen --, eine Phishing-Simulation dieser Grösse perfekt abdeckt. Die Reaktionen von Bots und Scannern der E-Mail-Clients können somit in dieser Grösse ziemlich nah nachsimuliert werden. Die Einschränkung dieses Experiments ist, dass die E-Mail-Clients anders reagieren könnten, wenn Hunderte der gleichen Phishing-E-Mails in Inboxen von riesigen internationalen Unternehmen ankommen, anstatt nur zehn bei KMUs. Im Rahmen dieses Experiments wurden nur kleine Phishing-Simulationen getestet.
 
-Die Länge der Beobachtungen in den Experimenten in  ist auf sieben Tagen eingeschränkt worden. Eine Phishing-Simulation dauert meistens viel kürzer als das: Laut Oest @oest-2020-sunrise dauert eine durchschnittliche Phishing-Simulation lediglich 21 Stunden vom Beginn bis zur letzen Zielperson -- viel weniger als sieben Tage. Langfristige Effekte sind in diese Experimenten 
+Die Länge der Beobachtungen in den Experimenten in @10-emails-get-phishing-links und @phishing-experiment-online-scanner ist auf sieben Tage eingeschränkt worden. Eine Phishing-Simulation dauert meistens viel kürzer als das: Laut Oest @oest-2020-sunrise dauert eine durchschnittliche Phishing-Simulation lediglich 21 Stunden vom Beginn bis zur letzten Zielperson -- viel weniger als sieben Tage. Langfristige Effekte sind in diesen Experimenten also nicht getestet worden. 
 
-Anzahl Personen in den Experimenten
+Der _Pool_ der Personen, die beim Experiment teilgenommen haben, ist so klein -- nur sechs Personen --, dass ein Fazit aus den Resultaten nicht oder nur ganz vorsichtig gezogen werden darf. Das Wertvollste bei den Testpersonen war ihr Feedback für die Verbesserung der Phishing-Landing-Page; generalisieren darf man bei so einer kleinen _Sample Size_ nicht.
 
