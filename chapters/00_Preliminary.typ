@@ -7,15 +7,50 @@
 
 #v(1em)
 
-Gängige Sicherheitsscanner und Bots im Internet erkennen Phishing-Webseiten immer häufiger. Aus dem beabsichtigten Grund, Computernutzer vor echten Phishing-Versuchen zu schützen, sind die Bemühungen rund um dieses Thema wünschenswert. Bei Phishing-Simulationen jedoch, bei denen das Training von Mitarbeitenden oberste Priorität geniesst, sollte die genehmigte Phishing-Webseite nicht geblockt werden; solche Phishing-Erkennungen sind in diesem Kontext unerwünscht und beeinträchtigen das Ziel der Phishing-Simulationen.
+Gängige Sicherheitsscanner und
+Bots im Internet erkennen Phishing-Landing-Pages
+immer häufiger. Um Computernutzer vor echten
+Phishing-Versuchen zu schützen, sind diese
+Bemühungen wünschenswert. Bei Phishing-Simulationen jedoch, bei denen das Training von
+Mitarbeitenden oberste Priorität geniesst, sollte eine
+genehmigte Phishing-Landing-Page nicht geblockt
+werden; solche Phishing-Erkennungen sind in diesem
+Kontext unerwünscht und beeinträchtigen das Ziel der
+Phishing-Simulationen.
 
-Das Ziel dieser Arbeit war die Entwicklung einer scannerresilienten Phishing-Infrastruktur und deren Testen, um die Lebensdauer -- die Zeit, bis eine Phishing-Webseite erkannt wird und Browser Nutzer mit einem roten Bildschirm warnen -- einer Phishing-Simulation zu verlängern.
+Das Ziel dieser Arbeit war
+die Entwicklung einer scannerresilienten Phishing-Infrastruktur und deren Testen, um die Lebensdauer -- die Zeit, bis eine Phishing-Landing-Page erkannt
+wird und Browser den Nutzer mit einem roten
+Bildschirm warnen -- einer Phishing-Simulation zu
+verlängern.
 
-Die Phishing-Infrastruktur wurde mit der Philosophie "Verteidigung in der Tiefe" gebaut, wobei mehrere Bot-Abwehr- und Anti-Analysis-Massnahmen eingesetzt wurden (z.B. Geoblocking, User-Agent-Analysen, Webdriver-Erkennung, etc.), um die Entdeckung der Phishing-Webseite zu verhindern. Zuerst wurden Cloudflare Workers verwendet, um Anfragen von Zielpersonen auszuwerten, zu verarbeiten und zu loggen. Anschliessend wurde eine Azure-VM mit einer installierten GoPhish-Instanz genutzt, um Phishing-Webseiten zu veröffentlichen. Das Aufsetzen des GoPhish-Servers wurde teils mit einem Ansible-Playbook automatisiert, um die Reproduzierbarkeit zu verbessern. Die Infrastruktur wurde anschliessend mit vier kleinen, diversen Experimenten getestet, um deren Qualität zu verifizieren.
+Die Phishing-Infrastruktur wurde mit der Philosophie
+"Verteidigung in der Tiefe" gebaut, wobei mehrere
+Bot-Abwehr- und Anti-Analysis-Massnahmen
+eingesetzt wurden (z.B. Geoblocking, User-Agent-Analysen, Webdriver-Erkennung), um die Entdeckung der Phishing-Landing-Page zu verhindern. Zuerst wurden Cloudflare Workers verwendet, um Anfragen
+von Zielpersonen auszuwerten, zu verarbeiten und zu
+loggen. Anschliessend wurde eine Azure-VM mit
+einer installierten GoPhish-Instanz genutzt, um
+Phishing-Landing-Pages zu veröffentlichen. Das
+Aufsetzen des GoPhish-Servers wurde teils mit einem
+Ansible-Playbook automatisiert, um die
+Reproduzierbarkeit zu verbessern. Die Infrastruktur
+wurde anschliessend mit vier kleinen, diversen
+Experimenten getestet, um deren Qualität zu
+verifizieren.
 
-Die Phishing-Infrastruktur erwies sich als besonders scannerresilient, da bei keinem der durchgeführten Experimente die Phishing-Webseiten als solche erkannt wurden. Die Täuschungsqualität konnte durch kleine Personentests bestätigt werden: 5 von 6 Personen haben ihre Zugangsdaten auf der Phishing-Webseite eingegeben. 
+Die Phishing-Infrastruktur erwies sich als
+besonders scannerresilient, da bei keinem der
+durchgeführten Experimente die Phishing-Landing-Pages als solche erkannt wurden. Die
+Täuschungsqualität konnte durch kleine
+Personentests bestätigt werden: 5 von 6 Personen
+haben ihre Zugangsdaten auf der Phishing-Landing-Page eingegeben.
 
-Die eingesetzten Verteidigungstechniken der Phishing-Infrastruktur sind durchaus erfolgreich gewesen. Angreifer können auch moderne Phishing-Erkennungsmechanismen umgehen, um ihr Ziel zu erreichen. In der Weiterentwicklung und Optimierung der Infrastruktur besteht weiterhin viel Potenzial.
+Die eingesetzten Verteidigungstechniken der
+Phishing-Infrastruktur sind durchaus erfolgreich
+gewesen. Angreifer können auch moderne Phishing-Erkennungsmechanismen umgehen, um ihr Ziel zu
+erreichen. In der Weiterentwicklung und Optimierung
+der Infrastruktur besteht weiterhin viel Potenzial.
 
 *Schlüsselwörter*: Cybersicherheit, Phishing, Operational Security, Cloudflare
 

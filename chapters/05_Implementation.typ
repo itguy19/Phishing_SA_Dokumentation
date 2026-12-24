@@ -81,6 +81,42 @@ Somit erreicht die Anfrage den GoPhish-Server, welcher die Phishing-Landing-Page
 
 ==== Decoy-Webseiten <decoy-webseiten>
 
+
+#figure(
+  ```javascript
+  async generateBenignContent(reason = 'DEFAULT') {
+        const generators = {
+            // ── Policy blocks ─────────────────────────────────────────────
+            IP_BLOCKED: () => this.#generateNotFoundPage(),
+            ASN_BLOCKED: () => this.#generateServiceUnavailablePage(),
+            GEO_POLICY_BLOCKED: () => this.#generateMaintenancePage(),
+
+            // ── Route / token ─────────────────────────────────────────────
+            WRONG_PATH: () => this.#generateNotFoundPage(),
+            INVALID_TOKEN: () => this.#generateAccessDeniedPage(),
+            MISSING_TOKEN: () => this.#generateAccessDeniedPage(),
+            TOKEN_NOT_IN_WHITELIST: () => this.#generateAccessDeniedPage(),
+            NO_TOKENS_CONFIGURED: () => this.#generateAccessDeniedPage(),
+
+            // ── Score-based / risk ────────────────────────────────────────
+            GEO_RISK: () => this.#generateMaintenancePage(),
+            BOT_DETECTED: () => this.#generateBotPage(),
+            SANDBOX_DETECTED: () => this.#generateAccessDeniedPage(),
+            CF_BOT_SCORE: () => this.#generateBotPage(),
+            RISK_THRESHOLD_EXCEEDED: () => this.#generateErrorPage(),
+
+            DEFAULT: () => this.#generateNotFoundPage(),
+        };
+
+        const generator = generators[reason] || generators['DEFAULT'];
+        return await generator();
+    }
+  ```,
+  caption: [Gekürzter Code von `login.html`.],
+)
+
+
+
 DNS-Konfiguration, Transfer von Hostpoint. DNS Einträge auf cloudflares ändern.
 
 #figure(
@@ -202,6 +238,17 @@ Nach dem alles in `<head>` geladen wurde, wird der `<body>`-Tag gerendert. Der `
 
 ==== OPSEC-Techniken und Fähigkeiten der Phishing-Landing-Page <opsec-faehigkeiten-phishing-landing-page>
 
+Unabhängig davon wo, hier werden alle Fähigkeiten der finalen Phishing-Landing-Page aufgelistet.
+
+#figure(
+  caption: [Liste aller Abkürzungen],
+  styled-table(
+    columns: (auto, auto),
+    header: ("Abkürzung", "Bedeutung"),
+
+    [ML], [Machine Learning],
+  ),
+)
 
 
 #pagebreak()

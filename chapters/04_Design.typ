@@ -36,7 +36,7 @@ Bei diesem Setup wird pro Kunde ein Reverse-Proxy mit einer Domain und SSL-Zerti
 
 === Kurzfristige Infrastruktur: Reverse-Proxy
 
-Der Reverse-Proxy ist die zentrale Komponente der Tiefenverteidigung (@verteidigung-in-der-tiefe-kapitel). Er bildet die erste und die zweite Schicht (L1, L2) der Verteidigung. In @gewuenschtes-verhalten-des-reverse-proxies ist das gewünschte bzw. geplante Verhalten des Reverse-Proxys beschrieben.
+Der Reverse-Proxy ist die zentrale Komponente der Tiefenverteidigung. Er bildet die erste und die zweite Schicht (L1, L2) der Verteidigung. In @gewuenschtes-verhalten-des-reverse-proxies ist das gewünschte bzw. geplante Verhalten des Reverse-Proxys beschrieben.
 
 #let c-cream  = rgb("#F5ECD4")
 #let c-green  = rgb("#dee6d7")
@@ -45,7 +45,7 @@ Der Reverse-Proxy ist die zentrale Komponente der Tiefenverteidigung (@verteidig
 #let c-stroke-warm = rgb("#8F836A")
 #let c-stroke-rose = rgb("#9E8181")
 #let c-stroke-neut = rgb("#8C887F")
-#let c-ink    = rgb("#222222")
+#let c-ink    = rgb("#000000")
 
 #let dec = (
   shape: shapes.diamond,
@@ -78,66 +78,67 @@ Der Reverse-Proxy ist die zentrale Komponente der Tiefenverteidigung (@verteidig
   ..dec,
 )
 
-#set text(size: 8.5pt, lang: "de", fill: c-ink)
+#[
+  #set text(size: 8.5pt, lang: "de", font: "Roboto", fill: c-ink)
+  #figure(
+    align(center)[
+      #diagram(
+        spacing: (5.0em, 2.4em),
+        edge-stroke: 0.8pt + c-ink,
 
-#figure(
-  align(center)[
-    #diagram(
-      spacing: (5.0em, 2.4em),
-      edge-stroke: 0.8pt + c-ink,
+        node((0, 0), [Anfrage empfangen], ..grey),
 
-      node((0, 0), [Anfrage empfangen], ..grey),
+        dnode((0, 1.5), [Bot/Scanner\ erkannt?\ (UA, Header,\ Automation)]),
+        node((4.0, 1.5), [Decoy-Webseite\ (Bot-Seite)], ..decoy),
 
-      dnode((0, 1.5), [Bot/Scanner\ erkannt?\ (UA, Header,\ Automation)]),
-      node((4.0, 1.5), [Decoy-Webseite\ (Bot-Seite)], ..decoy),
+        dnode((0, 4), [Policy-\ Verstoss?\ (IP, Geo,\ ASN, Route)]),
+        node((4.0, 4), [Decoy-Webseite\ (404/403/503)], ..decoy),
 
-      dnode((0, 4), [Policy-\ Verstoss?\ (IP, Geo,\ ASN, Route)]),
-      node((4.0, 4), [Decoy-Webseite\ (404/403/503)], ..decoy),
+        dnode((0, 6.5), [Heuristik-Score\ >= 80?\ (Geo-Risiko,\ Sandbox, Bot)]),
+        node((4.0, 6.5), [Decoy-Webseite\ (je nach Grund)], ..decoy),
 
-      dnode((0, 6.5), [Heuristik-Score\ >= 80?\ (Geo-Risiko,\ Sandbox, Bot)]),
-      node((4.0, 6.5), [Decoy-Webseite\ (je nach Grund)], ..decoy),
+        node((0, 9), [Proxy zum\ GoPhish-Server], ..proxy),
+        node((3.0, 9), [Ende], ..grey),
 
-      node((0, 9), [Proxy zum\ GoPhish-Server], ..proxy),
-      node((3.0, 9), [Ende], ..grey),
+        node((0, 10.5), [Decoy-Webseite\ (Default)], ..decoy),
+        node((3.0, 10.5), [Ende], ..grey),
 
-      node((0, 10.5), [Decoy-Webseite\ (Default)], ..decoy),
-      node((3.0, 10.5), [Ende], ..grey),
+        node((0, 12), [503 Service\ Unavailable], ..decoy),
 
-      node((0, 12), [503 Service\ Unavailable], ..decoy),
+        edge((0, 0), (0, 1.5), "->"),
 
-      edge((0, 0), (0, 1.5), "->"),
+        edge((0, 1.5), (4.0, 1.5), "->", label: [Ja]),
+        edge((0, 1.5), (0, 4), "->", label: [Nein]),
 
-      edge((0, 1.5), (4.0, 1.5), "->", label: [Ja]),
-      edge((0, 1.5), (0, 4), "->", label: [Nein]),
+        edge((0, 4), (4.0, 4), "->", label: [Ja]),
+        edge((0, 4), (0, 6.5), "->", label: [Nein]),
 
-      edge((0, 4), (4.0, 4), "->", label: [Ja]),
-      edge((0, 4), (0, 6.5), "->", label: [Nein]),
+        edge((0, 6.5), (4.0, 6.5), "->", label: [Ja]),
+        edge((0, 6.5), (0, 9), "->", label: [Nein]),
 
-      edge((0, 6.5), (4.0, 6.5), "->", label: [Ja]),
-      edge((0, 6.5), (0, 9), "->", label: [Nein]),
+        edge((0, 9), (3.0, 9), "->", label: [OK]),
+        edge((0, 9), (0, 10.5), "->", label: [Fehler]),
 
-      edge((0, 9), (3.0, 9), "->", label: [OK]),
-      edge((0, 9), (0, 10.5), "->", label: [Fehler]),
-
-      edge((0, 10.5), (3.0, 10.5), "->", label: [OK]),
-      edge((0, 10.5), (0, 12), "->", label: [Fehler]),
-    )
-
-    #v(0.8em)
-
-    #align(center)[
-      #grid(
-        columns: (auto, auto, auto, auto),
-        gutter: 8pt,
-        box(fill: c-cream, stroke: 0.8pt + c-stroke-warm, inset: 5pt, radius: 2pt)[Entscheidung],
-        box(fill: c-rose, stroke: 0.8pt + c-stroke-rose, inset: 5pt, radius: 2pt)[Decoy-Webseite],
-        box(fill: c-green, stroke: 0.8pt + c-stroke-warm, inset: 5pt, radius: 2pt)[Proxy],
-        box(fill: c-neutral, stroke: 0.8pt + c-stroke-neut, inset: 5pt, radius: 2pt)[Start/Ende],
+        edge((0, 10.5), (3.0, 10.5), "->", label: [OK]),
+        edge((0, 10.5), (0, 12), "->", label: [Fehler]),
       )
-    ]
-  ],
-  caption: [Flow-Diagramm über das gewünschte Verhalten des Reverse-Proxys.],
-) <gewuenschtes-verhalten-des-reverse-proxies>
+
+      #v(0.8em)
+
+      #align(center)[
+        #grid(
+          columns: (auto, auto, auto, auto),
+          gutter: 8pt,
+          box(fill: c-cream, stroke: 0.8pt + c-stroke-warm, inset: 5pt, radius: 2pt)[Entscheidung],
+          box(fill: c-rose, stroke: 0.8pt + c-stroke-rose, inset: 5pt, radius: 2pt)[Decoy-Webseite],
+          box(fill: c-green, stroke: 0.8pt + c-stroke-warm, inset: 5pt, radius: 2pt)[Proxy],
+          box(fill: c-neutral, stroke: 0.8pt + c-stroke-neut, inset: 5pt, radius: 2pt)[Start/Ende],
+        )
+      ]
+    ],
+    caption: [Flussdiagramm über das gewünschte Verhalten des Reverse-Proxys.],
+  ) <gewuenschtes-verhalten-des-reverse-proxies>
+]
 #pagebreak()
 
 === Langfristige Infrastruktur: GoPhish
@@ -264,9 +265,6 @@ Mit dieser Strategie wird eine möglichst hohe OPSEC für die Phishing-Simulatio
 
 In @zugriffspfade-grafik ist ein Diagramm zu sehen, welches den beabsichtigten Zugriffspfad einer Zielperson grün markiert zeigt. Falls eine Zielperson auf den Phishing-Link klickt, wird sie zu Layer 1 des Reverse-Proxy weitergeleitet, der eingebaute Bot-Abwehr-Mechanismen beinhaltet. Da die Zielperson weder ein Bot noch ein Sicherheitsscanner ist, gelangt sie zu Layer 2, wo massgeschneiderte Bot-Abwehr-Mechanismen eingebaut sind. Da die Zielperson diese Checks auch besteht, wird sie zum GoPhish-Server weitergeleitet, wo anschliessend die entsprechende Phishing-Landing-Page angezeigt wird.
 
-==== Zugriffspfad eines unerwünschten Besuchers
-
-Sei es ein _Security Researcher_, ein Bot, ein Scanner oder eine Sandbox-Umgebung, die eine Anfrage an den GoPhish-Server erstellt, das Ziel der verschiedenen Layer ist es, die Anfragen zu erkennen und den Anfragesteller davon abzuhalten, die echte Phishing-Landing-Page zu Gesicht zu bekommen.
 
 #set align(center);
 
@@ -324,6 +322,11 @@ caption: [
 
 #set align(left)
 
+
+
+==== Zugriffspfad eines unerwünschten Besuchers
+
+Sei es ein _Security Researcher_, ein Bot, ein Scanner oder eine Sandbox-Umgebung, die eine Anfrage an den GoPhish-Server erstellt, das Ziel der verschiedenen Layer ist es, die Anfragen zu erkennen und den Anfragesteller davon abzuhalten, die echte Phishing-Landing-Page zu Gesicht zu bekommen.
 
 #pagebreak()
 
