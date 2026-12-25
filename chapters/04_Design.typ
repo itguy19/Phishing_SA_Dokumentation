@@ -141,7 +141,7 @@ Der Reverse-Proxy ist die zentrale Komponente der Tiefenverteidigung. Er bildet 
 ]
 #pagebreak()
 
-=== Langfristige Infrastruktur: GoPhish
+=== Langfristige Infrastruktur: GoPhish <gophish-haertung>
 
 GoPhish ist ein extrem verbreitetes Phishing-Framework, das von vielen Penetration-Testing-Teams weltweit eingesetzt wird. Dank der Popularität erwarten jedoch Blue-Teams die typische Signaturen von einer GoPhish-Phishing-Simulation und können somit die Phishing-Landing-Pages erkennen und entsprechend reagieren @coffsec-enterprise-email-security-gophish.
 
@@ -238,7 +238,7 @@ Komplexität der Implementation: #text(rgb("#0a7900"))[Niedrig], #text(rgb("#d39
     [#text(rgb("#d39e00"))[Kursorgeschwindigkeit]], [Mithilfe von JavaScript besteht die Möglichkeit, eine Logik zu schreiben, die in der Lage ist, unmenschliche Kursorgeschwindigkeiten zu identifizieren. Diese Technik erweist sich als effektiv bei der Identifizierung von Bots @maldev-academy-course-2026[Modul 68].],
     [#text(red)[JA4+ _Fingerprinting_]], [JA4+ ist ein Paket von Netzwerk-_Fingerprinting_-Methoden, mit denen sich TLS-Konfigurationen von Clients und Server analysieren lassen. Diese Technologie analysiert den TLS-_Handshake_, d.h. die Pakete `ClientHello`, `ServerHello` und weitere _Handshake_-Pakete, um verdächtige Muster zu erkennen; oft verwenden Sicherheitsscanner berechenbare TLS-Konfigurationen @maldev-academy-course-2026[Modul 68].],
   ),
-) <analyseerschwerung>
+) <analyseerschwerung-list>
 
 #pagebreak()
 
@@ -256,6 +256,8 @@ In @verteidigung-in-der-tiefe ist das Leben einer HTTPS-Anfrage ersichtlich. Zue
 ) <verteidigung-in-der-tiefe>
 
 Mit dieser Strategie wird eine möglichst hohe OPSEC für die Phishing-Simulationen sichergestellt. In  @implementation werden die Details der konkreten Umsetzung behandelt. 
+
+#image("/assets/detaillierte-verteidigung-in-der-tiefe.png")
 
 #pagebreak()
 

@@ -32,13 +32,9 @@
     [NFR-1], [Visuelle Täuschungsqualität der Landing-Page], [erfüllt], [5 von 6 Personen haben ihre persönlichen Zugangsdaten im Rahmen eines Experiments (@personentests) eingegeben.],
     [NFR-2], [Umgehung von Erkennungsmechanismen], [erfüllt], [Zum Zeitpunkt des Deployments wurden 0 Erkennungen bei VirusTotal verzeichnet (@0-virus-total-erkennungen).],
     [NFR-3], [Kampagnendauer], [erfüllt], [Screenshots und Uptime-Logs belegen die durchgehende Erreichbarkeit über 7 Tage (@kampagnendauer-beleg).],
-    [NFR-4], [Nachvollziehbarkeit und Transparenz der Implementation], [erfüllt], [Die Konfiguration wurde vollständig in @implementation dokumentiert, und das Ansible-Playbook für den GoPhish-Server wurde bereitgestellt (@ansible-playbook-gophish-server).],
+    [NFR-4], [Nachvollziehbarkeit und Transparenz der Implementation], [erfüllt], [Die Konfiguration wurde vollständig in @implementation dokumentiert, und das Ansible-Playbook für den GoPhish-Server wurde bereitgestellt (@gophish-server-auf-azure).],
   ),
 )
-
-== Testing des Cloudflare Workers Code
-
-
 
 == Experimente <experimente>
 
@@ -74,7 +70,7 @@ https://login.enterprise4.ch/auth?client_id=fd59912d-2938-4dce-8b4b-2826d14f9941
 
 ==== Vorbereitung
 
-#image("/assets/image-6.png")
+#image("/assets/image.png")
 
 21.12.2026 Anfang
 https://login.secureintact.ch/auth?client_id=fd59912d-2938-4dce-8b4b-2826d14f9941&openaccess=UeiDYpRBZ7qa99

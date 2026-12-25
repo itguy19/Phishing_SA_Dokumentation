@@ -77,21 +77,75 @@ Die Anfrage geht danach durch den _Cloudflare Tunnel_ *(4)*, welcher post-quantu
 
 Somit erreicht die Anfrage den GoPhish-Server, welcher die Phishing-Landing-Page der Phishing-Simulation hostet und sie der Zielperson anzeigt. Auf diese Art und Weise erreicht die Anfrage aus dem Internet, ausgehend von einer Zielperson, den GoPhish-Server hinter dem Cloudflare-Netzwerk.
 
+
+=== GoPhish-Server auf Azure <gophish-server-auf-azure>
+
+Damit die einmalige Konfiguration des GoPhish-Servers auch für diese Arbeit transparent bleibt, wurde grösstenteils Ansible verwendet. Damit kann sichergestellt werden, dass beim erneuten Aufsetzen des Servers identisch bleibt. Das konfigurierte Ansible-Playbook ist auf GitHub unter dem Verzeichnis "GoPhish Server Automation Ansible" zu finden.
+
+Das Playbook installiert den Code von GoPhish, härtet ihn, indem die in @gophish-haertung erwähnte Massnahmen getroffen werden, kompiliert das GoPhish-Binary und startet GoPhish als ein Service. 
+
+#pagebreak()
+
 === Reverse-Proxy auf Cloudflare
 
+In diesem Projekt wurden #link("https://www.cloudflare.com/products/workers/")[Cloudflare Workers] als Reverse-Proxys verwendet. Um das gewünschte Verhalten des Cloudflare Workers zu erzielen, muss ein Entwickler auf Cloudflares Dashboard einzelne Komponenten einrichten, konfigurieren und korrekt miteinander verbinden.
 
-DNS-Konfiguration, Transfer von Hostpoint. DNS Einträge auf Cloudflares ändern.
+Der erste Schritt war, Domains zu kaufen und sie von dem Domain-Provider auf die Cloudflare-Server zu transferieren. Im Folgenden werden die Schritte des Transfers nicht weiter beschrieben, aber unter diesem Link sind sie detailliert aufgeführt: #link("https://developers.cloudflare.com/dns/zone-setups/full-setup/setup/")[Zone Setups].
+
+Danach muss der tatsächliche Cloudflare Worker erstellt werden, der die eingehenden Anfragen verarbeitet und entscheidet, was mit ihnen passieren soll. Der Code des Cloudflare Workers ist auf GitHub im Verzeichnis "Phishing Cloudflare Worker Code" zu finden. Die Logik ist in JavaScript geschrieben, und deren Aufbau ist in @cloudflare-worker-code-structure dargestellt.
 
 #figure(
   image("/assets/cloudflare-worker-code-gruppierung.png"),
-  caption: []
+  caption: [Aufbau des Cloudflare-Worker-Codes.]
+) <cloudflare-worker-code-structure>
+
+
+In der folgenden Liste sind alle Dateien des Projekts zusammenfassend beschrieben:
+
+#figure(
+  caption: [Liste aller Dateien und Hauptfunktionen.],
+  styled-table(
+    columns: (auto, auto),
+    header: ("Name", "Beschreibung"),
+
+    [config.js],
+    [ConfigManager liest Umgebungsvariablen, parst Regeln, Listen und Tokens und validiert die Log-URL.],
+
+    [loggingManager.js],
+    [LoggingManager schreibt JSON-Logs für Requests, Fehler und Security-Events; aktiv nur bei LOG_ENABLED.],
+
+    [decoyContentGenerator.js],
+    [DecoyContentGenerator erzeugt harmlose HTML-Tarnseiten für 404/403/500/503/Bot/Maintenance mit Secure-Headern und Tages-PRNG.],
+
+    [riskEvaluationEngine.js],
+    [RiskEvaluationEngine sammelt gewichtete Signale zu IP, Geo, ASN, Route, Sandbox, Bot und CF-Score, berechnet den Score und entscheidet Evasion inklusive Grund.],
+
+    [requestAnalyzer.js],
+    [RequestAnalyzer extrahiert IP, User-Agent, Geo, Bot-Management und Fingerprint, prüft die Route und baut das Analyseobjekt mit Risikofaktoren.],
+
+    [requestGeolocator.js],
+    [RequestGeolocator prüft Country-/Region-Allow- und Blocklisten, erkennt VPN-/Cloud-/Datacenter-Organisationen und berechnet das Location-Risk.],
+
+    [requestFingerprinter.js],
+    [AdvancedFingerprinting parst User-Agent-Client, Typ und Version, bildet TLS-/Fingerprint-Hash und erkennt Automation sowie Spoofing.],
+
+    [requestRouteValidator.js],
+    [RequestRouteValidator prüft Static-Path oder Secret-Path plus Token-Whitelist und liefert Validity sowie Fehlergrund.],
+
+    [index.js],
+    [Worker-Einstieg: Initialisiert Config und Logging, analysiert den Request, bewertet das Risiko, liefert Decoy oder leitet per VPC_SERVICE weiter und setzt Secure-Header.],
+  ),
 )
+
+Auf der nächsten Seite beschreibt @cloudflare-worker-request-mermaid-sequence-diagram in einem Sequenzdiagramm, wie eine Anfrage eines Clients vom Cloudflare Worker analysiert und ausgewertet wird.
 
 #set page(flipped: true)
 
 #import "@preview/merman:0.7.0": mermaid
 
-#mermaid("
+#figure(
+  caption: [Sequenzdiagramm des Cloudflare Workers.],
+mermaid("
 sequenceDiagram
     autonumber
     participant C as Client
@@ -117,16 +171,30 @@ sequenceDiagram
     end
 
     Note over W,D: Bei Exception → logError → Decoy('DEFAULT') → ggf. 503
-")
+"))<cloudflare-worker-request-mermaid-sequence-diagram>
 
 #set page(flipped: false)
 
-https://developers.cloudflare.com/dns/zone-setups/full-setup/setup/
 
-#image("/assets/image.png")
+Nachdem der Cloudflare Worker und dessen Logik definiert wurden, kann mit den anderen Komponenten fortgefahren werden.
 
-#image("/assets/image-1.png")
+Beim Aufsetzen des GoPhish-Servers auf Azure wurde der `cloudflared`-Service erstellt, der es ermöglichte, einen Tunnel zu Cloudflares Netzwerk aufzubauen. Damit jedoch der Cloudflare Worker die legitime -- von einer Zielperson stammende -- Anfrage zum GoPhish-Server durch den Tunnel weiterleiten kann, braucht die Infrastruktur noch eine Brücke, die diese zwei Komponenten verbindet. Diese Aufgabe erfüllt ein sogenannter Cloudflare VPC-Service.
 
+Falls die vorher erwähnten Schritte korrekt implementiert wurden, sieht das Cloudflare-Dashboard unter "Compute" und "VPC" folgendermassen aus:
+
+#figure(
+  caption: [Der VPC-Service verbindet den Cloudflare Worker mit dem Tunnel.],
+  image("/assets/vpc-diagram.png")
+)
+
+Unter "Compute" und "Workers & Pages" sollte Folgendes zu sehen sein:
+
+#figure(
+  caption: [Die konfigurierte Domain ist mit dem Cloudflare Worker verbunden, der die Anfragen an den VPC-Server weiterleitet.],
+  image("/assets/compute-workers-and-pages.png")
+)
+
+#pagebreak()
 
 ==== Decoy-Webseiten <decoy-webseiten>
 Abhängig davon, wie eine Anfrage aufgebaut ist, werden verschiedene Decoy-Webseiten bereitgestellt. Somit wird sichergestellt, dass Bots die Phishing-Landing-Page nicht zu Gesicht bekommen. In @benign-content-generator-code ist die Logik des Cloudflare Workers zu sehen, anhand derer entschieden wird, welche Decoy-Webseite serviert wird.
@@ -175,14 +243,6 @@ Zusammengezählt wurden sechs Decoy-Webseiten erstellt. Auf der nächsten Seiten
   image("/assets/decoy-pages-flipped.png")
 ) <all-decoy-pages>
 #set page(flipped: false)
-
-=== GoPhish-Server auf Azure
-
-Damit die einmalige Konfiguration des GoPhish-Servers auch für diese Arbeit transparent bleibt, wurde grössteils Ansible verwendet. Damit kann sichergestellt werden, dass bei einem zweiten Setup die Konfiguration identisch bleibt.
-
-==== Ansible-Playbook des GoPhish-Servers <ansible-playbook-gophish-server>
-
-
 
 #pagebreak()
 
@@ -254,24 +314,23 @@ Nach dem alles in `<head>` geladen wurde, wird der `<body>`-Tag gerendert. Der `
 )
 ==== OPSEC-Techniken und Fähigkeiten der Phishing-Landing-Page <opsec-faehigkeiten-phishing-landing-page>
 
-In diesem Abschnitt werden, unabhängig vom jeweiligen Experiment, alle Fähigkeiten der finalen Phishing-Landing-Page aufgelistet. Alle diese Techniken wurden ausführlich in @bot-abwehr-massnahmen und @analyseerschwerung beschrieben. Im Verzeichnis `Phishing-Landing-Page-Variations` unter `defanged` kann in den Dateien `antiAnalysis1.js` und `antiAnalysis2.js` der dazugehörige Code betrachtet werden.
+In diesem Abschnitt werden, unabhängig vom jeweiligen Experiment, alle Fähigkeiten der finalen Phishing-Landing-Page aufgelistet. Alle diese Techniken wurden ausführlich in @bot-abwehr-massnahmen und @analyseerschwerung-list beschrieben. Im Verzeichnis `Phishing-Landing-Page-Variations` unter `defanged` kann in den Dateien `antiAnalysis1.js` und `antiAnalysis2.js` der dazugehörige Code betrachtet werden.
 
 #figure(
   caption: [Übersicht der OPSEC-Techniken der Phishing-Landing-Page],
   styled-table(
-    columns: (auto,),
-    header: ("Beschreibung"),
-
-    [Incognito-Modus-Erkennung: Falls ein Benutzer die Phishing-Landing-Page in diesem Modus öffnet, wird das als verdächtiges Verhalten eingestuft, und der Benutzer wird auf die echte Microsoft-Login-Webseite weitergeleitet.],
-    [Headless-Browser-Erkennung: Browser, die als Headless-Browser identifiziert werden, werden auf die echte Microsoft-Login-Webseite weitergeleitet.],
-    [File-Extension-Spoofing: JavaScript wurde am Ende einer `.woff`-Datei hinzugefügt und dynamisch geladen.],
-    [Dynamische HTML-Generierung: Anstatt statischem HTML-Code werden alle HTML-Elemente dynamisch von JavaScript gerendert.],
-    [Code-_Obfuscation_: Die JavaScript-Logik wurde mit diversen JavaScript-_Obfuscator_-Tools obfusziert.],
-    [Dateiaufteilung: Die Phishing-Webseite wird aus mehreren kleinen Dateien zusammengestellt.],
-    [Populäre JavaScript-Bibliotheken: Massgeschneiderter JavaScript-Code wurde in eine beliebte JavaScript-Bibliothek eingebettet.],
-    [Tastenshortcuts-Erkennung: `F12` und weitere verdächtige Tastenshortcuts werden verhindert.],
-    [Tastenschreibgeschwindigkeit: Diese wird analysiert und bei unmenschlichen Geschwindigkeiten wird der Benutzer auf die echte Microsoft-Login-Webseite weitergeleitet.],
-    [Kursorgeschwindigkeit: Diese wird analysiert und bei unmenschlichen Geschwindigkeiten wird der Benutzer auf die echte Microsoft-Login-Webseite weitergeleitet.],
+    columns: (auto, auto),
+    header: ("Name", "Beschreibung"),
+    [Incognito-Modus-Erkennung], [Falls ein Benutzer die Phishing-Landing-Page in diesem Modus öffnet, wird das als verdächtiges Verhalten eingestuft, und der Benutzer wird auf die echte Microsoft-Login-Webseite weitergeleitet.],
+    [Headless-Browser-Erkennung], [Browser, die als Headless-Browser identifiziert werden, werden auf die echte Microsoft-Login-Webseite weitergeleitet.],
+    [File-Extension-Spoofing], [JavaScript wurde am Ende einer `.woff`-Datei hinzugefügt und dynamisch geladen.],
+    [Dynamische HTML-Generierung], [Anstatt statischem HTML-Code werden alle HTML-Elemente dynamisch von JavaScript gerendert.],
+    [Code-_Obfuscation_], [Die JavaScript-Logik wurde mit diversen JavaScript-_Obfuscator_-Tools obfusziert.],
+    [Dateiaufteilung], [Die Phishing-Webseite wird aus mehreren kleinen Dateien zusammengestellt.],
+    [Populäre JavaScript-Bibliotheken], [Massgeschneiderter JavaScript-Code wurde in eine beliebte JavaScript-Bibliothek eingebettet.],
+    [Tastenshortcuts-Erkennung], [`F12` und weitere verdächtige Tastenshortcuts werden verhindert.],
+    [Tastenschreibgeschwindigkeit], [Diese wird analysiert und bei unmenschlichen Geschwindigkeiten wird der Benutzer auf die echte Microsoft-Login-Webseite weitergeleitet.],
+    [Kursorgeschwindigkeit], [Diese wird analysiert und bei unmenschlichen Geschwindigkeiten wird der Benutzer auf die echte Microsoft-Login-Webseite weitergeleitet.],
   ),
 )
 
