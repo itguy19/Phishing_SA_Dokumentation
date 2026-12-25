@@ -211,7 +211,7 @@ Komplexität der Implementation: #text(rgb("#0a7900"))[Niedrig], #text(rgb("#d39
     [#text(rgb("#d39e00"))[Headless-Browsers]], [Viele automatisierte Bots verwenden einen _Headless-Browser_, um Webseiten zu scannen. Anhand des `navigator.webdriver`-JavaScript-Objekts kann im Code herausgefunden werden, ob der Client einen _Headless-Browser_ verwendet oder nicht. Im positiven Fall, kann der Client blockiert oder zur legitimen Webseite weitergeleitet werden @maldev-academy-course-2026[Modul 38].],
     [#text(rgb("#d39e00"))[Manipulierte #linebreak() User-Agents]], [Bei Bots ist es trivial, den User-Agent zu manipulieren, damit er als ein legitimer Client aussieht. Auf der Phishing-Webseite kann das `navigator.userAgent`-Objekt verwendet werden, um mit dem `User-Agent` vom Header zu vergleichen; falls die beiden nicht den gleichen Wert haben, wurde der Header manipuliert @maldev-academy-course-2026[Modul 40].],
   ),
-)
+) <bot-abwehr-massnahmen>
 
 #pagebreak()
 
@@ -238,7 +238,7 @@ Komplexität der Implementation: #text(rgb("#0a7900"))[Niedrig], #text(rgb("#d39
     [#text(rgb("#d39e00"))[Kursorgeschwindigkeit]], [Mithilfe von JavaScript besteht die Möglichkeit, eine Logik zu schreiben, die in der Lage ist, unmenschliche Kursorgeschwindigkeiten zu identifizieren. Diese Technik erweist sich als effektiv bei der Identifizierung von Bots @maldev-academy-course-2026[Modul 68].],
     [#text(red)[JA4+ _Fingerprinting_]], [JA4+ ist ein Paket von Netzwerk-_Fingerprinting_-Methoden, mit denen sich TLS-Konfigurationen von Clients und Server analysieren lassen. Diese Technologie analysiert den TLS-_Handshake_, d.h. die Pakete `ClientHello`, `ServerHello` und weitere _Handshake_-Pakete, um verdächtige Muster zu erkennen; oft verwenden Sicherheitsscanner berechenbare TLS-Konfigurationen @maldev-academy-course-2026[Modul 68].],
   ),
-)
+) <analyseerschwerung>
 
 #pagebreak()
 

@@ -79,8 +79,59 @@ Somit erreicht die Anfrage den GoPhish-Server, welcher die Phishing-Landing-Page
 
 === Reverse-Proxy auf Cloudflare
 
-==== Decoy-Webseiten <decoy-webseiten>
 
+DNS-Konfiguration, Transfer von Hostpoint. DNS Einträge auf Cloudflares ändern.
+
+#figure(
+  image("/assets/cloudflare-worker-code-gruppierung.png"),
+  caption: []
+)
+
+#set page(flipped: true)
+
+#import "@preview/merman:0.7.0": mermaid
+
+#mermaid("
+sequenceDiagram
+    autonumber
+    participant C as Client
+    participant W as Worker (index.js)
+    participant A as RequestAnalyzer
+    participant R as RiskEvaluationEngine
+    participant D as DecoyContentGenerator
+    participant V as VPC_SERVICE
+
+    C->>W: HTTP Request
+    W->>A: analyze(request)
+    A-->>W: analysis (IP, Geo, Route, Bot, Sandbox…)
+    W->>R: shouldEvade(analysis)
+    R-->>W: {shouldEvade, reason, score}
+
+    alt shouldEvade
+        W->>D: generateBenignContent(reason)
+        D-->>C: Tarn-Response (404/403/503…)
+    else allow
+        W->>V: fetch(127.0.0.1 + path)
+        V-->>W: Backend-Response
+        W-->>C: Response (gehärtete Header)
+    end
+
+    Note over W,D: Bei Exception → logError → Decoy('DEFAULT') → ggf. 503
+")
+
+#set page(flipped: false)
+
+https://developers.cloudflare.com/dns/zone-setups/full-setup/setup/
+
+#image("/assets/image.png")
+
+#image("/assets/image-1.png")
+
+
+==== Decoy-Webseiten <decoy-webseiten>
+Abhängig davon, wie eine Anfrage aufgebaut ist, werden verschiedene Decoy-Webseiten bereitgestellt. Somit wird sichergestellt, dass Bots die Phishing-Landing-Page nicht zu Gesicht bekommen. In @benign-content-generator-code ist die Logik des Cloudflare Workers zu sehen, anhand derer entschieden wird, welche Decoy-Webseite serviert wird.
+
+Falls eine Anfrage von einer IP-Adresse stammt, die auf der Blacklist des Cloudflare Workers steht, wird zum Beispiel eine "Not Found Page" generiert.
 
 #figure(
   ```javascript
@@ -113,51 +164,17 @@ Somit erreicht die Anfrage den GoPhish-Server, welcher die Phishing-Landing-Page
     }
   ```,
   caption: [Gekürzter Code von `login.html`.],
-)
+) <benign-content-generator-code>
 
+Zusammengezählt wurden sechs Decoy-Webseiten erstellt. Auf der nächsten Seiten in @all-decoy-pages sind alle diese Decoy-Seiten ersichtlich.
 
-
-DNS-Konfiguration, Transfer von Hostpoint. DNS Einträge auf cloudflares ändern.
+#set page(flipped: true)
 
 #figure(
-  image("/assets/cloudflare-worker-code-gruppierung.png"),
-  caption: []
-)
-#import "@preview/merman:0.7.0": mermaid
-
-#mermaid("
-sequenceDiagram
-    autonumber
-    participant C as Client
-    participant W as Worker (index.js)
-    participant A as RequestAnalyzer
-    participant R as RiskEvaluationEngine
-    participant D as DecoyContentGenerator
-    participant V as VPC_SERVICE
-
-    C->>W: HTTP Request
-    W->>A: analyze(request)
-    A-->>W: analysis (IP, Geo, Route, Bot, Sandbox…)
-    W->>R: shouldEvade(analysis)
-    R-->>W: {shouldEvade, reason, score}
-
-    alt shouldEvade
-        W->>D: generateBenignContent(reason)
-        D-->>C: Tarn-Response (404/403/503…)
-    else allow
-        W->>V: fetch(127.0.0.1 + path)
-        V-->>W: Backend-Response
-        W-->>C: Response (gehärtete Header)
-    end
-
-    Note over W,D: Bei Exception → logError → Decoy('DEFAULT') → ggf. 503
-")
-
-https://developers.cloudflare.com/dns/zone-setups/full-setup/setup/
-
-#image("/assets/image.png")
-
-#image("/assets/image-1.png")
+  caption: [Alle mögliche Decoy-Webseiten.],
+  image("/assets/decoy-pages-flipped.png")
+) <all-decoy-pages>
+#set page(flipped: false)
 
 === GoPhish-Server auf Azure
 
@@ -235,21 +252,28 @@ Nach dem alles in `<head>` geladen wurde, wird der `<body>`-Tag gerendert. Der `
   ```,
   caption: [Gekürzter Code von `login.html`.],
 )
-
 ==== OPSEC-Techniken und Fähigkeiten der Phishing-Landing-Page <opsec-faehigkeiten-phishing-landing-page>
 
-Unabhängig davon wo, hier werden alle Fähigkeiten der finalen Phishing-Landing-Page aufgelistet.
+In diesem Abschnitt werden, unabhängig vom jeweiligen Experiment, alle Fähigkeiten der finalen Phishing-Landing-Page aufgelistet. Alle diese Techniken wurden ausführlich in @bot-abwehr-massnahmen und @analyseerschwerung beschrieben. Im Verzeichnis `Phishing-Landing-Page-Variations` unter `defanged` kann in den Dateien `antiAnalysis1.js` und `antiAnalysis2.js` der dazugehörige Code betrachtet werden.
 
 #figure(
-  caption: [Liste aller Abkürzungen],
+  caption: [Übersicht der OPSEC-Techniken der Phishing-Landing-Page],
   styled-table(
-    columns: (auto, auto),
-    header: ("Abkürzung", "Bedeutung"),
+    columns: (auto,),
+    header: ("Beschreibung"),
 
-    [ML], [Machine Learning],
+    [Incognito-Modus-Erkennung: Falls ein Benutzer die Phishing-Landing-Page in diesem Modus öffnet, wird das als verdächtiges Verhalten eingestuft, und der Benutzer wird auf die echte Microsoft-Login-Webseite weitergeleitet.],
+    [Headless-Browser-Erkennung: Browser, die als Headless-Browser identifiziert werden, werden auf die echte Microsoft-Login-Webseite weitergeleitet.],
+    [File-Extension-Spoofing: JavaScript wurde am Ende einer `.woff`-Datei hinzugefügt und dynamisch geladen.],
+    [Dynamische HTML-Generierung: Anstatt statischem HTML-Code werden alle HTML-Elemente dynamisch von JavaScript gerendert.],
+    [Code-_Obfuscation_: Die JavaScript-Logik wurde mit diversen JavaScript-_Obfuscator_-Tools obfusziert.],
+    [Dateiaufteilung: Die Phishing-Webseite wird aus mehreren kleinen Dateien zusammengestellt.],
+    [Populäre JavaScript-Bibliotheken: Massgeschneiderter JavaScript-Code wurde in eine beliebte JavaScript-Bibliothek eingebettet.],
+    [Tastenshortcuts-Erkennung: `F12` und weitere verdächtige Tastenshortcuts werden verhindert.],
+    [Tastenschreibgeschwindigkeit: Diese wird analysiert und bei unmenschlichen Geschwindigkeiten wird der Benutzer auf die echte Microsoft-Login-Webseite weitergeleitet.],
+    [Kursorgeschwindigkeit: Diese wird analysiert und bei unmenschlichen Geschwindigkeiten wird der Benutzer auf die echte Microsoft-Login-Webseite weitergeleitet.],
   ),
 )
-
 
 #pagebreak()
 
