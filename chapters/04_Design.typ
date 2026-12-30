@@ -255,9 +255,14 @@ In @verteidigung-in-der-tiefe ist das Leben einer HTTPS-Anfrage ersichtlich. Zue
   ],
 ) <verteidigung-in-der-tiefe>
 
-Mit dieser Strategie wird eine möglichst hohe OPSEC für die Phishing-Simulationen sichergestellt. In  @implementation werden die Details der konkreten Umsetzung behandelt. 
+Mit dieser Strategie wird eine möglichst hohe OPSEC für die Phishing-Simulationen sichergestellt. In  @implementation werden die Details der konkreten Umsetzung behandelt.
 
-#image("/assets/detaillierte-verteidigung-in-der-tiefe.png")
+Eine weiter ausgearbeitete Version des Diagramms aus @verteidigung-in-der-tiefe ist in @ausgearbeitete-verteidigung-in-der-tiefe zu sehen. Der erste Layer repräsentiert die eingebauten Sicherheitsmassnahmen des Reverse-Proxys, der zweite Layer beinhaltet die massgeschneiderten Sicherheitsmassnahmen, und Layer 3 beinhaltet die eingebaute Logik der Phishing-Landing-Page.
+
+#figure(
+  caption: [Geplante Verteidigung in der Tiefe.],
+  image("/assets/detaillierte-verteidigung-in-der-tiefe.png")
+) <ausgearbeitete-verteidigung-in-der-tiefe>
 
 #pagebreak()
 

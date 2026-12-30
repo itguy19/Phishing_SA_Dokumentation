@@ -37,9 +37,23 @@ Falls Empfänger `A` oder `B` auf ihren Phishing-Link im erhaltenen E-Mail klick
 
 === Verteidigung in der Tiefe für die Phishing-Infrastruktur <verteidigung-in-der-tiefe-implementiert>
 
+Beim Layer 1, wie in @verteidigung-in-der-tiefe beschrieben, werden eingebaute Verteidigungsmassnahmen des Proxy-Providers verwendet -- in diesem Fall die von Cloudflare.
+
+Bei diesem Layer wurden unter den DNS-Einstellungen (siehe @dns-security-settings) die folgenden Massnahmen getroffen:
+- Bots, die deine Website durchsuchen (crawlen), damit sie in Suchmaschinenergebnissen erscheint, werden geblockt.
+- Crawler, die Inhalte sammeln, um KI-Modelle zu trainieren, werden geblockt.
+- Agenten (KI-Assistenten), die im Auftrag einer Person auf deine Website zugreifen, werden geblockt.
+
+#figure(
+  caption: [Eingebaute Verteidigungsmassnahmen von Cloudflare unter den DNS-Einstellungen.],
+  image("/assets/eingebaute-sicherheitsmassnahmen.png")
+) <dns-security-settings>
+
+Die restlichen Layer, namentlich Layer 2 und 3, wurden aufgrund der Komplexität ausführlich in @reverse-proxy-auf-cloudflare und @opsec-faehigkeiten-phishing-landing-page dokumentiert.
+
 #pagebreak()
 
-=== Komponenten
+=== Projekt-Komponenten
 
 Da diese Arbeit aus mehreren Komponenten besteht, wurden bei der Implementierung drei verschiedene Verzeichnisse erstellt, in denen die Logik der jeweiligen Komponenten abgespeichert wurde.
 
@@ -80,13 +94,17 @@ Somit erreicht die Anfrage den GoPhish-Server, welcher die Phishing-Landing-Page
 
 === GoPhish-Server auf Azure <gophish-server-auf-azure>
 
-Damit die einmalige Konfiguration des GoPhish-Servers auch für diese Arbeit transparent bleibt, wurde grösstenteils Ansible verwendet. Damit kann sichergestellt werden, dass beim erneuten Aufsetzen des Servers identisch bleibt. Das konfigurierte Ansible-Playbook ist auf GitHub unter dem Verzeichnis "GoPhish Server Automation Ansible" zu finden.
+Damit die einmalige Konfiguration des GoPhish-Servers auch für diese Arbeit transparent bleibt, wurde grösstenteils Ansible verwendet. Damit kann sichergestellt werden, dass die Konfiguration beim erneuten Aufsetzen des Servers identisch bleibt. Das konfigurierte Ansible-Playbook ist auf GitHub unter dem Verzeichnis "GoPhish Server Automation Ansible" zu finden.
 
-Das Playbook installiert den Code von GoPhish, härtet ihn, indem die in @gophish-haertung erwähnte Massnahmen getroffen werden, kompiliert das GoPhish-Binary und startet GoPhish als ein Service. 
+Das Playbook installiert den Code von GoPhish auf der Azure-VM, härtet ihn, indem die in @gophish-haertung erwähnte Massnahmen getroffen werden, kompiliert das GoPhish-Binary und startet GoPhish als ein Service. 
+
+Um sicherzustellen, dass sich nur berechtigte Personen per SSH auf der Azure-VM einloggen können, wurde die Firewall bei Azure so konfiguriert, dass Verbindungen von aussen nur von einer spezifischen IP-Adresse akzeptiert werden. Somit wurde eine erhöhte Sicherheit gewährleistet, da ausserhalb des berechtigten IP-Bereichs Geräte den offenen SSH-Port nicht sehen.
+
+Der SSH-Zugriff war benötigt, da manuelle Konfigurationsschritte durchgeführt werden mussten, wie die Abspeicherung des öffentlichen, von Ansible verwendeten SSH-Schlüssels. 
 
 #pagebreak()
 
-=== Reverse-Proxy auf Cloudflare
+=== Reverse-Proxy auf Cloudflare <reverse-proxy-auf-cloudflare>
 
 In diesem Projekt wurden #link("https://www.cloudflare.com/products/workers/")[Cloudflare Workers] als Reverse-Proxys verwendet. Um das gewünschte Verhalten des Cloudflare Workers zu erzielen, muss ein Entwickler auf Cloudflares Dashboard einzelne Komponenten einrichten, konfigurieren und korrekt miteinander verbinden.
 
@@ -99,6 +117,7 @@ Danach muss der tatsächliche Cloudflare Worker erstellt werden, der die eingehe
   caption: [Aufbau des Cloudflare-Worker-Codes.]
 ) <cloudflare-worker-code-structure>
 
+#pagebreak()
 
 In der folgenden Liste sind alle Dateien des Projekts zusammenfassend beschrieben:
 

@@ -42,11 +42,11 @@
 
 ==== Vorbereitung
 
-Bei diesem Experiment wird eine neu registrierte Domain verwendet, die im Rahmen einer ziellosen Phishing-Simulation verwendet wird. Ziel ist es herauszufinden, wie der Verkehr sich verändert, nachdem die Phishing-URLs ausgeschickt werden, und ob E-Mail-Clients und deren Betreiber im Hintergrund Bots einsetzen, um die URLs in E-Mails zu scannen. Dieses Verhalten ist von mehreren Firmen bereits dokumentiert worden, wie zum Beispiel in der Dokumentation von Microsoft über "Safe Links in Microsoft Defender for Office 365" @microsoft-defender-safe-links Die Empfänger des URLs werden die Phishing-Landing-Page im Verlauf des Experiments nicht öffnen, damit die Resultate nicht verzerrt werden.
+Bei diesem Experiment wird eine neu registrierte Domain verwendet, die im Rahmen einer ziellosen Phishing-Simulation verwendet wird. Ziel ist es herauszufinden, wie der Verkehr sich verändert, nachdem die Phishing-URLs ausgeschickt werden, und ob E-Mail-Clients und deren Betreiber im Hintergrund Bots einsetzen, um die URLs in E-Mails zu scannen. Dieses Verhalten ist von mehreren Firmen bereits dokumentiert worden, wie zum Beispiel in der Dokumentation von Microsoft über "Safe Links in Microsoft Defender for Office 365" @microsoft-defender-safe-links. Die Empfänger des URLs werden die Phishing-Landing-Page im Verlauf des Experiments nicht öffnen, damit die Resultate nicht verzerrt werden.
 
 Die getesteten E-Mail-Clients sind Gmail, Protonmail und Outlook. Zusammengezählt wurden zehn E-Mail-Adressen verwendet: drei Outlook-Adressen, eine Protonmail-Adresse und sechs Gmail-Adressen. 
 
-Das Experiment dauert fünf Tage und verwendet die neu registrierte Domain `login.consortiums.ch`, wobei der Verkehr auf Ebene der Domain sowie des Cloudflare Workers überprüft und ausgewertet wird. Logs werden auf Cloudflares webbasierte Platform gesammelt.
+Das Experiment dauert sieben Tage und verwendet die neu registrierte Domain `login.consortiums.ch`, wobei der Verkehr auf Ebene der Domain sowie des Cloudflare Workers überprüft und ausgewertet wird. Logs werden auf Cloudflares webbasierte Platform gesammelt.
 
 ==== Auswertung
 
@@ -57,7 +57,7 @@ Das Experiment dauert fünf Tage und verwendet die neu registrierte Domain `logi
 ==== Vorbereitung
 login.enterprise4.ch/
 
-Bei diesem Experiment wird eine frische, neu registrierte Domain in der Phishing-URL verwendet und geschaut, was passiert, wenn auf diversen Online-Scannern die vollständige Phishing-URL gescannt wird. Dieses Experiment dauert fünf Tage lang und prüft einerseits die Resistenz der Bot-Abwehr- sowie Anti-Analysis-Massnahmen der Phishing-Infrastruktur, den Verkehr nach den Scans, sowie den Effekt der Scans auf die Phishing-Landing-Page. 
+Bei diesem Experiment wird eine frische, neu registrierte Domain in der Phishing-URL verwendet und geschaut, was passiert, wenn auf diversen Online-Scannern die vollständige Phishing-URL gescannt wird. Dieses Experiment dauert sieben Tage lang und prüft einerseits die Resistenz der Bot-Abwehr- sowie Anti-Analysis-Massnahmen der Phishing-Infrastruktur, den Verkehr nach den Scans, sowie den Effekt der Scans auf die Phishing-Landing-Page. 
 
 https://login.enterprise4.ch/auth?client_id=fd59912d-2938-4dce-8b4b-2826d14f9941&openaccess=T8plsUUdngvegN
 
