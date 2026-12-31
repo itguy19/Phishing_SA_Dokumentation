@@ -217,3 +217,12 @@ oest-2020-sunrise:
   url:
     value: "https://www.usenix.org/conference/usenixsecurity20/presentation/oest-sunrise"
 
+bgp-tools-prefix-34-38-0-0-16:
+  type: misc
+  title: "Prefix 34.38.0.0/16"
+  author:
+    - "BGP.tools"
+  url:
+    value: "https://web.archive.org/web/20251208111620/https://bgp.tools/prefix/34.38.0.0/16"
+    date: "2025-12-08"
+

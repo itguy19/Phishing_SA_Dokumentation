@@ -62,7 +62,7 @@
 #include "chapters/G_Helps.typ"
 
 = Maldev Academy
-#include "chapters/I_MaldevAcademy.typ"
+#include "chapters/H_MaldevAcademy.typ"
 
 = Anhang
-#include "chapters/H_Appendix.typ"
+#include "chapters/I_Appendix.typ"

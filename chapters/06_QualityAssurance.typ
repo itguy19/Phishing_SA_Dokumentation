@@ -40,7 +40,7 @@
 
 === Phishing-Links an 10 E-Mail-Adressen <10-emails-get-phishing-links>
 
-==== Vorbereitung
+==== Vorbereitung <vorbereitung-email>
 
 Bei diesem Experiment wird eine neu registrierte Domain verwendet, die im Rahmen einer ziellosen Phishing-Simulation verwendet wird. Ziel ist es herauszufinden, wie der Verkehr sich verändert, nachdem die Phishing-URLs ausgeschickt werden, und ob E-Mail-Clients und deren Betreiber im Hintergrund Bots einsetzen, um die URLs in E-Mails zu scannen. Dieses Verhalten ist von mehreren Firmen bereits dokumentiert worden, wie zum Beispiel in der Dokumentation von Microsoft über "Safe Links in Microsoft Defender for Office 365" @microsoft-defender-safe-links. Die Empfänger des URLs werden die Phishing-Landing-Page im Verlauf des Experiments nicht öffnen, damit die Resultate nicht verzerrt werden.
 
@@ -50,7 +50,17 @@ Das Experiment dauert sieben Tage und verwendet die neu registrierte Domain `log
 
 ==== Auswertung
 
+In @cloudflare-berichte im Anhang ist der automatisch generierte Cloudflare-Bericht zu finden, aufgrund dessen hier Aussagen getroffen und eine Schlussfolgerung gezogen werden. Die eingesetzten Filter beim Bericht lauten: `Host does not equal consortiums.ch`, `Path does not equal /`, `Path does not equal /index.html.en` und `Path does not equal /index.html.de`. Diese Filter wurden bei diesem Experiment verwendet, da alle Pfade ausser `login.consortiums.ch/auth` als irrelevant für die Beobachtung eingestuft wurden. Andere Pfade liefern Bots keine kompromittierenden Informationen, deshalb wurden sie ausgeblendet.
 
+Die Phishing-Landing-Page ist nach Ablauf des Experiments *immer noch erreichbar* und wurde in keinem einzigen getesteten Browser (Brave, Chrome, Edge) geblockt.
+
+Der Rest der Auswertung basiert auf erweiterten Filtern, die im Cloudflare-Dashboard eingestellt wurden. Die meisten Anfragen, die an `login.consortiums.ch` geschickt wurden, stammten aus den Niederlanden. Keine dieser Anfragen erhielt die Phishing-Landing-Page als Antwort; alle diese Anfragen versuchten lediglich, sensitive Informationen abzugreifen.
+
+Die IP-Adresse, von der die meisten Anfragen stammen, ist `34.38.110.58`, welche zum 34.38.0.0/16-Netzwerk der Google Cloud Platform gehört, das sich in Belgien befindet (siehe @bgp-tools-prefix-34-38-0-0-16). Die Vermutung ist, dass Gmail die Phishing-URL von dieser IP-Adresse aus analysiert hat. Diese Beobachtung unterstützt auf den ersten Blick die Vermutung aus @vorbereitung-email, doch betrachtet man die Daten im Kontext, zeigt sich, dass die abgerufenen Pfade fast alle nach sensitiven Dateien suchen (z.B. `/key.pem`, `/wp/.env` oder `ovh-backups.json`). Google würde beim Scannen von Phishing-Links solche Dateien mutmasslich nicht suchen, was zu der Schlussfolgerung führt, dass nicht Gmail selbst, sondern eine dritte Partei die Scans durchgeführt hat, die dabei die Google Cloud Platform verwendet hat.
+
+Cloudflare konnte anhand der Header-Informationen auch nicht einordnen, von welchem Browser die Anfragen dieser IP-Adresse stammen, weshalb vermutlich unter "Top browsers" "Unknown/Others" steht. Das ist ebenfalls ein Hinweis auf Bot-Verhalten. Spannenderweise gelangte keine Anfrage von dieser IP-Adresse durch den Reverse-Proxy zum GoPhish-Server, da die meisten Statuscodes entweder `503`, `403` oder `404` waren, die mit Decoy-Webseiten beantwortet werden. Das bedeutet, dass keine der Anfragen die tatsächliche Phishing-Landing-Page erhalten hat -- genau wie vom Design her beabsichtigt.
+
+Alle vorherigen Beobachtungen wurden auf Layer 2 des Proxys erfasst. Man kann auch eine Ebene höher gehen und die Anfragen auf dem ersten Layer betrachten, wo Cloudflares eingebaute Bot-Abwehr-Massnahmen eingesetzt wurden. Dort zeigt sich, dass während des siebentägigen Experiments `1.13k` Anfragen geblockt wurden. Nur ganz wenige der Anfragen hatten eindeutige Bot-Header (z.B. GoogleBot, YandexBot, AppleBot), die gerade nach dem Versand der E-Mails eintrafen; es lässt sich aber nicht mit hundertprozentiger Sicherheit sagen, dass die E-Mail-Provider diese Bots ausgelöst haben. Schlussendlich gibt es bei diesem Experiment nur schwache Hinweise darauf, dass die getesteten E-Mail-Provider die gesamte Phishing-URL in einer Phishing-E-Mail scannen, inklusive Pfad und Parameter.
 
 === Phishing-Simulation Online Scanner <phishing-experiment-online-scanner>
 
@@ -69,6 +79,8 @@ https://login.enterprise4.ch/auth?client_id=fd59912d-2938-4dce-8b4b-2826d14f9941
 === Ausserhalb der Schweiz nicht blocken
 
 ==== Vorbereitung
+
+login.secureintact.ch
 
 #image("/assets/image.png")
 
