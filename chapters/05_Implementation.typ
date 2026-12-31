@@ -10,7 +10,7 @@ Ein Open-Source-Phishing-Framwork das unter anderen Firmen verbreitet ist und au
 
 === Microsoft Azure
 
-Ein weltweit bekanntes Cloud-Computing-Plattform. Für diese Arbeit wird das "Azure for Students" Angebot von Azure beansprucht, indem die für Studenten kostenlose virtuelle Maschine (Standard B2ats v2, vCPUs: 2, RAM: 1 GiB und Threads per core: 2) für den GoPhish-Server verwendet wird.
+Eine weltweit bekannte Cloud-Computing-Plattform. Für diese Arbeit wird das "Azure for Students" Angebot von Azure beansprucht, indem die für Studenten kostenlose virtuelle Maschine (Standard B2ats v2, vCPUs: 2, RAM: 1 GiB und Threads per core: 2) für den GoPhish-Server verwendet wird.
 
 === Ansible
 
@@ -18,7 +18,7 @@ Ein Open-Source-Tool für IT-Automatisierung. Dieses Tool wird mit dem Ziel eing
 
 === Cloudflare
 
-Ein _Content Delivery Network (CDN)_ für Webseiten. Anstatt einen Server direkt ins Internet zu stellen, kann Cloudflares weltweites Netzwerk vor einer Webseite dazwischen geschaltet werden. Für diese Arbeit werden zwei Cloudflare-Technologien verwendet: Workers und Tunneling. _Cloudflare Workers_ agieren als serverlose Funktionen und als Eintrittspunkte ins Cloudflare-Netzwerk und können kleine Programme ausführen, um den Internet-Verkehr zu analysieren, und den verarbeiteten Verkehr schlussendlich weiterleiten. Der Cloudflare-Tunnel ist für die Verbindung zwischen dem Worker und dem GoPhish-Server verantwortlich.
+Ein _Content Delivery Network (CDN)_ für Webseiten. Anstatt einen Server direkt ins Internet zu stellen, kann Cloudflares weltweites Netzwerk vor einer Webseite dazwischen geschaltet werden. Für diese Arbeit werden zwei Cloudflare-Technologien verwendet: Workers und Tunneling. _Cloudflare Workers_ agieren als serverlose Funktionen und als Eintrittspunkte ins Cloudflare-Netzwerk und können kleine Programme ausführen, um den Internet-Verkehr zu analysieren und den verarbeiteten Verkehr schlussendlich weiterzuleiten. Der Cloudflare-Tunnel ist für die Verbindung zwischen dem Worker und dem GoPhish-Server verantwortlich.
 
 #pagebreak()
 
@@ -32,7 +32,7 @@ Falls Empfänger `A` oder `B` auf ihren Phishing-Link im erhaltenen E-Mail klick
 
 #figure(
   image("/assets/fortgeschrittene-infrastruktur-mit-technologien.png"),
-  caption: [Erweiteres Diagramm mit beschrifteten Technologien.]
+  caption: [Erweitertes Diagramm mit beschrifteten Technologien.]
 ) <erweiterte-fortgeschrittene-infrastruktur>
 
 === Verteidigung in der Tiefe für die Phishing-Infrastruktur <verteidigung-in-der-tiefe-implementiert>
@@ -76,9 +76,9 @@ Das letzte Verzeichnis beinhaltet vier Phishing-Landing-Page-Varianten. Hier sol
 
 Da die Phishing-Infrastruktur aus mehreren Komponenten besteht, die miteinander verbunden sind, ist es durchaus sinnvoll, den Request-Flow einer Zielperson zum Phishing-Server zu beschreiben.
 
-Eine Phishing-Simulation hat begonnen: Die Phishing-E-Mails wurden an den Mitarbeiter einer Grossfirma ausgeschickt. Wie es auf dem unten stehenden Diagramm @request-flow-phishing-infrastruktur zu sehen ist, öffnet die Zielperson den Phishing-Link im E-Mail und wird zur Domain `login.secureintact.ch` weitergeleitet *(1)*. Diese Domain ist auf Cloudflares Domain-Servern eingetragen worden und zeigt auf einen _Cloudflare Worker_ in Cloudflares Netzwerk; somit wird die Anfrage der Zielperson an den diesen weitergeschickt.
+Eine Phishing-Simulation hat begonnen: Die Phishing-E-Mails wurden an den Mitarbeiter einer Grossfirma ausgeschickt. Wie es auf dem unten stehenden Diagramm @request-flow-phishing-infrastruktur zu sehen ist, öffnet die Zielperson den Phishing-Link im E-Mail und wird zur Domain `login.secureintact.ch` weitergeleitet *(1)*. Diese Domain ist auf Cloudflares Domain-Servern eingetragen worden und zeigt auf einen _Cloudflare Worker_ in Cloudflares Netzwerk; somit wird die Anfrage der Zielperson an diesen weitergeschickt.
 
-Der _Cloudflare Worker_ *(2)* -- dessen Logik im Rahmen der Arbeit entwickelt wurde -- empfängt die Anfrage und verarbeitet sie. Anhand deterministischer Regeln wird die Anfrage analysiert und entschieden, ob sie von einer legitimen Zielperson oder von einm Bot / Scanner jeglicher Art stammt. In diesem Fall stuft der Worker sie als legitim ein und leitet die Anfrage an einen vordefinierten VPC-Service weiter.
+Der _Cloudflare Worker_ *(2)* -- dessen Logik im Rahmen der Arbeit entwickelt wurde -- empfängt die Anfrage und verarbeitet sie. Anhand deterministischer Regeln wird die Anfrage analysiert und entschieden, ob sie von einer legitimen Zielperson oder von einem Bot / Scanner jeglicher Art stammt. In diesem Fall stuft der Worker sie als legitim ein und leitet die Anfrage an einen vordefinierten VPC-Service weiter.
 
 Der VPC-Service *(3)* ist eine kleine, triviale, jedoch unerlässliche Komponente der Infrastruktur. Er verbindet den _Cloudflare Worker_ mit dem _Cloudflare Tunnel_.
 
@@ -96,11 +96,11 @@ Somit erreicht die Anfrage den GoPhish-Server, welcher die Phishing-Landing-Page
 
 Damit die einmalige Konfiguration des GoPhish-Servers auch für diese Arbeit transparent bleibt, wurde grösstenteils Ansible verwendet. Damit kann sichergestellt werden, dass die Konfiguration beim erneuten Aufsetzen des Servers identisch bleibt. Das konfigurierte Ansible-Playbook ist auf GitHub unter dem Verzeichnis "GoPhish Server Automation Ansible" zu finden.
 
-Das Playbook installiert den Code von GoPhish auf der Azure-VM, härtet ihn, indem die in @gophish-haertung erwähnte Massnahmen getroffen werden, kompiliert das GoPhish-Binary und startet GoPhish als ein Service. 
+Das Playbook installiert den Code von GoPhish auf der Azure-VM, härtet ihn, indem die in @gophish-haertung erwähnten Massnahmen getroffen werden, kompiliert das GoPhish-Binary und startet GoPhish als ein Service. 
 
 Um sicherzustellen, dass sich nur berechtigte Personen per SSH auf der Azure-VM einloggen können, wurde die Firewall bei Azure so konfiguriert, dass Verbindungen von aussen nur von einer spezifischen IP-Adresse akzeptiert werden. Somit wurde eine erhöhte Sicherheit gewährleistet, da ausserhalb des berechtigten IP-Bereichs Geräte den offenen SSH-Port nicht sehen.
 
-Der SSH-Zugriff war benötigt, da manuelle Konfigurationsschritte durchgeführt werden mussten, wie die Abspeicherung des öffentlichen, von Ansible verwendeten SSH-Schlüssels. 
+Der SSH-Zugriff wurde benötigt, da manuelle Konfigurationsschritte durchgeführt werden mussten, wie die Abspeicherung des öffentlichen, von Ansible verwendeten SSH-Schlüssels. 
 
 #pagebreak()
 
@@ -253,7 +253,7 @@ Falls eine Anfrage von einer IP-Adresse stammt, die auf der Blacklist des Cloudf
   caption: [Gekürzter Code von `login.html`.],
 ) <benign-content-generator-code>
 
-Zusammengezählt wurden sechs Decoy-Webseiten erstellt. Auf der nächsten Seiten in @all-decoy-pages sind alle diese Decoy-Seiten ersichtlich.
+Zusammengezählt wurden sechs Decoy-Webseiten erstellt. Auf der nächsten Seite in @all-decoy-pages sind alle diese Decoy-Seiten ersichtlich.
 
 #set page(flipped: true)
 
@@ -269,7 +269,7 @@ Zusammengezählt wurden sechs Decoy-Webseiten erstellt. Auf der nächsten Seiten
 
 ==== Entwicklung
 
-Beim Starten einer Phishing-Simulation in GoPhish ist es wichtig, dass eine HTML-Dateie unter _Landing Pages_ abgespeichert wird, damit diese unter _Campaigns_ ausgewählt werden kann. Es gibt verschiedene Arten und Weisen, wie eine Phishing-Landing-Page entwickelt werden kann. Oft schreiben Pentester eine Landing-Page in einem einzigen File, welches den Code für die Struktur der Webseite (HTML), den Design-Code (CSS) sowie den Logik-Code (JavaScript) enthält. Dieser Lösungsansatz ist simpel und funktioniert einwandfrei; jedoch kommt er mit dem Nachteil, dass ein Security-Analyst oder ein Sicherheitsscanner ohne grossen Aufwand herausfinden kann, mit was für einer Webseite sie zu tun hat.
+Beim Starten einer Phishing-Simulation in GoPhish ist es wichtig, dass eine HTML-Datei unter _Landing Pages_ abgespeichert wird, damit diese unter _Campaigns_ ausgewählt werden kann. Es gibt verschiedene Arten und Weisen, wie eine Phishing-Landing-Page entwickelt werden kann. Oft schreiben Pentester eine Landing-Page in einem einzigen File, welches den Code für die Struktur der Webseite (HTML), den Design-Code (CSS) sowie den Logik-Code (JavaScript) enthält. Dieser Lösungsansatz ist simpel und funktioniert einwandfrei; jedoch kommt er mit dem Nachteil, dass ein Security-Analyst oder ein Sicherheitsscanner ohne grossen Aufwand herausfinden kann, mit was für einer Webseite er zu tun hat.
 
 Um das Leben von Security-Analysten und Scannern zu erschweren, wurde in dieser Arbeit die Landing-Page in mehreren kleineren Files aufgeteilt, wie das in @aufbau-phishing-landing-page ersichtlich ist.
 
@@ -288,11 +288,11 @@ Um das Leben von Security-Analysten und Scannern zu erschweren, wurde in dieser 
 
     [`styles.css`], [Verantwortlich für das massgeschneiderte Design.],
     [`output.css`], [Von Tailwind CSS generiertes File.],
-    [`days.min.js`], [Decoy-File, dessen Inhalt nicht verwendet wird. Es ist eine beliebte JavaScript-Bibliothek, die für das Manipulieren, Vergleichen und Formatieren von Daten verwendet wird.],
+    [`dayjs.min.js`], [Decoy-File, dessen Inhalt nicht verwendet wird. Es ist eine beliebte JavaScript-Bibliothek, die für das Manipulieren, Vergleichen und Formatieren von Daten verwendet wird.],
     [`lodash.min.js`], [Decoy-File und eine beliebte minifizierte Version der JavaScript-Bibliothek Lodash, die eine grosse Sammlung von Hilfsfunktionen bereitstellt.],
     [`jquery.slim.min.js`], [Eine beliebte JavaScript-Bibliothek, jedoch mit verstecktem, massgeschneidertem und obfusziertem JavaScript-Code, der überprüft, ob der Client den Webserver im Incognito-Modus oder mit einem Headless-Browser aufruft.],
     [`login.js`], [Das Herzstück der Landing-Page, JavaScript-Code, der die Microsoft-Phishing-Landing-Page dynamisch von Grund auf aufbaut.],
-    [`font.woff`], [Ist ein online heruntergeladenes Font-File, welches am Ende obfuszierten und base64-enkodierten JavaScript-Code beinhaltet, der von `login.js` geladen wird.],
+    [`font.woff`], [Ein online heruntergeladenes Font-File, welches am Ende obfuszierten und base64-enkodierten JavaScript-Code beinhaltet, der von `login.js` geladen wird.],
     [`login.html`], [Das HTML-File, welches dem Client geliefert wird und alle zuvor genannten Files zusammenbündelt. Im Körper des Files steht übrigens Decoy-Login-Code.],
   ),
 )
@@ -301,7 +301,7 @@ Beim Aufruf der Phishing-Landing-Page wird dem _Client_ das `login.html`-File ge
 
 `lodash.min.js` und `dayjs.min.js` sind ausschliesslich als Decoy importiert worden und deren Code wird nicht verwendet. `jquery.slim.min.js` ist auch eine Decoy-Bibliothek, enthält jedoch obfuszierten und massgeschneiderten Code, welcher den _Client_ auf die echte Microsoft-Webseite weiterleitet, falls: *1)* der Client Incognito-Modus im Webbrowser verwendet oder *2)* der _Client_ mit einem Headless-Browser die Landing-Page aufruft.   
 
-Nach dem alles in `<head>` geladen wurde, wird der `<body>`-Tag gerendert. Der `<body>` enthält eine Decoy-Login-Webseite, welcher in @aufbau-phishing-landing-page weggelassen wurde; dieser Code wird aber nur ausgeführt, aber dem _Client_ ist es unsichtbar. Die tatsächliche Phishing-Landing-Page wird in `login.js` dynamisch aufgebaut. `login.js` ist obfusziert und ladet zusätzlich `font.woff`, was auf dem ersten Blick wie eine ganz normale Web-Schriftarten-Dateiformat aussieht. Nach ein wenig mehr Recherche fällt jedoch auf, dass das File am Ende nach einem Pipe ("|") base64-Code enthält. Dieser Code wird von `login.js` dynamisch geladen, dekodiert und ausgeführt. 
+Nachdem alles in `<head>` geladen wurde, wird der `<body>`-Tag gerendert. Der `<body>` enthält eine Decoy-Login-Webseite, welche in @aufbau-phishing-landing-page weggelassen wurde; dieser Code wird zwar ausgeführt, aber dem _Client_ ist es unsichtbar. Die tatsächliche Phishing-Landing-Page wird in `login.js` dynamisch aufgebaut. `login.js` ist obfusziert und lädt zusätzlich `font.woff`, was auf den ersten Blick wie eine ganz normale Web-Schriftarten-Dateiformat aussieht. Nach ein wenig mehr Recherche fällt jedoch auf, dass das File am Ende nach einem Pipe ("|") base64-Code enthält. Dieser Code wird von `login.js` dynamisch geladen, dekodiert und ausgeführt. 
 
 #figure(
   ```html

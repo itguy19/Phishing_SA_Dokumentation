@@ -29,7 +29,7 @@
     columns: (auto, 1fr, auto, 1fr),
     header: ("ID", "Requirement", "Status", "Begründung / Nachweis"),
 
-    [NFR-1], [Visuelle Täuschungsqualität der Landing-Page], [erfüllt], [5 von 6 Personen haben ihre persönlichen Zugangsdaten im Rahmen eines Experiments (@personentests) eingegeben.],
+    [NFR-1], [Visuelle Täuschungsqualität der Landing-Page], [erfüllt], [4 von 5 Personen haben ihre persönlichen Zugangsdaten im Rahmen eines Experiments (@personentests) eingegeben.],
     [NFR-2], [Umgehung von Erkennungsmechanismen], [erfüllt], [Zum Zeitpunkt des Deployments wurden 0 Erkennungen bei VirusTotal verzeichnet (@0-virus-total-erkennungen).],
     [NFR-3], [Kampagnendauer], [erfüllt], [Screenshots und Uptime-Logs belegen die durchgehende Erreichbarkeit über 7 Tage (@cloudflare-berichte).],
     [NFR-4], [Nachvollziehbarkeit und Transparenz der Implementation], [erfüllt], [Die Konfiguration wurde vollständig in @implementation dokumentiert, und das Ansible-Playbook für den GoPhish-Server wurde bereitgestellt (@gophish-server-auf-azure).],
@@ -42,11 +42,11 @@
 
 ==== Vorbereitung <vorbereitung-email>
 
-Bei diesem Experiment wird eine neu registrierte Domain verwendet, die im Rahmen einer ziellosen Phishing-Simulation verwendet wird. Ziel ist es herauszufinden, wie der Verkehr sich verändert, nachdem die Phishing-URLs ausgeschickt werden, und ob E-Mail-Clients und deren Betreiber im Hintergrund Bots einsetzen, um die URLs in E-Mails zu scannen. Dieses Verhalten ist von mehreren Firmen bereits dokumentiert worden, wie zum Beispiel in der Dokumentation von Microsoft über "Safe Links in Microsoft Defender for Office 365" @microsoft-defender-safe-links. Die Empfänger des URLs werden die Phishing-Landing-Page im Verlauf des Experiments nicht öffnen, damit die Resultate nicht verzerrt werden.
+Bei diesem Experiment wird eine neu registrierte Domain verwendet, die im Rahmen einer ziellosen Phishing-Simulation verwendet wird. Ziel ist es herauszufinden, wie der Verkehr sich verändert, nachdem die Phishing-URLs ausgeschickt werden, und ob E-Mail-Clients und deren Betreiber im Hintergrund Bots einsetzen, um die URLs in E-Mails zu scannen. Dieses Verhalten ist von mehreren Firmen bereits dokumentiert worden, wie zum Beispiel in der Dokumentation von Microsoft über "Safe Links in Microsoft Defender for Office 365" @microsoft-defender-safe-links. Die Empfänger der URLs werden die Phishing-Landing-Page im Verlauf des Experiments nicht öffnen, damit die Resultate nicht verzerrt werden.
 
 Die getesteten E-Mail-Clients sind Gmail, Protonmail und Outlook. Zusammengezählt wurden zehn E-Mail-Adressen verwendet: drei Outlook-Adressen, eine Protonmail-Adresse und sechs Gmail-Adressen. 
 
-Das Experiment dauert sieben Tage und verwendet die neu registrierte Domain `login.consortiums.ch`, wobei der Verkehr auf Ebene der Domain sowie des Cloudflare Workers überprüft und ausgewertet wird. Logs werden auf Cloudflares webbasierte Platform gesammelt.
+Das Experiment dauert sieben Tage und verwendet die neu registrierte Domain `login.consortiums.ch`, wobei der Verkehr auf Ebene der Domain sowie des Cloudflare Workers überprüft und ausgewertet wird. Logs werden auf Cloudflares webbasierter Plattform gesammelt.
 
 ==== Auswertung
 
@@ -77,7 +77,7 @@ Für dieses Experiment werden die folgenden Scanner verwendet:
 
 Die Phishing-Landing-Page ist nach Ablauf des Experiments *immer noch erreichbar* und wurde in keinem einzigen getesteten Browser (Brave, Chrome, Edge) geblockt.
 
-Zurzeit, wo die Scans durchgeführt wurden, ist ein spike in Verkehr zu sehen, aber nach dem sind nur ganz wenige Anfragen eingekommen. Keine der getesteten Scanner haben die Phising-Landing-Page als Phishing eingestuft.
+Zur Zeit, als die Scans durchgeführt wurden, ist ein Spike im Verkehr zu sehen, aber danach sind nur ganz wenige Anfragen eingegangen. Keiner der getesteten Scanner hat die Phishing-Landing-Page als Phishing eingestuft.
 
 === Phishing-Landing-Page mit Geoblocking ausgestellt
 
@@ -89,7 +89,7 @@ Die Phishing-Landing-Page wird bei den folgenden Online-Scannern eingereicht: Ma
 
 ==== Auswertung
 
-*Malwarebytes* zeigt lediglich die Decoy-Webseite "Welcome to Our Website" an: #link("https://www.malwarebytes.com/scam-check/link#/results?url=https%3A%2F%2Flogin.secureintact.ch%2Fauth%3Fclient_id%3Dfd59912d-2938-4dce-8b4b-2826d14f9941%26openaccess%3DUeiDYpRBZ7qa99")[Malwarebytes-Scan-Ergebnis]. Dies deutet darauf hin, dass Malwarebytes die Anfrage  durchgeführt und von der Bot-Abwehr des Layers 2 als verdächtig eingestuft wurde, anstatt die tatsächliche Phishing-Landing-Page angezeigt zu bekommen.
+*Malwarebytes* zeigt lediglich die Decoy-Webseite "Welcome to Our Website" an: #link("https://www.malwarebytes.com/scam-check/link#/results?url=https%3A%2F%2Flogin.secureintact.ch%2Fauth%3Fclient_id%3Dfd59912d-2938-4dce-8b4b-2826d14f9941%26openaccess%3DUeiDYpRBZ7qa99")[Malwarebytes-Scan-Ergebnis]. Dies deutet darauf hin, dass die Anfrage von der Bot-Abwehr des Layers 2 als verdächtig eingestuft und daher nicht an den eigentlichen GoPhish-Server weitergeleitet wurde, sodass Malwarebytes die tatsächliche Phishing-Landing-Page nicht zu sehen bekam.
 
 *VirusTotal* zeigt die Phishing-Webseite auf dem Screenshot an, jedoch erkennt keiner der eingesetzten Antivirenscanner die Webseite als Phishing oder als bösartig (siehe @virustotal-secureintact-overview). Dies bestätigt, dass die vorgenommenen Analyseerschwerungsmassnahmen  erfolgreich waren, um signaturbasierte Erkennungsmechanismen zu umgehen.
 
@@ -98,7 +98,7 @@ Die Phishing-Landing-Page wird bei den folgenden Online-Scannern eingereicht: Ma
   image("../assets/image-2.png")
 ) <virustotal-secureintact-overview>
 
-*`scanify.to`* bewertet die Seite mit einem Risiko-Score von 58 von 100 Punkten, was als "Moderate Risk" eingestuft wird (siehe @scanify-score-explained). Der Bericht begründet diesen Score folgendermassen: Negativ bewertet wird, dass auf der erfassten Seite weder eine direkte Kontakt-E-Mail-Adresse noch ein benannter Betreiber gefunden wurde. Positiv bewertet wird hingegen, dass keine der 93 geprüften Antiviren-Engines eine schädliche oder verdächtige Erkennung meldete, dass der Browser-Bedrohungsfeed keine Warnung zurückgab und dass eine gültige, verschlüsselte TLS-Verbindung festgestellt wurde. Bemerkenswert ist, dass `scanify.to` offenbar keinen Screenshot der tatsächlichen Phishing-Landing-Page erfassen konnte, sondern nur generische Metainformationen auswertete. Ob das Screenshot wegen der Bot-Abwehr nicht funktionierte oder `scanify.to` einfach Probleme hatte, lässt sich nicht entscheiden.
+*`scanify.to`* bewertet die Seite mit einem Risiko-Score von 58 von 100 Punkten, was als "Moderate Risk" eingestuft wird (siehe @scanify-score-explained). Der Bericht begründet diesen Score folgendermassen: Negativ bewertet wird, dass auf der erfassten Seite weder eine direkte Kontakt-E-Mail-Adresse noch ein benannter Betreiber gefunden wurde. Positiv bewertet wird hingegen, dass keine der 93 geprüften Antiviren-Engines eine schädliche oder verdächtige Erkennung meldete, dass der Browser-Bedrohungsfeed keine Warnung zurückgab und dass eine gültige, verschlüsselte TLS-Verbindung festgestellt wurde. Bemerkenswert ist, dass `scanify.to` offenbar keinen Screenshot der tatsächlichen Phishing-Landing-Page erfassen konnte, sondern nur generische Metainformationen auswertete. Ob der Screenshot wegen der Bot-Abwehr nicht funktionierte oder `scanify.to` einfach Probleme hatte, lässt sich nicht entscheiden.
 
 #figure(
   caption: [Von scanify.to generierte Risikobewertung samt Begründung der Scoring-Faktoren.],
@@ -127,7 +127,7 @@ Zusammenfassend zeigt dieses Experiment, dass die Deaktivierung des Geo-Blocking
 
 ==== Teil 1
 
-In diesem Experiment wird die Täuschungsfähigkeit der Phishing-Landing-Page an 10 verschiedenen Personen geprüft. Falls die Testperson überzeugt werden kann, ihre E-Mail-Adresse sowie ihr Passwort auf der Phishing-Landing-Page einzugeben, gilt der Testversuch als Erfolg. Falls die Testperson aufgrund des Designs misstrauisch wird und ihre Zugangsdaten nicht eingeben möchte, hat sie den Test bestanden; der Testversuch gilt jedoch als Misserfolg.
+In diesem Experiment wird die Täuschungsfähigkeit der Phishing-Landing-Page an 5 verschiedenen Personen geprüft. Falls die Testperson überzeugt werden kann, ihre E-Mail-Adresse sowie ihr Passwort auf der Phishing-Landing-Page einzugeben, gilt der Testversuch als Erfolg. Falls die Testperson aufgrund des Designs misstrauisch wird und ihre Zugangsdaten nicht eingeben möchte, hat sie den Test bestanden; der Testversuch gilt jedoch als Misserfolg.
 
 Da die Entwicklung einer überzeugenden Phishing-E-Mail nicht Teil dieser Arbeit ist, werden die Testpersonen mit einer anderen Art von _Social-Engineering_ dazu aufgefordert, den Phishing-Link zu öffnen und ihre Zugangsdaten einzugeben.
 
@@ -174,9 +174,9 @@ Nach dem Testversuch werden alle Testpersonen über die wahre Absicht des Tests 
 
 ==== Teil 2
 
-Nach dem ersten Teil des Experiments wird die Testperson gefragt, welche Elemente und Komponenten der Phishing-Landing-Page sie merkwürdig oder verdächtig gefunden haben. Sie sollte an dieser Stelle die Phishing-Landing-Page nicht mit dem legitimen Microsoft-Login vergleichen; sie sollte sich lediglich auf ihre eigenen Gefühle, Eindrücke und ihr Wissen stützen.
+Nach dem ersten Teil des Experiments wird die Testperson gefragt, welche Elemente und Komponenten der Phishing-Landing-Page sie merkwürdig oder verdächtig gefunden hat. Sie sollte an dieser Stelle die Phishing-Landing-Page nicht mit dem legitimen Microsoft-Login vergleichen; sie sollte sich lediglich auf ihre eigenen Gefühle, Eindrücke und ihr Wissen stützen.
 
-Die Erkenntnisse der Testpersonen werden während der Durchführung dokumentiert und anschliessend ausgewertet. Für die Übersicht wurde eine durchnummerierte Liste aller Unterschiede zwischen dem legitimen und der Phishing-Microsoft-Login mit den jeweils zugehörigen Screenshots erstellt. 
+Die Erkenntnisse der Testpersonen werden während der Durchführung dokumentiert und anschliessend ausgewertet. Für die Übersicht wurde eine durchnummerierte Liste aller Unterschiede zwischen dem legitimen und dem Phishing-Microsoft-Login mit den jeweils zugehörigen Screenshots erstellt. 
 
 #figure(
   caption: [Liste der Unterschiede zwischen dem legitimen und dem Phishing-Microsoft-Login.],
@@ -329,7 +329,7 @@ Zugegebenermassen bildet dieser Test die Reaktionen des Empfängers einer echten
     [Alter], [23],
     [Browser], [Zen],
     [Reaktion], [Zugangsdaten nicht eingegeben.],
-    [Bemerkungen], [Die Testperson hat die Webseite zuerst vorsichtig im Inkognito-Modus geöffnet und wurde dabei zum echten Microsoft-Login weitergeleitet. Als sie skeptisch wurde, probierte sie die verschiedenen Buttons auf der Webseite aus -- es passierte aber nichts. Der Hintergrund sieht professionell aus. Die Umrahmung des E-Mail-Felds ist zu klein. Sie findet, dass der Next-Button bei Schritt 2 zu gross sei (obwohl das bei Microsoft gleich ist). Idee: Bei den Buttons auf eine 404-Seite weiterleiten. Eventuell sollte das Passwort schon während der Eingabe zusammen mit der E-Mail-Adresse übermittelt werden.],
+    [Bemerkungen], [Die Testperson hat die Webseite zuerst vorsichtig im Incognito-Modus geöffnet und wurde dabei zum echten Microsoft-Login weitergeleitet. Als sie skeptisch wurde, probierte sie die verschiedenen Buttons auf der Webseite aus -- es passierte aber nichts. Der Hintergrund sieht professionell aus. Die Umrahmung des E-Mail-Felds ist zu klein. Sie findet, dass der Next-Button bei Schritt 2 zu gross sei (obwohl das bei Microsoft gleich ist). Idee: Bei den Buttons auf eine 404-Seite weiterleiten. Eventuell sollte das Passwort schon während der Eingabe zusammen mit der E-Mail-Adresse übermittelt werden.],
     [\# Erkannte Unterschiede], [2],
   ),
 )
@@ -396,5 +396,5 @@ Beim Experiment in @10-emails-get-phishing-links wurden nur zehn Phishing-Links 
 
 Die Länge der Beobachtungen in den Experimenten in @10-emails-get-phishing-links und @phishing-experiment-online-scanner ist auf sieben Tage eingeschränkt worden. Eine Phishing-Simulation dauert meistens viel kürzer als das: Laut Oest @oest-2020-sunrise dauert eine durchschnittliche Phishing-Simulation lediglich 21 Stunden vom Beginn bis zur letzten Zielperson -- viel weniger als sieben Tage. Langfristige Effekte sind in diesen Experimenten also nicht getestet worden. 
 
-Der _Pool_ der Personen, die beim Experiment teilgenommen haben, ist so klein -- nur sechs Personen --, dass ein Fazit aus den Resultaten nicht oder nur ganz vorsichtig gezogen werden darf. Das Wertvollste bei den Testpersonen war ihr Feedback für die Verbesserung der Phishing-Landing-Page; generalisieren darf man bei so einer kleinen _Sample Size_ nicht.
+Der _Pool_ der Personen, die beim Experiment teilgenommen haben, ist so klein -- nur fünf Personen --, dass ein Fazit aus den Resultaten nicht oder nur ganz vorsichtig gezogen werden darf. Das Wertvollste bei den Testpersonen war ihr Feedback für die Verbesserung der Phishing-Landing-Page; generalisieren darf man bei so einer kleinen _Sample Size_ nicht.
 

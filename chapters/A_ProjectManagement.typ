@@ -7,7 +7,7 @@
 
 == Langfristiger Zeitplan
 
-Für die Studienarbeit gilt die *\~240 Stunden* Arbeitszeit einzuplanen. 
+Für die Studienarbeit gilt es, *\~240 Stunden* Arbeitszeit einzuplanen. 
 #figure(
     scale(80%, reflow: true, gantt(yaml("/resources/gantt.yaml"))),
     kind: image,
@@ -51,13 +51,13 @@ Für die Studienarbeit gilt die *\~240 Stunden* Arbeitszeit einzuplanen.
     columns: (auto, auto, auto),
     header: ("Risiko-ID", "Mitigations-Beschreibung", "Neue Kategorie"),
 
-    [R-1], [Am Anfang des Projekts soll eine Liste mit Anforderungen an die Dokumentation erstellt werden, die vor der Abgabe der Arbeit überprüft werden müssen. Die Liste soll durchgangen werden und wie eine Checkliste abgehakt werden.], [#align(center)[#circle(radius: 7pt, fill: rgb("#199827"))]],
-    [R-2], [Während der Arbeit soll nicht nur qualitativ, aber auch quantitativ 17 Stunden Arbeit in der Woche angestrebt werden. Dies sollte sicherstellen, dass aus dem Zeitbudget das bestmögliche Resultat rausgeholt wird.],[#align(center)[#circle(radius: 7pt, fill: rgb("#199827"))]],
+    [R-1], [Am Anfang des Projekts soll eine Liste mit Anforderungen an die Dokumentation erstellt werden, die vor der Abgabe der Arbeit überprüft werden müssen. Die Liste soll durchgegangen werden und wie eine Checkliste abgehakt werden.], [#align(center)[#circle(radius: 7pt, fill: rgb("#199827"))]],
+    [R-2], [Während der Arbeit soll nicht nur qualitativ, sondern auch quantitativ 17 Stunden Arbeit in der Woche angestrebt werden. Dies sollte sicherstellen, dass aus dem Zeitbudget das bestmögliche Resultat rausgeholt wird.],[#align(center)[#circle(radius: 7pt, fill: rgb("#199827"))]],
     [R-3], [Von Anfang an sollte jede Woche mindestens drei Stunden lang dokumentiert werden. Diese Massnahme stellt sicher, dass die Dokumentation während des Projekts aktuell gehalten wird.], [#align(center)[#circle(radius: 7pt, fill: rgb("#199827"))]],
     [R-4], [Am Anfang sollten mit Hilfe von Meetings detaillierte nicht-funktionale sowie funktionale Anforderungen erstellt werden. Diese müssen den Vorstellungen von avantguard entsprechen und ein machbares und realistisches Projekt sicherstellen.], [#align(center)[#circle(radius: 7pt, fill: rgb("#199827"))]],
     [R-5], [Durch viel in Phishing-Research investierte Zeit sollte das Risiko minimiert werden, indem Strategien und Techniken gelernt werden.], [#align(center)[#circle(radius: 7pt, fill: rgb("#199827"))]],
-    [R-6], [Gegen Ende der Arbeit wird eine Präsentation im Büro von avantguard gehalten, um sicherzustellen, dass avantguard einen Überblick über die Arbeit verschaffen kann, ein Wissenstransfer stattfindet und avantguard eine Gelegenheit hat, Fragen bezüglich des Projekts zu stellen. Diese Präsentation soll den Mehrwert des Projekts für avantguard maximalisieren.], [#align(center)[#circle(radius: 7pt, fill: rgb("#199827"))]],
-    [R-7], [Ein Kurs von MaldevAcademy wird gekauft, um die benötigte Anti-Analysis-Techniken anzueignen.], [#align(center)[#circle(radius: 7pt, fill: rgb("#199827"))]],
+    [R-6], [Gegen Ende der Arbeit wird eine Präsentation im Büro von avantguard gehalten, um sicherzustellen, dass avantguard sich einen Überblick über die Arbeit verschaffen kann, ein Wissenstransfer stattfindet und avantguard eine Gelegenheit hat, Fragen bezüglich des Projekts zu stellen. Diese Präsentation soll den Mehrwert des Projekts für avantguard maximieren.], [#align(center)[#circle(radius: 7pt, fill: rgb("#199827"))]],
+    [R-7], [Ein Kurs von MaldevAcademy wird gekauft, um sich die benötigten Anti-Analysis-Techniken anzueignen.], [#align(center)[#circle(radius: 7pt, fill: rgb("#199827"))]],
   ),
 )
 

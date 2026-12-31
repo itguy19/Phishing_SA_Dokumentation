@@ -5,7 +5,7 @@
 == Hintergrund
 
 Um Phishing zu bekämpfen, wurden viele Strategien entwickelt; einerseits existieren technische Sicherheitslösungen, die dabei helfen können, Nutzer vor Phishing-Versuchen zu bewahren, indem sie bösartige oder verdächtige Webseiten blockieren.
-Solche technischen Sicherheitsmassnahmen sind effektiv. Doch genau wie bei Maschinen, muss auch das Fachpersonal eines Unternehmens gehärtet werden, indem es trainiert wird, Phishing-Webseiten zu erkennen.  Die Arbeit von Ho et al. @ho-2025-understanding diskutiert, wie _Security Awareness Trainings_ an sich gemäss empirischen Untersuchungen die Phishing-Awareness nicht zwangsläufig verbessern. Was bei diesem Problem hilft, ist ein praktisches, simulationsbasiertes _Security Awareness Training_, eine Phishing-Simulation. Wie die zentralen Ergebnisse von Alluqmani et al. @alluqmani-2025-assessing zeigen, verringert eine Phishing-Simulation die Anfälligkeit von Nutzern für Phishing-Webseiten signifikant.
+Solche technischen Sicherheitsmassnahmen sind effektiv. Doch genau wie bei Maschinen muss auch das Fachpersonal eines Unternehmens gehärtet werden, indem es trainiert wird, Phishing-Webseiten zu erkennen.  Die Arbeit von Ho et al. @ho-2025-understanding diskutiert, wie _Security Awareness Trainings_ an sich gemäss empirischen Untersuchungen die Phishing-Awareness nicht zwangsläufig verbessern. Was bei diesem Problem hilft, ist ein praktisches, simulationsbasiertes _Security Awareness Training_, eine Phishing-Simulation. Wie die zentralen Ergebnisse von Alluqmani et al. @alluqmani-2025-assessing zeigen, verringert eine Phishing-Simulation die Anfälligkeit von Nutzern für Phishing-Webseiten signifikant.
 
 avantguard cyber security AG, der Praxispartner dieser Arbeit, bietet Phishing-Simulationen für ihre Kunden an.
 In letzter Zeit erkennen Sicherheitssysteme jedoch die Phishing-Landing-Pages des Praxispartners, was zur gekürzten Verfügbarkeit der Simulationsumgebung führt und deren Effektivität senkt.
@@ -33,7 +33,7 @@ In der Arbeit kommen gewisse Wörter immer wieder vor, deren Bedeutung am Anfang
     columns: (auto, auto),
     header: ("Wort", "Bedeutung"),
 
-    [Zielperson], [Eine Person, an die im Rahmen einer Phishing-Simulation ein Phishing-E-Mail ausgeschickt wird; das könnte zum Beispiel eine Angestellte eines Unternehmens sein.],
+    [Zielperson], [Eine Person, an die im Rahmen einer Phishing-Simulation eine Phishing-E-Mail ausgeschickt wird; das könnte zum Beispiel eine Angestellte eines Unternehmens sein.],
     [Phishing-Landing-Page], [In dieser Arbeit verwendete Synonyme sind Phishing-Webseite und Landing-Page. Gemeint ist eine täuschend echt aussehende Login-Webseite, die Zielpersonen auffordert, ihre Zugangsdaten einzugeben, um sie zu stehlen.],
     [Sicherheitsscanner], [Automatisierte Prüf- oder Überwachungssysteme, die versteckte Gefahren, Zutritte oder Schwachstellen erkennen. ],
     [Crawler], [Automatisierte Computerprogramme, die das Web systematisch über Hyperlinks durchsuchen.],

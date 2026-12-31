@@ -12,6 +12,6 @@ Effiziente und effektive Bot-Abwehr- sowie Anti-Analysis-Massnahmen zu verwenden
 
 Die schulische Weiterentwicklung dieses Projekts ist zukünftig nicht vorhergesehen. 
 
-Da das Unternehmen avantguard cyber security AG bereits eine eigene produktive Infrastruktur betreibt, kann sie aus pragmatischen Gründen diese nicht einfach mit der Infrastruktur dieses Projekts auswechseln.
+Da das Unternehmen avantguard cyber security AG bereits eine eigene produktive Infrastruktur betreibt, kann es aus pragmatischen Gründen diese nicht einfach mit der Infrastruktur dieses Projekts auswechseln.
 
 Die Mitarbeiter des Unternehmens schauen sich diese Projektarbeit an und evaluieren, ob und welche Techniken in ihre Phishing-Infrastruktur Mehrwert bringen könnten, und integrieren diese entsprechend.

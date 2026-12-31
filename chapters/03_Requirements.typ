@@ -2,7 +2,7 @@
 
 = Anforderungen
 
-Die Anforderungen dieser Arbeit werden mithilfe von der MoSCoW-Methode @wikipedia-moscow-priorisierung priorisiert.
+Die Anforderungen dieser Arbeit werden mithilfe der MoSCoW-Methode @wikipedia-moscow-priorisierung priorisiert.
 Diese Methode unterteilt die Anforderungen in die folgenden Kategorien:
 - *Must Have*: Unverzichtbar für die Arbeit.
 - *Should Have*: Geniesst eine hohe Priorität, ist aber nicht lebensnotwendig.
@@ -37,7 +37,7 @@ Diese Methode unterteilt die Anforderungen in die folgenden Kategorien:
 
     [ID], [FR-1],
     [Thema], [VirusTotal-Erkennungsbaseline],
-    [Anforderung], [Es müssen 10 unterschiedliche Microsoft-Login-Webseiten unterschiedlicher Aufbau und OPSEC-Techniken erstellt und bei VirusTotal eingereicht werden, um eine Baseline für das Erkennungsverhalten der verschiedenen Scan-Engines zu ermitteln.],
+    [Anforderung], [Es müssen 10 unterschiedliche Microsoft-Login-Webseiten mit unterschiedlichem Aufbau und OPSEC-Techniken erstellt und bei VirusTotal eingereicht werden, um eine Baseline für das Erkennungsverhalten der verschiedenen Scan-Engines zu ermitteln.],
     [Geltungsbereich], [Phishing-Landing-Page],
     [Massnahmen], [Erstellung von 10 strukturell unterschiedlichen Testseiten; Einreichung über VirusTotal-API oder Web-UI; Dokumentation der Scan-Ergebnisse pro Engine.],
     [Priorität], [Could Have],
@@ -72,7 +72,7 @@ Diese Methode unterteilt die Anforderungen in die folgenden Kategorien:
 
     [ID], [FR-3],
     [Thema], [Verhalten der Phishing-Landing-Page nach Veröffentlichung],
-    [Anforderung], [Während der 7-tägige Phishing-Simulation wird der Link zur Phishing-Seite an öffentlich verfügbare automatisierte URL-Scanner sowie an drei unterschiedliche E-Mail-Clients übermittelt, um deren Scan- bzw. Erkennungsverhalten zu beobachten und zu protokollieren.],
+    [Anforderung], [Während der 7-tägigen Phishing-Simulation wird der Link zur Phishing-Seite an öffentlich verfügbare automatisierte URL-Scanner sowie an drei unterschiedliche E-Mail-Clients übermittelt, um deren Scan- bzw. Erkennungsverhalten zu beobachten und zu protokollieren.],
     [Geltungsbereich], [Experimentelle Validierung],
     [Massnahmen], [Auswahl mehrerer öffentlicher Scan-Dienste; Versand des Links über drei verschiedene E-Mail-Clients; serverseitige Protokollierung aller Zugriffe inkl. Zeitstempel und User-Agent.],
     [Priorität], [Should Have],
@@ -89,11 +89,11 @@ Diese Methode unterteilt die Anforderungen in die folgenden Kategorien:
 
     [ID], [FR-4],
     [Thema], [Dokumentation von OPSEC-Techniken],
-    [Anforderung], [Es ist eine ausführliche, tabellarische Übersicht verbreiteten OPSEC-Techniken zu erstellen, die avantguard cyber security AG einen strukturierten Überblick über existierende Techniken, deren Zweck und Einsatzbereich gibt.],
+    [Anforderung], [Es ist eine ausführliche, tabellarische Übersicht über verbreitete OPSEC-Techniken zu erstellen, die avantguard cyber security AG einen strukturierten Überblick über existierende Techniken, deren Zweck und Einsatzbereich gibt.],
     [Geltungsbereich], [Dokumentation],
     [Massnahmen], [Literatur- und Praxisrecherche zu OPSEC-Techniken (Maldev Academy); Kategorisierung und tabellarische Aufbereitung mit Quellenangaben.],
     [Priorität], [Must Have],
-    [Verifikation], [Die Tabelle enthält alle in der Arbeit verwendete OPSEC-Techniken mit einer einfach zu verstehenden Beschreibung.],
+    [Verifikation], [Die Tabelle enthält alle in der Arbeit verwendeten OPSEC-Techniken mit einer einfach zu verstehenden Beschreibung.],
   ),
 )
 
@@ -214,7 +214,7 @@ Diese Methode unterteilt die Anforderungen in die folgenden Kategorien:
     [Thema], [Umgehung von Erkennungsmechanismen],
     [Anforderung], [Die finale, über GoPhish ausgelieferte Landing-Page darf von keiner der VirusTotal-Scan-Engines als bösartig bzw. als Phishing eingestuft werden.],
     [Geltungsbereich], [produktive Phishing-Landing-Page],
-    [Massnahmen], [Iterative Tests gegen VirusTotal; Anpassung der Seite basierend auf den Scan-Ergebnissen; Referenz auf die OPSEC-Techniken-Übersicht (REQ-7).],
+    [Massnahmen], [Iterative Tests gegen VirusTotal; Anpassung der Seite basierend auf den Scan-Ergebnissen; Referenz auf die OPSEC-Techniken-Übersicht.],
     [Priorität], [Must Have],
     [Verifikation], [VirusTotal-Report zeigt zum Zeitpunkt des Phishing-Landing-Page-Deployments 0 Erkennungen.],
   ),
