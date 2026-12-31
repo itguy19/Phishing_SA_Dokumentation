@@ -31,7 +31,7 @@
 
     [NFR-1], [Visuelle Täuschungsqualität der Landing-Page], [erfüllt], [5 von 6 Personen haben ihre persönlichen Zugangsdaten im Rahmen eines Experiments (@personentests) eingegeben.],
     [NFR-2], [Umgehung von Erkennungsmechanismen], [erfüllt], [Zum Zeitpunkt des Deployments wurden 0 Erkennungen bei VirusTotal verzeichnet (@0-virus-total-erkennungen).],
-    [NFR-3], [Kampagnendauer], [erfüllt], [Screenshots und Uptime-Logs belegen die durchgehende Erreichbarkeit über 7 Tage (@kampagnendauer-beleg).],
+    [NFR-3], [Kampagnendauer], [erfüllt], [Screenshots und Uptime-Logs belegen die durchgehende Erreichbarkeit über 7 Tage (@cloudflare-berichte).],
     [NFR-4], [Nachvollziehbarkeit und Transparenz der Implementation], [erfüllt], [Die Konfiguration wurde vollständig in @implementation dokumentiert, und das Ansible-Playbook für den GoPhish-Server wurde bereitgestellt (@gophish-server-auf-azure).],
   ),
 )
@@ -62,56 +62,64 @@ Cloudflare konnte anhand der Header-Informationen auch nicht einordnen, von welc
 
 Alle vorherigen Beobachtungen wurden auf Layer 2 des Proxys erfasst. Man kann auch eine Ebene höher gehen und die Anfragen auf dem ersten Layer betrachten, wo Cloudflares eingebaute Bot-Abwehr-Massnahmen eingesetzt wurden. Dort zeigt sich, dass während des siebentägigen Experiments `1.13k` Anfragen geblockt wurden. Nur ganz wenige der Anfragen hatten eindeutige Bot-Header (z.B. GoogleBot, YandexBot, AppleBot), die gerade nach dem Versand der E-Mails eintrafen; es lässt sich aber nicht mit hundertprozentiger Sicherheit sagen, dass die E-Mail-Provider diese Bots ausgelöst haben. Schlussendlich gibt es bei diesem Experiment nur schwache Hinweise darauf, dass die getesteten E-Mail-Provider die gesamte Phishing-URL in einer Phishing-E-Mail scannen, inklusive Pfad und Parameter.
 
-=== Phishing-Simulation Online Scanner <phishing-experiment-online-scanner>
+#pagebreak()
+
+=== Phishing-Links an Online-Scanner geben <phishing-experiment-online-scanner>
 
 ==== Vorbereitung
-login.enterprise4.ch/
 
-Bei diesem Experiment wird eine frische, neu registrierte Domain in der Phishing-URL verwendet und geschaut, was passiert, wenn auf diversen Online-Scannern die vollständige Phishing-URL gescannt wird. Dieses Experiment dauert sieben Tage lang und prüft einerseits die Resistenz der Bot-Abwehr- sowie Anti-Analysis-Massnahmen der Phishing-Infrastruktur, den Verkehr nach den Scans, sowie den Effekt der Scans auf die Phishing-Landing-Page. 
+Bei diesem Experiment wird eine frische, neu registrierte Domain (`login.enterprise4.ch`) in der Phishing-URL verwendet und geschaut, was passiert, wenn auf diversen Online-Scannern die vollständige Phishing-URL gescannt wird. Dieses Experiment dauert sieben Tage lang und prüft einerseits die Resistenz der Bot-Abwehr- sowie Anti-Analysis-Massnahmen der Phishing-Infrastruktur, den Verkehr nach den Scans, sowie den Effekt der Scans auf die Phishing-Landing-Page. 
 
-https://login.enterprise4.ch/auth?client_id=fd59912d-2938-4dce-8b4b-2826d14f9941&openaccess=T8plsUUdngvegN
-
+Für dieses Experiment werden die folgenden Scanner verwendet:
 #link("https://tools.malwaretips.com/")[MalwareTips], #link("https://www.malwarebytes.com/scam-check/link")[Malwarebytes], #link("https://radar.cloudflare.com/scan")[Cloudflare Radar], #link("https://checkphish.bolster.ai/")[CheckPhish], #link("https://phishscan.io/")[PhishScan], #link("https://www.virustotal.com/gui/home/url")[VirusTotal], #link("https://geopeeker.com/")[GeoPeeker], #link("https://www.eset.com/us/home/link-checker/")[ESET Link Checker], #link("https://urlscan.io/")[urlscan.io], #link("https://rootscribe.com/tools/url-scanner")[RootScribe] und #link("https://scanify.to/app#/url")[Scanify].
 
 ==== Auswertung
 
+Die Phishing-Landing-Page ist nach Ablauf des Experiments *immer noch erreichbar* und wurde in keinem einzigen getesteten Browser (Brave, Chrome, Edge) geblockt.
 
-=== Ausserhalb der Schweiz nicht blocken
+Zurzeit, wo die Scans durchgeführt wurden, ist ein spike in Verkehr zu sehen, aber nach dem sind nur ganz wenige Anfragen eingekommen. Keine der getesteten Scanner haben die Phising-Landing-Page als Phishing eingestuft.
+
+=== Phishing-Landing-Page mit Geoblocking ausgestellt
 
 ==== Vorbereitung
 
-login.secureintact.ch
+Bei diesem Experiment wird eine registrierte Domain (`login.secureintact.ch`) in der Phishing-URL verwendet, und es wird beobachtet, was passiert, wenn Geo-Blocking im Reverse-Proxy ausgestellt wird. Das Ziel dieses Experiments ist es, zu sehen, wie sich der Reverse-Proxy verhält, wenn eine der effektivsten Bot-Abwehr-Methoden deaktiviert wird. Normalerweise akzeptiert der Proxy nur Anfragen aus der Schweiz, wodurch die meisten im Ausland betriebenen Bots geblockt werden.
 
-#image("/assets/image.png")
-
-21.12.2026 Anfang
-https://login.secureintact.ch/auth?client_id=fd59912d-2938-4dce-8b4b-2826d14f9941&openaccess=UeiDYpRBZ7qa99
-
-Malwarebytes wird Welcome to Our Website angezeigt: https://www.malwarebytes.com/scam-check/link#/results?url=https%3A%2F%2Flogin.secureintact.ch%2Fauth%3Fclient_id%3Dfd59912d-2938-4dce-8b4b-2826d14f9941%26openaccess%3DUeiDYpRBZ7qa99.
-
-
-
-
-Virustotal zeigt die Phishing-Webseite auf dem Screenshot an, aber keine der Antivirenscanner erkennen die Webseite als Phishing oder malicious.
-
-#image("/assets/image-2.png")
-
-
-A login address that shows only a placeholder page, on a domain about a month old
-The address looks like a sign-in link, but our review found only a generic page saying the business website will be available shortly. No login form, operator name or direct contact email appeared, and the parent domain secureintact.ch is about 1 month old. Antivirus and Safe Browsing checks came back clean, but with no operator identified and nothing independent vouching for the site, the score sits at Moderate Risk.
-
-#image("/assets/image-3.png")
-
-app.checkphish.ai:
-
-#image("/assets/image-4.png")
-
-https://scanify.to/app#/url
-
-https://scan.safetoopen.com/
-#image("/assets/image-5.png")
+Die Phishing-Landing-Page wird bei den folgenden Online-Scannern eingereicht: Malwarebytes, VirusTotal, `app.checkphish.ai`, `scanify.to` und `scan.safetoopen.com`.
 
 ==== Auswertung
+
+*Malwarebytes* zeigt lediglich die Decoy-Webseite "Welcome to Our Website" an: #link("https://www.malwarebytes.com/scam-check/link#/results?url=https%3A%2F%2Flogin.secureintact.ch%2Fauth%3Fclient_id%3Dfd59912d-2938-4dce-8b4b-2826d14f9941%26openaccess%3DUeiDYpRBZ7qa99")[Malwarebytes-Scan-Ergebnis]. Dies deutet darauf hin, dass Malwarebytes die Anfrage  durchgeführt und von der Bot-Abwehr des Layers 2 als verdächtig eingestuft wurde, anstatt die tatsächliche Phishing-Landing-Page angezeigt zu bekommen.
+
+*VirusTotal* zeigt die Phishing-Webseite auf dem Screenshot an, jedoch erkennt keiner der eingesetzten Antivirenscanner die Webseite als Phishing oder als bösartig (siehe @virustotal-secureintact-overview). Dies bestätigt, dass die vorgenommenen Analyseerschwerungsmassnahmen  erfolgreich waren, um signaturbasierte Erkennungsmechanismen zu umgehen.
+
+#figure(
+  caption: [VirusTotal-Übersicht der eingereichten Phishing-URL: Keine Sicherheitsanbieter stufen die URL als bösartig ein.],
+  image("../assets/image-2.png")
+) <virustotal-secureintact-overview>
+
+*`scanify.to`* bewertet die Seite mit einem Risiko-Score von 58 von 100 Punkten, was als "Moderate Risk" eingestuft wird (siehe @scanify-score-explained). Der Bericht begründet diesen Score folgendermassen: Negativ bewertet wird, dass auf der erfassten Seite weder eine direkte Kontakt-E-Mail-Adresse noch ein benannter Betreiber gefunden wurde. Positiv bewertet wird hingegen, dass keine der 93 geprüften Antiviren-Engines eine schädliche oder verdächtige Erkennung meldete, dass der Browser-Bedrohungsfeed keine Warnung zurückgab und dass eine gültige, verschlüsselte TLS-Verbindung festgestellt wurde. Bemerkenswert ist, dass `scanify.to` offenbar keinen Screenshot der tatsächlichen Phishing-Landing-Page erfassen konnte, sondern nur generische Metainformationen auswertete. Ob das Screenshot wegen der Bot-Abwehr nicht funktionierte oder `scanify.to` einfach Probleme hatte, lässt sich nicht entscheiden.
+
+#figure(
+  caption: [Von scanify.to generierte Risikobewertung samt Begründung der Scoring-Faktoren.],
+  image("/assets/image-3.png")
+) <scanify-score-explained>
+
+*`app.checkphish.ai`* zeigt als Ergebnis lediglich eine Seite mit dem Hinweis "Scheduled Maintenance" an und stuft die Seite als "Clean" ein (siehe @checkphish-scheduled-maintenance). Als Hosting-Anbieter wird korrekt Cloudflare, Inc. erkannt, die Kategorie wird jedoch als "Error Pages" klassifiziert und die Marke ("Brand") bleibt "Unknown". Dieses Resultat zeigt deutlich, dass der Reverse-Proxy die Anfrage von CheckPhish als Bot identifiziert und stattdessen eine harmlose Decoy-Webseite ausgeliefert hat, anstatt die eigentliche Phishing-Landing-Page preiszugeben.
+
+#figure(
+  caption: [Scan-Resultat von app.checkphish.ai: Anstelle der Phishing-Landing-Page wird eine Decoy-Webseite mit der Meldung "Scheduled Maintenance" angezeigt und als unbedenklich eingestuft.],
+  image("/assets/image-4.png")
+) <checkphish-scheduled-maintenance>
+
+Im Gegensatz zu den vorherigen Scannern erhält *`scan.safetoopen.com`* tatsächlich die echte Phishing-Landing-Page ausgeliefert, wie im Vorschau-Screenshot der Microsoft-Login-Imitation erkennbar ist (siehe @safetoopen-no-threats). Trotzdem kommt der Scanner zum Verdikt "No threats found" und bewertet die Seite als unbedenklich. Als Begründung wird angegeben, dass die Domain nicht unter den meistbesuchten Webseiten registriert ist, jedoch weder Antivirenscanner noch Google Safe Browsing eine Bedrohung erkannt hätten. Dieses Resultat ist besonders relevant, da es zeigt, dass selbst beim Anzeigen der tatsächlichen Phishing-Seite eine rein heuristische bzw. reputationsbasierte Analyse ohne Inhaltsverständnis nicht ausreicht, um den Phishing-Versuch zu erkennen.
+
+#figure(
+  caption: [Scan-Resultat von scan.safetoopen.com: Die tatsächliche Phishing-Landing-Page wird angezeigt, dennoch lautet das Verdikt "No threats found".],
+  image("/assets/image-5.png")
+) <safetoopen-no-threats>
+
+Zusammenfassend zeigt dieses Experiment, dass die Deaktivierung des Geo-Blockings im Reverse-Proxy inkonsistente Resultate zur Folge hat: Während einige Scanner (Malwarebytes, `app.checkphish.ai`) offenbar weiterhin durch die Bot-Abwehr-Mechanismen des Layers 2 erkannt und mit Decoy-Inhalten bedient wurden, erhielten andere Scanner (`scan.safetoopen.com`) tatsächlich Zugriff auf die echte Phishing-Landing-Page, ohne dass diese jedoch als bösartig identifiziert wurde. Dies unterstreicht, dass Geo-Blocking zwar eine wirksame, jedoch keine alleinstehend ausreichende Verteidigungsmassnahme darstellt, und dass die inhaltliche Tarnung der Phishing-Landing-Page (siehe @aufbau-phishing-landing-page) selbst bei direktem Zugriff durch Sicherheitsscanner erfolgreich Erkennung verhindert.
 
 #pagebreak()
 
