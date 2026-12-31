@@ -68,7 +68,69 @@ Für die Studienarbeit gilt es, *\~240 Stunden* Arbeitszeit einzuplanen.
   ],
 )
 
+#pagebreak()
+
 == Zeiterfassung
+
+=== Arbeitszeit nach Kategorie
+
+#import "@preview/cetz:0.5.2"
+#import "@preview/cetz-plot:0.1.4": *
+
+#figure(
+  cetz.canvas({
+    chart.piechart(
+      (
+        (86.9, "Dokumentation"),
+        (80.1, "Technische Umsetzung"),
+        (48.6, "Research"),
+        (7.2, "Administratives"),
+      ),
+      value-key: 0,
+      label-key: 1,
+      slice-style: (rgb("#d6336c"), rgb("#51e047"), rgb("#8a6440"), rgb("#4263eb")),
+      radius: 2.5,
+      outer-label: (
+        content: (value, label) => [#value h],
+        radius: 130%,
+      )
+    )
+  }),
+  caption: [Verteilung der insgesamt rund 223 geleisteten Arbeitsstunden auf die vier Projektkategorien.]
+) <zeiterfassung-kategorien-piechart>
+
+=== Burndown-Chart
+
+#figure(
+  cetz.canvas({
+    plot.plot(
+      size: (12, 7),
+      x-label: [Woche],
+      y-label: [Verbleibende Stunden],
+      x-tick-step: 1,
+      y-tick-step: 40,
+      legend: "inner-north-east",
+      {
+        plot.add(
+          ((0, 240), (16, 0)),
+          style: (stroke: (paint: gray, dash: "dashed")),
+          label: [Ideal (linear)],
+        )
+        plot.add(
+          (
+            (0, 240), (1, 230.0), (2, 210.1), (3, 179.3), (4, 167.3),
+            (5, 163.3), (6, 143.3), (7, 122.3), (8, 109.4), (9, 93.4),
+            (10, 84.0), (11, 74.9), (12, 62.3), (13, 46.3), (14, 39.2),
+            (15, 29.5), (16, 17.2),
+          ),
+          style: (stroke: (paint: rgb("#d6336c"), thickness: 1.5pt)),
+          label: [Effektiv],
+        )
+      }
+    )
+  }),
+  caption: [Burndown-Chart der geleisteten Arbeitszeit über 16 Wochen (Budget: 240 Stunden).]
+) <zeiterfassung-burndown>
 
 #pagebreak()
 
